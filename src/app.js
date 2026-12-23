@@ -19,11 +19,42 @@
     const v = e.target;
     if (e.isIntersecting) { load(v); if (!v.dataset.held && !still.matches) setFilm(v, true); } else if (v.src) v.pause();
   }), { rootMargin: '160px' });
-  films.forEach((v) => near.observe(v));
+  films.filter((v) => !v.closest('.views')).forEach((v) => near.observe(v));
   $$('.playpause').forEach((b) => b.addEventListener('click', () => {
     const v = b.parentElement.querySelector('video'), on = !b.dataset.on;
     load(v); v.dataset.held = on ? '' : '1'; setFilm(v, on);
   }));
+
+  // ---------- look inside each one: the films play in turn and melt into each other, until someone picks a crop
+  const inside = $('.inside');
+  if (inside) {
+    const FADE = 900, picks = $$('.crops input', inside), reel = picks.map((r) => $(`article.${r.value} video`, inside));
+    let auto = !still.matches, seen = false;
+    const at = () => Math.max(0, picks.findIndex((r) => r.checked));
+    const ready = (v) => { if (still.matches) return; v.preload = 'auto'; load(v); };
+    const bar = (v) => { if (v) inside.style.setProperty('--played', Math.min(1, v.currentTime / (v.duration - FADE / 1000)) || 0); };
+    const mode = () => { inside.dataset.auto = auto ? '1' : ''; };
+    const start = (v) => { ready(v); v.dataset.held = ''; if (seen && !still.matches) setFilm(v, true); };
+    const change = (from, to) => {
+      inside.style.setProperty('--played', 0);
+      setTimeout(() => { if (at() !== from) { setFilm(reel[from], false); if (reel[from].readyState) reel[from].currentTime = .4; } }, FADE + 100);
+      start(reel[to]);
+    };
+    let last = at(); mode();
+    reel.forEach((v, i) => v.addEventListener('timeupdate', () => {
+      if (!auto || i !== at() || !v.duration) return;
+      bar(v);
+      const next = (i + 1) % reel.length;
+      if (v.currentTime > 1.5) ready(reel[next]);
+      // the next film must be ready to play, otherwise this one simply goes round again
+      if (!v.paused && v.currentTime > v.duration - FADE / 1000 && reel[next].readyState > 2) { picks[next].checked = true; last = next; change(i, next); }
+    }));
+    const stay = () => { auto = false; mode(); };
+    picks.forEach((r, i) => { r.addEventListener('click', stay); r.addEventListener('change', () => { stay(); if (i !== last) { const from = last; last = i; change(from, i); } }); });
+    new IntersectionObserver((es) => { if (es.some((e) => e.isIntersecting)) ready(reel[at()]); }, { rootMargin: '500px' }).observe(inside);
+    new IntersectionObserver((es) => { seen = es[es.length - 1].isIntersecting; const v = reel[at()]; if (!seen) reel.forEach((o) => o.src && o.pause()); else if (!v.dataset.held) start(v); }, { threshold: .3 }).observe($('.views', inside));
+    still.addEventListener('change', () => { if (still.matches) { stay(); reel.forEach((v) => v.src && setFilm(v, false)); } });
+  }
 
   // ---------- slider that cracks the product open
   $$('[data-scrub]').forEach((box) => {

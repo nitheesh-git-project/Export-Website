@@ -13,7 +13,14 @@
   .how { font-size: 24px; }
   .hero, .crop { background: #0f0b09; color: #f5eee7; overflow: clip; }
   /* first screen: the four leaves of the mark, one for each crop */
-  .hero:not(.item) .wrap { display: grid; grid-template-columns: minmax(0, 1fr) min(49cqi, 760px, calc(var(--fit) - 32px)); align-items: center; gap: clamp(24px, 4cqi, 64px); padding-block: 16px 32px; }
+  .hero:not(.item) .wrap { display: grid; grid-template-columns: minmax(0, 1fr) min(49cqi, 740px, calc(var(--fit) - 72px)); align-items: stretch; gap: clamp(24px, 4cqi, 64px); padding-block: 16px 32px; }
+  .hero:not(.item) .words { display: flex; flex-direction: column; }
+  .hero:not(.item) h1 { margin-top: auto; }
+  .tap { margin-bottom: 14px; }
+  .hero:not(.item) h1 { font-size: clamp(36px, min(3.950cqi, calc(var(--fit) * .075)), 56px); }
+  .fromto { --tall: clamp(96px, calc(var(--fit) * .25), 230px); margin-top: auto; padding-top: 30px; }
+  @container page (max-width: 1120px) { .fromto { grid-template-columns: .9fr 1.150fr .9fr 1.350fr; } .fromto strong { font-size: 15px; } .fromto small { display: none; } }
+  @container page (max-width: 900px) { .fromto { display: none; } .hero:not(.item) .words { justify-content: center; } }
   .leaves { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 5%; aspect-ratio: 1; }
   .leaves a { display: flex; flex-direction: column; height: 100%; padding: 7% 8%; background: var(--leaf); color: var(--on); text-decoration: none; }
   .leaves li:nth-child(odd) a { justify-content: flex-end; border-top-left-radius: 100%; }
@@ -49,7 +56,6 @@
   .asked { border-top: 1px solid #150a07; }
   .inside { background: #0f0b09; color: #f5eee7; }
   .inside .split { padding-top: 12px; }
-  .crop.pepper .film video { filter: brightness(1.55) contrast(.96); }
   .ask { background: #ef4b32; color: #150a07; --act: #150a07; --act-2: #3a1c14; --on-act: #f5eee7; --pick: #150a07; --on-pick: #f5eee7; --focus: #150a07; }
   .shelf { background: #f5eee7; color: #150a07; --act: #150a07; --act-2: #3a1c14; --on-act: #f5eee7; --pick: #150a07; --on-pick: #f5eee7; --focus: #c02d16; }
   /* each crop stands on its own leaf of the mark */

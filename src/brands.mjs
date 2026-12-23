@@ -8,15 +8,17 @@ const land = `<svg class="land" viewBox="0 0 1440 430" role="img" aria-label="Si
 
 const emblem = `<svg class="emblem" viewBox="0 0 100 120" width="38" height="45" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M6 116V50a44 44 0 0 1 88 0v66Z"/><g fill="currentColor" stroke="none"><circle cx="50" cy="35" r="11"/><path d="M14 76 36 49l11 13 13-17 26 31Z"/></g><path d="M16 87q8.500-8 17 0t17 0 17 0 17 0M16 98q8.500-8 17 0t17 0 17 0 17 0M27 109q5.500-6 11.500 0t11.500 0 11.500 0 11.500 0"/></svg>`;
 
-// the first screen: all four crops at once, each one a link
-const four = (cls) => ({ products, heap }) => `<ul class="${cls}">${products.map((p) => `<li class="${p.key}"><a href="@${p.id}">${heap(p.key, '')}<strong>${p.name}</strong><span>${p.summary}</span></a></li>`).join('')}</ul>`;
+// the first screen: all four crops at once, each one a link, with a line that says so
+const more = '<svg class="more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+const hand = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12.500V5.200a1.700 1.700 0 0 1 3.400 0v5.600l5 1c1.500.3 2.300 1.400 2.100 2.900l-.7 4.100A3 3 0 0 1 15.800 21h-3.300a3.500 3.500 0 0 1-2.700-1.300l-4-5c-1.300-1.700.7-3.400 2.200-2.100L9 13.500M5.800 7a5 5 0 0 1 9.800 0"/></svg>';
+const four = (cls) => ({ products, heap }) => `<div class="pickone"><p class="tap">${hand}Tap a product to see its details</p><ul class="${cls}">${products.map((p) => `<li class="${p.key}"><a href="@${p.id}">${heap(p.heap || p.key, '')}<strong>${p.name}${more}</strong><span>${p.summary}</span></a></li>`).join('')}</ul></div>`;
 
 export const brands = {
   fourfold: {
     dir: 'fourfold', name: 'Fourfold', pack: 'fourfold', bar: '#0f0b09', counter: true, tag: 'Crops from South India',
     fonts: 'family=Archivo:wdth,wght@100..125,300..700',
     logo: `<svg viewBox="0 0 40 40" width="38" height="38" fill="#ef4b32" aria-hidden="true"><path d="M0 19A19 19 0 0 1 19 0V19Z"/><path d="M21 0H40A19 19 0 0 1 21 19Z"/><path d="M40 21A19 19 0 0 1 21 40V21Z"/><path d="M19 40H0A19 19 0 0 1 19 21Z"/></svg><span>Fourfold<small>Crops from South India</small></span>`,
-    hero: ['Arecanut, pepper, coffee and cashew from South India', 'We sell wholesale, for export and by the packet. From 100 g to full tonnes, grown in Karnataka and Kerala.'],
+    hero: ['Arecanut, pepper, coffee and cashew from South India', 'We sell wholesale, for export and by the packet. From 100&nbsp;g to full tonnes, grown in Karnataka and Kerala.'],
     crops: four('leaves'),
     supply: ['What we sell', 'Four crops, every grade, from a kitchen packet to a trade sack.'],
     packs: ['How much you can order', 'The same crop goes into every size. Only the pack changes.'],
@@ -36,7 +38,7 @@ export const brands = {
     dir: 'malnad-coast', name: 'Malnad & Coast', pack: 'malnad', bar: '#123c3a', tag: 'From Karnataka and Kerala',
     fonts: 'family=Mukta:wght@400;500;600;700&family=Rozha+One',
     logo: `${emblem}<span>Malnad <b>&amp; Coast</b><small>From Karnataka and Kerala</small></span>`,
-    hero: ['Arecanut, pepper, coffee and cashew from the hills and the coast', 'Sold wholesale, for export and by the packet, from 100 g to full tonnes. Malnad is the hill country of Karnataka. The coast runs from there down to Kerala.'],
+    hero: ['Arecanut, pepper, coffee and cashew from the hills and the coast', 'Sold wholesale, for export and by the packet, from 100&nbsp;g to full tonnes. Malnad is the hill country of Karnataka. The coast runs from there down to Kerala.'],
     crops: four('arcade'),
     supply: ['What we sell', 'Coffee and pepper from the hills, arecanut and cashew from the plains below.'],
     packs: ['How much you can order', 'For a kitchen shelf or a warehouse floor. The same crop goes into every size.'],

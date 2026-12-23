@@ -8,6 +8,7 @@ import { brands } from './src/brands.mjs';
 const { products, packs, steps, sizes, contact, company, registrations, draft, onPack, ownLabel, terms, paths, proof, places, papers, farmSteps, faq, policies, siteUrl, analytics } = C;
 const root = import.meta.dirname, preview = process.argv.includes('--preview');
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const PILE = [1240, 755]; // size of the stacked-sacks picture
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const rupees = (n) => '₹' + n.toLocaleString('en-IN');
 const least = (p) => Math.min(...p.buy.map((v) => v[1][0]));
@@ -20,6 +21,7 @@ function site(b) {
   const media = (f) => { used.add(f); return 'media/' + f; };
   const pic = (f, alt, w, h, x = '') => `<img src="${media(f)}" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy" decoding="async"${x}>`;
   const packPic = (k, alt, x) => pic(`${b.pack}-${k}.webp`, alt, 748, 1003, x);
+  const pile = (alt, x) => pic(`${b.pack}-pile.webp`, alt, PILE[0], PILE[1], x);
   const heap = (k, alt = '', x) => pic(`heap-${k}.webp`, alt, 760, 560, x);
   const film = (k, label) => {
     media(k + '.mp4'); media(k + '-s.mp4');
@@ -62,10 +64,10 @@ ${sendRow}</form>`;
 
   // ---------- pieces used on several pages
   const stock = table('stock', ['Crop', 'Types and grades', 'Packets', 'Bulk packs', 'Sacks', 'Next step'], products.map((p) => [
-    `<a href="@${p.id}">${heap(p.key)}<span><strong>${p.name}</strong><small>${p.origin}</small></span></a>`,
+    `<a href="@${p.id}">${heap(p.heap || p.key)}<span><strong>${p.name}</strong><small>${p.origin}</small></span></a>`,
     `${p.summary}<small>${p.sizing}</small>`, `100 g to 1 kg<small>From ${rupees(least(p))}</small>`, `5, 10 and 25 kg<small>Price by quote</small>`, `${p.sack}<small>Price by quote</small>`,
     `<a class="btn line" href="@${p.id}">Full details<span class="sr"> for ${p.name.toLowerCase()}</span></a>`]));
-  const packRow = `<div class="packrow">${packs.map(([n, s, min, t, k], i) => `<figure><span class="shelfpic p${i + 1}">${k === 'pile' ? [0, 1, 2].map(() => packPic('sack', '')).join('') : packPic(k, `${b.name} ${n.toLowerCase()}`)}</span><figcaption><h3>${n}</h3><p class="big">${s}</p><p class="min">Smallest order: <strong>${min}</strong></p><p>${t}</p></figcaption></figure>`).join('')}</div>`;
+  const packRow = `<div class="packrow">${packs.map(([n, s, min, t, k], i) => `<figure><span class="shelfpic p${i + 1}">${k === 'pile' ? pile('Full jute sacks stacked on a pallet, with one standing in front') : packPic(k, `${b.name} ${n.toLowerCase()}`)}</span><figcaption><h3>${n}</h3><p class="big">${s}</p><p class="min">Smallest order: <strong>${min}</strong></p><p>${t}</p></figcaption></figure>`).join('')}</div>`;
   const wide = (k, alt, w, h) => `<div class="wide">${pic(`${b.pack}-${k}.webp`, alt, w, h)}</div>`;
   const range = wide('range', `The ${b.name} range: four retail pouches, a 10 kg bulk bag and a jute trade sack`, 2200, 1100);
   const band = (acts = '') => `<section class="packs">${b.beforePacks}<div class="wrap"><div class="two head"><h2>${b.packs[0]}</h2><p class="lead">${b.packs[1]}</p></div>${packRow}${acts ? `<div class="acts">${acts}</div>` : ''}${todo('Smallest orders are proposed. Please confirm them before launch.')}</div></section>`;
@@ -92,11 +94,13 @@ ${products.map((p) => `<article class="${p.key}-card"><a class="shot" href="@${p
 
   // ---------- home
   const view = (p) => `<article class="crop ${p.key}"><div class="split"><div class="words"><h3>${p.name}</h3><p class="lead">${p.line}</p><dl>${p.points.map(([a, t]) => `<div><dt>${a}</dt><dd>${t}</dd></div>`).join('')}</dl><div class="acts">${go(p.id, 'See ' + p.name.toLowerCase())}</div></div><div class="stage">${film(p.key, `${p.name} cracking open, closeup film`)}${packPic(p.key, `${b.name} ${p.name.toLowerCase()} packet`, ' class="pack"')}</div></div></article>`;
-  const inside = `<section class="inside"><div class="wrap"><div class="two head"><h2>${b.inside[0]}</h2><p class="lead">${b.inside[1]}</p></div>${cropPicks('look', (p) => `<b>${p.name}</b>`)}${products.map(view).join('')}</div></section>`;
+  const inside = `<section class="inside"><div class="wrap"><div class="two head"><h2>${b.inside[0]}</h2><p class="lead">${b.inside[1]}</p></div>${cropPicks('look', (p) => `<b>${p.name}</b>`)}<div class="views">${products.map(view).join('')}</div></div></section>`;
+  // from one packet to a full load, standing next to the headline
+  const shelfLine = `<ul class="fromto">${[['shop', packPic(b.pack === 'malnad' ? 'areca' : 'cashew', ''), 'Packets', '100 g to 1 kg'], ['wholesale', packPic('bulk', ''), 'Bulk packs', '5 to 25 kg'], ['wholesale', packPic('sack', ''), 'Sacks', '50 to 65 kg'], ['wholesale', pile(''), 'Full loads', 'By the tonne']].map(([id, img, n, s]) => `<li><a href="@${id}"><span>${img.replace('loading="lazy" ', '')}</span><strong>${n}</strong><small>${s}</small></a></li>`).join('')}</ul>`;
   const doors = `<section class="paths"><div class="wrap two"><h2>${b.paths}</h2><ul>${paths.map(([a, t, id]) => `<li><a href="@${id}"><strong>${a}</strong><span>${t}</span><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.200" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>`).join('')}</ul></div></section>`;
   const checks = `<section class="proof"><div class="wrap"><div class="two head"><h2>${b.proof[0]}</h2><p class="lead">${b.proof[1]}</p></div><dl class="four">${proof.map(([a, t]) => `<div><dt>${a}</dt><dd>${t}</dd></div>`).join('')}</dl><div class="acts">${go('about', 'Who we are', 'line')}</div></div></section>`;
   const questions = `<section class="asked"><div class="wrap two"><div><h2>Quick answers</h2><div class="acts">${go('help', 'All questions', 'line')}</div></div>${ask5(faq.slice(0, 5))}</div></section>`;
-  const home = `<section class="hero"><div class="wrap"><div class="words"><h1>${b.hero[0]}</h1><p class="lead">${b.hero[1]}</p><div class="acts">${go('wholesale', 'Get a wholesale price')}${go('shop', 'Buy a packet', 'line')}</div></div>${b.crops({ products, heap: (k, a) => heap(k, a).replace('loading="lazy"', 'fetchpriority="high"') })}</div></section>
+  const home = `<section class="hero"><div class="wrap"><div class="words"><h1>${b.hero[0]}</h1><p class="lead">${b.hero[1]}</p><div class="acts">${go('wholesale', 'Get a wholesale price')}${go('shop', 'Buy a packet', 'line')}</div>${shelfLine}</div>${b.crops({ products, heap: (k, a) => heap(k, a).replace('loading="lazy"', 'fetchpriority="high"') })}</div></section>
 <section class="supply"><div class="wrap"><div class="two head"><h2>${b.supply[0]}</h2><p class="lead">${b.supply[1]}</p></div>${stock}${sample}</div></section>
 ${band(go('wholesale', 'Ask for a wholesale price') + go('shop', 'Buy a packet', 'line'))}
 ${doors}${inside}${checks}${b.place({ places, pic })}${questions}${quoteBand()}`;
@@ -141,7 +145,7 @@ ${warn(areca)}
 
   // ---------- farmers, about, help, policies
   const farmers = `${head('Sell your crop to us', 'We buy arecanut, pepper, coffee and cashew from growers in Karnataka and Kerala. One bag or a full load, tell us what you have.')}
-<section class="forms kinds"><div class="wrap"><h2>What we are looking for</h2><ul class="four">${products.map((p) => `<li>${heap(p.key)}<h3>${p.name}</h3><p>${p.farm}</p></li>`).join('')}</ul></div></section>
+<section class="forms kinds"><div class="wrap"><h2>What we are looking for</h2><ul class="four">${products.map((p) => `<li>${heap(p.heap || p.key)}<h3>${p.name}</h3><p>${p.farm}</p></li>`).join('')}</ul></div></section>
 <section class="forms rules"><div class="wrap two"><h2>How we buy</h2><div><ol class="count">${farmSteps.map(([a, t]) => `<li><strong>${a}</strong><span>${t}</span></li>`).join('')}</ol>${confirm}</div></div></section>
 <section class="ask"><div class="wrap two"><div><h2>Tell us what you have</h2><p class="lead">Fill this in, then add two or three photos in WhatsApp. Take one with the crop in your hand and one of a nut or bean cut open.</p><h3 class="how">A better price starts here</h3><ol><li><strong>Dry it well</strong><span>Damp crop loses weight and value on the way.</span></li><li><strong>Sort before you sell</strong><span>Good and damaged pieces fetch different prices. Keep them apart.</span></li><li><strong>Keep it off the floor</strong><span>Clean sacks, on a pallet or a plank, away from the wall.</span></li></ol></div>${farm}</div></section>`;
   const contactRows = [['WhatsApp', contact.whatsapp && '+' + contact.whatsapp], ['Phone', contact.phone], ['Email', contact.email], ['Address', contact.address], ['Open', contact.hours], ['Complaints', contact.grievance]].map(([a, v]) => [a, esc(v || tba)]).filter((r) => r[1]);

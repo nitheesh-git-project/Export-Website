@@ -49,7 +49,7 @@ export const packs = [
 
 export const products = [
   {
-    id: 'arecanut', key: 'areca', name: 'Arecanut', origin: 'Coastal Karnataka and Malnad',
+    id: 'arecanut', key: 'areca', heap: 'arecamix', name: 'Arecanut', origin: 'Coastal Karnataka and Malnad',
     also: 'Also called betel nut, supari or adike',
     line: 'Cut a good nut and you will see it straight away: white flesh, brown marbling and a sound centre.',
     summary: 'White chali, red boiled and split nuts', sizing: 'Moti, Shrivardhan, Jamnagar, Jeeni', sack: '65 kg sack',
@@ -100,9 +100,9 @@ export const products = [
     line: 'A peppercorn keeps its aroma in the skin and its heat in the core. Both need slow, thorough drying.',
     summary: 'Black and white peppercorns', sizing: '500 g/l, 550 g/l and extra bold', sack: '50 kg sack',
     points: [
-      ['Aroma under the skin', 'The oils sit in the thin, dark outer layer.', 'macro1'],
-      ['White pepper inside', 'A ripe berry with its skin taken off.', 'macro2'],
-      ['Dark, even wrinkles', 'A sign the berry was dried slowly and fully.', 'whole'],
+      ['Aroma under the skin', 'The oils sit in the thin, dark outer layer.', 'heap'],
+      ['White pepper inside', 'A ripe berry with its skin taken off.', 'white'],
+      ['Dark, even wrinkles', 'A sign the berry was dried slowly and fully.', 'many'],
     ],
     buy: [['Whole black peppercorns', [130, 290, 1090], 'pepper'], ['Whole white pepper', [170, 390, 1490], 'wpepper']],
     types: [
@@ -145,7 +145,7 @@ export const products = [
     check: 'Pour a handful into water. Heavy, well-filled berries sink and light ones float. Then crush one: the smell should reach you at once.',
     keep: 'Keep it whole, sealed and out of the light. Grind only what you need, because ground pepper loses its aroma quickly.',
     grown: 'Pepper is a climbing vine. In Kerala and Coorg it grows up shade trees and areca palms, and the spikes are picked by hand when the first berries turn red.',
-    alt: { inside: 'with the dark skin open and white pepper inside', macro2: 'as white pepper, very close up' },
+    alt: { inside: 'with the dark skin open and white pepper inside', heap: 'a heap of whole peppercorns', white: 'a heap of white peppercorns', many: 'many peppercorns side by side' },
     photo: ['pepper', 'Dried black peppercorns, close up'],
     farm: 'Black pepper, dried until the berries are hard. Garbled or straight from the yard.',
   },

@@ -35,7 +35,7 @@ for (const b of Object.values(brands)) {
   // ---------- product list
   const first = ([, , , f]) => f;
   const name = (p) => p.name;
-  const sheet = (p) => `<section class="page"><header class="crop"><div><h1>${p.name}</h1><p>${p.also}. From ${p.origin}.</p></div><img src="/heap-${first(p.types[0])}.webp"></header>
+  const sheet = (p) => `<section class="page"><header class="crop"><div><h1>${p.name}</h1><p>${p.also}. From ${p.origin}.</p></div><img src="/heap-${p.heap || first(p.types[0])}.webp"></header>
     ${table(['Type', 'What it is', 'Packed in'], p.types.map(([n, t, q]) => [`<strong>${n}</strong>`, t, q]))}
     <div class="cols"><div><h3>${p.gradeTitle}</h3>${table(p.gradeHead, p.grades)}<p class="fine">${p.gradeNote}</p><h3>Good to know</h3>${table(['', ''], p.facts.filter(([a]) => /Harvest|Best|HS|GST/.test(a)).map(([a, v]) => [`<strong>${a}</strong>`, v]))}</div>
     <div><h3>${p.specTitle || (p.spec2 ? name(p) : 'Specification')}</h3>${table(['What is tested', 'Limit', 'Set by'], p.spec)}${p.spec2 ? `<h3>${p.spec2[0]}</h3>${table(['What is tested', 'Limit', 'Set by'], p.spec2[1])}` : ''}</div></div>
@@ -49,7 +49,7 @@ for (const b of Object.values(brands)) {
     .crop { display: grid; grid-template-columns: 1fr 52mm; align-items: center; margin: -14mm -15mm 4mm; padding: 9mm 15mm 7mm; background: ${k.dark}; color: ${k.light}; } .crop h1 { font-size: 34pt; } .crop p { margin-top: 3mm; font-size: 12pt; }
     .cols { display: grid; grid-template-columns: 1fr 1.12fr; gap: 9mm; } .cols td, .cols th { font-size: 9.6pt; } .fine { margin-top: 2mm; font-size: 9pt; } .warn { margin-top: 7mm; padding: 4mm 5mm; background: #ffd84a; color: #1b1300; font-weight: 500; }
     .two { display: grid; grid-template-columns: 1fr 1fr; gap: 9mm; } footer { position: absolute; left: 15mm; right: 15mm; bottom: 9mm; display: flex; justify-content: space-between; font-size: 9pt; }
-  </style><section class="page"><div class="cover"><div class="logo">${b.logo}</div><h1>Product list</h1><p>Arecanut, black pepper, coffee and cashew from South India. Packets, bulk packs, sacks and full loads.</p><div class="heaps">${products.map((p) => `<img src="/heap-${p.key}.webp">`).join('')}</div></div>
+  </style><section class="page"><div class="cover"><div class="logo">${b.logo}</div><h1>Product list</h1><p>Arecanut, black pepper, coffee and cashew from South India. Packets, bulk packs, sacks and full loads.</p><div class="heaps">${products.map((p) => `<img src="/heap-${p.heap || p.key}.webp">`).join('')}</div></div>
     <h2>What we sell</h2>${table(['Crop', 'Types and grades', 'Bulk packs', 'Sack or carton'], products.map((p) => [`<strong>${p.name}</strong>`, `${p.summary}. ${p.sizing}`, '5, 10 and 25 kg', p.sack]))}
     <div class="two"><div><h2>Smallest order</h2>${table(['', ''], packs.map(([n, s, m]) => [`<strong>${n}</strong><br>${s}`, m]))}</div><div><h2>Talk to us</h2>${table(['', ''], reach)}<p class="fine">Ask for a price with the crop, grade, quantity and place. We reply ${terms.reply}.</p></div></div><footer><span>${b.name}</span><span>${draft ? 'Draft. Terms to be confirmed' : 'Prices by quote'}</span></footer></section>${products.map(sheet).join('')}`, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
@@ -67,7 +67,7 @@ for (const b of Object.values(brands)) {
   await page.setContent(`${base}
     body { width: 1200px; height: 630px; padding: 54px 60px 0; background: ${k.dark}; color: ${k.light}; overflow: hidden; } .logo { font-size: 40px; gap: 18px; } .logo svg { color: ${k.mark}; } .logo small { font-size: 21px; margin-top: 8px; } h1 { font-size: 66px; margin-top: 40px; max-width: 1060px; }
     ul { display: grid; grid-template-columns: repeat(4, 1fr); gap: 24px; margin-top: 34px; } li { padding: 24px 18px 0; height: 300px; background: ${k.tray}; border-radius: ${b.pack === 'malnad' ? '140px 140px 0 0' : '0'}; } li:first-child { border-radius: ${b.pack === 'malnad' ? '140px 140px 0 0' : '120px 0 0 0'}; } li img { width: 100%; margin-top: 20px; }
-  </style><div class="logo">${b.logo}</div><h1>Arecanut, pepper, coffee and cashew from South India</h1><ul>${products.map((p) => `<li><img src="/heap-${p.key}.webp"></li>`).join('')}</ul>`, { waitUntil: 'networkidle' });
+  </style><div class="logo">${b.logo}</div><h1>Arecanut, pepper, coffee and cashew from South India</h1><ul>${products.map((p) => `<li><img src="/heap-${p.heap || p.key}.webp"></li>`).join('')}</ul>`, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: join(root, 'media', b.pack + '-share.jpg'), type: 'jpeg', quality: 86 });
   await page.close();
