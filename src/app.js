@@ -150,6 +150,13 @@
       document.title = page.dataset.title; scrollTo(0, 0); if (!first) { toast.hidden = true; const h = $('h1', page); h.tabIndex = -1; h.focus({ preventScroll: true }); }
     };
     addEventListener('hashchange', () => go()); go(true);
+    // the private preview hands the product list over through its own save dialog
+    if (window.claude?.use) for (const a of $$('a[download]')) a.addEventListener('click', async (e) => {
+      e.preventDefault();
+      const saver = await window.claude.use('downloads');
+      if (!saver) { a.textContent = 'Open this page in a browser to save it'; return; }
+      try { await saver.save({ filename: a.href.split('/').pop(), data: await (await fetch(a.href)).blob() }); } catch (err) { if (err.code !== 'declined') a.textContent = 'Could not save. Please try again'; }
+    });
   }
   draw();
 }
