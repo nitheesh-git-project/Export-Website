@@ -44,7 +44,7 @@ export const products = [
     line: 'A peppercorn keeps its aroma in the skin and its heat in the core. Both need slow, thorough drying.',
     points: [
       ['Aroma under the skin', 'The oils sit in the thin, dark outer layer.', 'macro1'],
-      ['Heat in the core', 'Pale, starchy core, full of bite.', 'macro2'],
+      ['White pepper inside', 'Take the dark skin off a ripe berry and this is what is left.', 'macro2'],
       ['Dark, even wrinkles', 'A sign the berry was dried slowly and fully.', 'whole'],
     ],
     buy: [['Whole black peppercorns', [130, 290, 1090]], ['Whole white pepper', [170, 390, 1490]]],
@@ -55,6 +55,7 @@ export const products = [
     check: 'Pour a handful into water. Heavy, well-filled berries sink and light ones float. Then crush one: the smell should reach you at once.',
     keep: 'Keep it whole, sealed and out of the light. Grind only what you need, because ground pepper loses its aroma quickly.',
     grown: 'Pepper is a climbing vine. In Kerala and Coorg it grows up shade trees and areca palms, and the spikes are picked by hand when the first berries turn red.',
+    alt: { inside: 'with the dark skin open and white pepper inside', macro2: 'as white pepper, very close up' },
     photo: ['pepper', 'Dried black peppercorns, close up'],
     bulk: ['10 kg', '50 kg'],
   },
@@ -62,7 +63,7 @@ export const products = [
     id: 'coffee', key: 'coffee', name: 'Coffee', origin: 'Coorg and Chikkamagaluru',
     line: 'We look at the crease, the colour and the way the bean snaps, because that is what you taste in the cup.',
     points: [
-      ['Roasted right through', 'Even colour from the edge to the centre.', 'macro2'],
+      ['Whole or ground', 'Buy the beans, or the same roast ground for the filter.', 'macro2'],
       ['Snaps clean', 'Dry and brittle, so it grinds evenly.', 'crack'],
       ['Clean centre cut', 'A straight crease and a sound, whole bean.', 'macro1'],
     ],
@@ -75,6 +76,7 @@ export const products = [
     check: 'Snap a roasted bean between two fingers. The inside should match the outside, with no pale centre. Green beans should look even, with no black or broken ones.',
     keep: 'Seal it after every use and keep it away from heat. Buy powder in small packets and finish it while it still smells fresh.',
     grown: 'In Coorg and Chikkamagaluru, coffee grows slowly under tall shade trees, often beside pepper vines. The cherries are picked ripe, then dried and hulled.',
+    alt: { inside: 'split along the crease, filled with ground coffee', macro2: 'ground, very close up' },
     photo: ['coffee', 'Roasted coffee beans, close up'],
     bulk: ['10 kg', '60 kg'],
   },
