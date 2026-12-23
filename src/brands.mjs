@@ -1,0 +1,37 @@
+// What makes each brand its own: words, logo, colours of each section and the extra artwork.
+const sprig = (c) => `<g fill="${c}"><path d="M42 8c18 14 20 36 0 56-20-20-18-42 0-56Z"/><path d="M14 40c18-2 28 8 28 28-18 2-28-8-28-28ZM70 40c-18-2-28 8-28 28 18 2 28-8 28-28Z"/><circle cx="127" cy="30" r="9"/><circle cx="111" cy="44" r="9"/><circle cx="143" cy="44" r="9"/><circle cx="119" cy="62" r="9"/><circle cx="136" cy="62" r="9"/></g>`;
+let n = 0;
+const border = (c) => { const id = 'sprig' + n++; return `<svg class="border" width="100%" height="76" aria-hidden="true"><defs><pattern id="${id}" width="170" height="76" patternUnits="userSpaceOnUse">${sprig(c)}</pattern></defs><rect width="100%" height="76" fill="url(#${id})"/></svg>`; };
+const palm = (x, y, h, c) => `<g fill="${c}"><rect x="${x - 3}" y="${y - h}" width="6" height="${h}"/>${[[-44, 6], [44, 6], [-34, -20], [34, -20], [-30, 28], [30, 28]].map(([dx, dy]) => `<path d="M${x} ${y - h}q${dx * .55} -24 ${dx} ${dy}q${-dx * .5} -10 ${-dx} ${-dy}Z"/>`).join('')}</g>`;
+const tree = (x, y, r, c) => `<g fill="${c}"><rect x="${x - 3}" y="${y - r}" width="6" height="${r}"/><circle cx="${x}" cy="${y - r * 1.5}" r="${r}"/><circle cx="${x - r * .8}" cy="${y - r * 1.1}" r="${r * .7}"/><circle cx="${x + r * .8}" cy="${y - r * 1.1}" r="${r * .7}"/></g>`;
+const land = `<svg class="land" viewBox="0 0 1440 430" role="img" aria-label="Side view of the land rising from the Karnataka and Kerala coast to the hills"><circle cx="330" cy="130" r="62" fill="#f2f0dc"/><path d="M620 430C760 250 830 210 930 170c70-30 110-90 180-110 60-10 90 50 150 40 70-10 110-60 180-50v380Z" fill="#c98a12"/><path d="M520 430c140-90 240-150 360-170 90-10 130-90 220-100 80 0 120 60 200 50 60-6 90-30 140-34v254Z" fill="#a63d1f"/><path d="M200 400c200-20 330-10 500-60 130-40 210-90 330-90 110 0 160 40 260 30 60-6 100-20 150-24v174H200Z" fill="#1d5a4a"/><path d="M0 372c90-8 180-4 260 6 160 14 330-2 480-10 240-14 440-28 700-40v102H0Z" fill="#123c3a"/><path d="M0 372c40-6 80-7 120-6 60 2 90 8 140 12-40 20-60 40-60 52H0Z" fill="#7fb4ad"/>${[[300, 384, 128], [352, 388, 164], [410, 386, 140], [470, 384, 176], [530, 380, 150], [640, 372, 132]].map((p) => palm(...p, '#123c3a')).join('')}${[[760, 366, 30], [830, 362, 38], [905, 356, 32], [980, 352, 42], [1060, 346, 34], [1140, 342, 44], [1225, 338, 36], [1310, 334, 46], [1395, 330, 38]].map((p) => tree(...p, '#0f4a3c')).join('')}</svg>`;
+
+export const brands = {
+  fourfold: {
+    dir: 'fourfold', name: 'Fourfold', pack: 'fourfold', bar: '#0f0b09',
+    fonts: 'family=Archivo:wdth,wght@100..125,300..700',
+    logo: `<svg viewBox="0 0 40 40" width="34" height="34" fill="#ef4b32" aria-hidden="true"><path d="M0 19A19 19 0 0 1 19 0V19Z"/><path d="M21 0H40A19 19 0 0 1 21 19Z"/><path d="M40 21A19 19 0 0 1 21 40V21Z"/><path d="M19 40H0A19 19 0 0 1 19 21Z"/></svg><span>Fourfold</span>`,
+    hero: ['We crack it open so you can look inside', 'Arecanut, pepper, coffee and cashew from Karnataka and Kerala. Packed from small packets to trade sacks.'],
+    packs: ['From one packet to a full sack', 'The same crop goes into every size. Only the pack changes.'],
+    shop: ['Take one home', 'Sealed packets, sold online. The same crop we sell by the sack.'],
+    steps: 'You see your lot before you pay',
+    quote: ['Ask for a price', 'Pick a crop and a pack. We reply with a price and a video of the actual lot.'],
+    order: 'Pick your packets',
+    top: '', afterHero: '', beforePacks: '', beforeFoot: '',
+  },
+  malnad: {
+    dir: 'malnad-coast', name: 'Malnad & Coast', pack: 'malnad', bar: '#123c3a',
+    fonts: 'family=Mukta:wght@400;500;600;700&family=Rozha+One',
+    logo: '<span>Malnad &amp; Coast</span>',
+    hero: ['From the hills and the coast, whole and honest', 'Coffee and pepper from the hills. Arecanut and cashew from the plains below. Packed by us, from small packets to jute sacks.'],
+    packs: ['Packed for a kitchen shelf or a warehouse floor', 'The same crop goes into every size. Only the pack changes.'],
+    shop: ['From our shelf to yours', 'Small packets, sold online. Choose a size and we pack it fresh for you.'],
+    steps: 'See your lot before you agree a price',
+    quote: ['Order the way you like', 'Tell us the crop, the pack and the place. We reply with a price and a video of the actual lot.'],
+    order: 'Fill your shelf',
+    top: border('#e3aa27'),
+    afterHero: `<section class="grows"><div class="wrap two"><h2>Where each crop grows</h2><p class="lead">Climb from the sea to the top of the Ghats and the crop changes with the height and the rain.</p></div>${land}<div class="ground"><div class="wrap three"><div><h3>The coast</h3><p><strong>Arecanut and cashew</strong></p><p>Coastal Karnataka and Kerala. Warm, humid and close to the sea.</p></div><div><h3>The foothills</h3><p><strong>Arecanut and pepper</strong></p><p>Malnad gardens, where pepper vines climb the areca palms.</p></div><div><h3>The hills</h3><p><strong>Coffee and pepper</strong></p><p>Coorg and Chikkamagaluru. Coffee grown under shade trees.</p></div></div></div></section>`,
+    beforePacks: border('#d9643f'),
+    beforeFoot: border('#f2f0dc'),
+  },
+};

@@ -1,0 +1,124 @@
+// Shared behaviour for both brands: films, crack-it-open slider, basket, checkout, quotes.
+{
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const shop = JSON.parse($('#shop-data').textContent);
+  const still = matchMedia('(prefers-reduced-motion: reduce)');
+  const small = matchMedia('(max-width: 700px)');
+  const rupees = (n) => '₹' + n.toLocaleString('en-IN');
+
+  // ---------- films: load near the screen, play only while visible
+  const films = $$('video[data-film]');
+  const setFilm = (v, on) => {
+    const b = v.parentElement.querySelector('.playpause');
+    if (on) { const p = v.play(); if (p) p.catch(() => {}); } else v.pause();
+    if (b) { b.dataset.on = on ? '1' : ''; b.setAttribute('aria-label', on ? 'Pause film' : 'Play film'); }
+  };
+  const load = (v) => { if (!v.src) { v.src = v.dataset.film + (small.matches ? '-s' : '') + '.mp4'; v.muted = true; } };
+  const near = new IntersectionObserver((es) => es.forEach((e) => {
+    const v = e.target;
+    if (e.isIntersecting) { load(v); if (!v.dataset.held && !still.matches) setFilm(v, true); } else if (v.src) v.pause();
+  }), { rootMargin: '160px' });
+  films.forEach((v) => near.observe(v));
+  $$('.playpause').forEach((b) => b.addEventListener('click', () => {
+    const v = b.parentElement.querySelector('video'), on = !b.dataset.on;
+    load(v); v.dataset.held = on ? '' : '1'; setFilm(v, on);
+  }));
+
+  // ---------- slider that cracks the product open
+  $$('[data-scrub]').forEach((box) => {
+    const v = $('video', box), r = $('input', box); let ready = false, busy = false;
+    const seek = () => { if (!ready || busy) return; const t = r.value / 1000 * (v.duration - .06); if (Math.abs(t - v.currentTime) > .02) { busy = true; v.currentTime = t; } };
+    v.addEventListener('seeked', () => { busy = false; seek(); });
+    v.addEventListener('loadeddata', () => { ready = true; seek(); });
+    new IntersectionObserver((es, o) => { if (es.some((e) => e.isIntersecting)) { o.disconnect(); v.src = v.dataset.src; v.load(); } }, { rootMargin: '400px' }).observe(box);
+    r.addEventListener('input', seek);
+  });
+
+  // ---------- basket, kept in this browser only
+  const KEY = shop.brand + '-basket';
+  let basket = {};
+  try { basket = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { /* private mode */ }
+  for (const id in basket) if (!shop.items[id] || !(basket[id] > 0)) delete basket[id];
+  const count = () => Object.values(basket).reduce((a, b) => a + b, 0);
+  const total = () => Object.entries(basket).reduce((a, [id, n]) => a + n * shop.items[id].price, 0);
+  const save = () => { try { localStorage.setItem(KEY, JSON.stringify(basket)); } catch { /* private mode */ } draw(); };
+  const set = (id, n) => { n = Math.max(0, Math.min(99, n)); if (n) basket[id] = n; else delete basket[id]; save(); };
+
+  const toast = $('.toast'); let timer;
+  const say = (text) => { $('p', toast).textContent = text; toast.hidden = false; clearTimeout(timer); timer = setTimeout(() => { toast.hidden = true; }, 5000); };
+
+  $$('form[data-buy]').forEach((f) => {
+    const id = () => [f.dataset.buy, f.elements.variant.value, f.elements.size.value].join('-');
+    const show = () => { $('[data-price]', f).textContent = rupees(shop.items[id()].price); };
+    f.addEventListener('change', show); show();
+    f.addEventListener('submit', (e) => {
+      e.preventDefault(); const it = shop.items[id()];
+      set(id(), (basket[id()] || 0) + 1); say(it.name + ', ' + it.size + ' added to your basket');
+    });
+  });
+
+  const el = (tag, props = {}, ...kids) => { const n = Object.assign(document.createElement(tag), props); n.append(...kids); return n; };
+  function draw() {
+    const c = count();
+    $$('[data-count]').forEach((n) => { n.textContent = c; });
+    const list = $('[data-lines]'); if (!list) return;
+    list.replaceChildren(...Object.entries(basket).map(([id, n]) => {
+      const it = shop.items[id], b = (t, label, fn) => { const x = el('button', { type: 'button', textContent: t, onclick: () => { const at = [...list.children].indexOf(x.closest('li')), i = $$('button', x.closest('li')).indexOf(x); fn(); const li = list.children[Math.min(at, list.children.length - 1)]; if (li) $$('button', li)[i]?.focus(); } }); x.setAttribute('aria-label', label); return x; };
+      const what = it.name + ', ' + it.size;
+      return el('li', {}, el('img', { src: it.img, alt: '', width: 72, height: 93 }),
+        el('div', { className: 'what' }, el('strong', { textContent: it.product }), el('span', { textContent: it.variant + ', ' + it.size }), el('span', { textContent: rupees(it.price) + ' each' })),
+        el('div', { className: 'stepper' }, b('−', 'One less: ' + what, () => set(id, n - 1)), el('output', { textContent: n }), b('+', 'One more: ' + what, () => set(id, n + 1))),
+        el('strong', { className: 'sum', textContent: rupees(it.price * n) }));
+    }));
+    $$('[data-total]').forEach((n) => { n.textContent = rupees(total()); });
+    $$('[data-full]').forEach((n) => { n.hidden = !c; });
+    $$('[data-empty]').forEach((n) => { n.hidden = !!c; });
+    if (c) $('[data-done]').hidden = true;
+  }
+
+  const wa = (text) => 'https://wa.me/' + shop.whatsapp + '?text=' + encodeURIComponent(text);
+  const checkout = $('form[data-checkout]');
+  if (checkout) checkout.addEventListener('submit', (e) => {
+    e.preventDefault(); if (!count()) return;
+    const g = (k) => checkout.elements[k].value.trim();
+    const lines = Object.entries(basket).map(([id, n]) => n + ' x ' + shop.items[id].name + ', ' + shop.items[id].size);
+    const text = 'Hello, I would like to order:\n' + lines.join('\n') + '\nTotal ' + rupees(total()) + '\n\n' + [g('name'), g('phone'), g('address'), g('city') + ' ' + g('pin')].join('\n');
+    const done = $('[data-done]');
+    $('a', done).href = wa(text); $('pre', done).textContent = text;
+    basket = {}; checkout.reset(); save(); done.hidden = false; $('h2', done).focus(); done.scrollIntoView({ block: 'center' });
+  });
+
+  // ---------- quote forms: write the message, then hand it to WhatsApp or email
+  $$('form[data-quote]').forEach((f) => {
+    const out = $('[data-message]', f), note = $('[data-note]', f);
+    const text = () => {
+      const g = (k) => f.elements[k].value.trim();
+      return 'Hello, please quote for ' + g('product').toLowerCase() + ' in a ' + g('pack').toLowerCase() + (g('qty') ? ', ' + g('qty') : '') + (g('dest') ? ', delivered to ' + g('dest') : '') + '.';
+    };
+    const show = () => { out.textContent = text(); $('[data-wa]', f).href = wa(text()); $('[data-mail]', f).href = 'mailto:' + shop.email + '?subject=' + encodeURIComponent('Quote request') + '&body=' + encodeURIComponent(text()); note.textContent = ''; };
+    f.addEventListener('input', show); f.addEventListener('change', show); f.addEventListener('submit', (e) => e.preventDefault()); show();
+    $('[data-copy]', f).addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(text()); note.textContent = 'Message copied.'; } catch { note.textContent = 'Could not copy. Select the message above and copy it.'; }
+    });
+  });
+
+  // ---------- menu on phones
+  const menu = $('.menu'), nav = $('#nav');
+  const shut = () => { nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); };
+  menu.addEventListener('click', () => { const o = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', String(o)); });
+  nav.addEventListener('click', (e) => { if (e.target.closest('a')) shut(); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { shut(); menu.focus(); } });
+
+  // ---------- single-file preview: every page is in the document, the hash picks one
+  const pages = $$('[data-page]');
+  if (pages.length > 1) {
+    const go = (first) => {
+      const want = location.hash.slice(1), page = pages.find((p) => p.dataset.page === want) || pages[0];
+      pages.forEach((p) => { p.hidden = p !== page; });
+      $$('#nav a, .brand').forEach((a) => { if (a.hash === '#' + page.dataset.page) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+      document.title = page.dataset.title; scrollTo(0, 0); if (!first) { toast.hidden = true; const h = $('h1', page); h.tabIndex = -1; h.focus({ preventScroll: true }); }
+    };
+    addEventListener('hashchange', () => go()); go(true);
+  }
+  draw();
+}
