@@ -10,7 +10,7 @@ const emblem = `<svg class="emblem" viewBox="0 0 100 120" width="38" height="45"
 
 export const brands = {
   fourfold: {
-    dir: 'fourfold', name: 'Fourfold', pack: 'fourfold', bar: '#0f0b09',
+    dir: 'fourfold', name: 'Fourfold', pack: 'fourfold', bar: '#0f0b09', counter: true,
     fonts: 'family=Archivo:wdth,wght@100..125,300..700',
     logo: `<svg viewBox="0 0 40 40" width="34" height="34" fill="#ef4b32" aria-hidden="true"><path d="M0 19A19 19 0 0 1 19 0V19Z"/><path d="M21 0H40A19 19 0 0 1 21 19Z"/><path d="M40 21A19 19 0 0 1 21 40V21Z"/><path d="M19 40H0A19 19 0 0 1 19 21Z"/></svg><span>Fourfold</span>`,
     hero: ['We crack it open so you can look inside', 'Arecanut, pepper, coffee and cashew from Karnataka and Kerala. Packed from small packets to trade sacks.'],

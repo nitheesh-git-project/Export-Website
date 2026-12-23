@@ -51,7 +51,10 @@
   $$('form[data-buy]').forEach((f) => {
     const id = () => [f.dataset.buy, f.elements.variant.value, f.elements.size.value].join('-');
     const shot = $('.shot img, img.pack', f.closest('article, section'));
-    const show = () => { $('[data-price]', f).textContent = rupees(shop.items[id()].price); const src = $('[name=variant]:checked', f).dataset.pack; if (shot && shot.getAttribute('src') !== src) shot.src = src; };
+    const show = () => {
+      $('[data-price]', f).textContent = rupees(shop.items[id()].price);
+      $$('[data-for]', f).forEach((n) => { n.textContent = rupees(shop.items[[f.dataset.buy, f.elements.variant.value, n.dataset.for].join('-')].price); });
+      const src = $('[name=variant]:checked', f).dataset.pack; if (shot && shot.getAttribute('src') !== src) shot.src = src; };
     f.addEventListener('change', show); show();
     f.addEventListener('submit', (e) => {
       e.preventDefault(); const it = shop.items[id()];

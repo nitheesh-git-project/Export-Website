@@ -35,7 +35,50 @@
   .turn { border-top: 1px solid #150a07; }
   .own { background: #20302e; color: #f7efe4; --act: #c3d2c4; --act-2: #dce7dc; --on-act: #14211f; }
   .shot img { width: 72%; }
-  .cards h3 { font-size: 24px; }
+
+  /* the shop: pick a crop, see one pack, use one order panel */
+  .counter { margin-top: clamp(28px, 4cqi, 56px); }
+  .counter label { position: relative; display: block; }
+  .counter input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+  .crops fieldset { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .crops legend { position: absolute; clip-path: inset(50%); }
+  .crops span { display: flex; align-items: center; gap: 16px; height: 100%; padding: 12px 12px 16px 4px; border-bottom: 1px solid #150a07; transition: box-shadow .18s; }
+  .crops img { width: 52px; }
+  .crops b { font: var(--sub); }
+  .crops small { display: block; margin-top: 4px; font: 400 16px/1.3 var(--body); }
+  .crops input:hover + span { box-shadow: inset 0 -2px #150a07; }
+  .crops input:checked + span { box-shadow: inset 0 -5px #150a07; }
+  .counter article { display: none; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); margin-top: 28px; }
+  .counter:has([value=areca]:checked) .areca-card, .counter:has([value=pepper]:checked) .pepper-card, .counter:has([value=coffee]:checked) .coffee-card, .counter:has([value=cashew]:checked) .cashew-card, .counter:not(:has([name=crop]:checked)) .areca-card { display: grid; }
+  .counter .shot { aspect-ratio: auto; min-height: clamp(520px, 42cqi, 600px); background: color-mix(in srgb, var(--leaf) 52%, #f5eee7); overflow: clip; }
+  .counter .shot::before { inset: auto 0 0 14%; height: 86%; }
+  .counter .pepper-card .shot::before, .counter .coffee-card .shot::before { inset: auto 14% 0 0; }
+  .counter .shot img { width: clamp(260px, 27cqi, 380px); }
+  /* light packs stand on the deep colour of the pair, dark packs on the light one */
+  .counter .cashew-card .shot { --leaf: #a23c1d; background: #8c2f16; }
+  .counter .areca-card:has([data-cut]:checked) .shot { --leaf: #cc4a26; background: #b93a1a; }
+  .counter .pepper-card:has([data-cut]:checked) .shot { --leaf: #304845; background: #20302e; }
+  .counter .coffee-card:has([data-cut]:checked) .shot { --leaf: #733022; background: #5a2119; }
+  .counter .cashew-card:has([data-cut]:checked) .shot { --leaf: #eeb02b; background: #f6d078; }
+  .panel { display: flex; flex-direction: column; padding-left: clamp(24px, 5cqi, 76px); }
+  .panel h3 { font: 300 clamp(34px, 3.6cqi, 56px)/1.05 var(--body); font-stretch: 116%; letter-spacing: -.03em; }
+  .panel > p { margin-top: 10px; font-size: 18px; }
+  .order { flex: 1; align-content: space-between; gap: 28px; margin-top: 32px; }
+  .types { border-top: 1px solid #150a07; }
+  .types span { display: flex; align-items: center; gap: 14px; min-height: 56px; border-bottom: 1px solid #150a07; font-size: 18px; }
+  .types span::before { content: ""; width: 20px; height: 20px; border: 2px solid #150a07; border-radius: 50%; }
+  .types input:hover + span::before { background: #d8cabd; }
+  .types input:checked + span { font-weight: 600; }
+  .types input:checked + span::before { background: #150a07; box-shadow: inset 0 0 0 3px #f5eee7; }
+  .sizes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 2px solid #150a07; }
+  .sizes label + label { border-left: 2px solid #150a07; }
+  .sizes span { display: grid; gap: 2px; padding: 13px 16px 14px; font: 600 19px/1.25 var(--body); transition: background .15s, color .15s; }
+  .sizes small { font: 400 17px/1.3 var(--body); }
+  .sizes input:hover + span { background: #e6dacd; }
+  .sizes input:checked + span { background: #150a07; color: #f5eee7; }
+  .order .pay { flex-wrap: nowrap; gap: 24px; }
+  .order .pay strong { min-width: 3.1em; font: 300 clamp(36px, 3.4cqi, 50px)/1 var(--body); font-stretch: 110%; letter-spacing: -.02em; }
+  .order .btn { flex: 1; min-height: 64px; font-size: 18px; }
 
   .look, .forms, .grown, .plain { background: #0f0b09; }
   .open { background: #0f0b09; border-top: 1px solid #3a302a; }
@@ -55,7 +98,18 @@
     .stage .pack { width: 19%; bottom: 8%; }
     .playpause { left: auto; right: 12px; top: 10px; bottom: auto; translate: none; }
     .open .split { gap: 8px; }
-    .cards .shot { aspect-ratio: 1 / 1.3; }
     .shot img { width: 84%; }
+    .crops span { flex-direction: column; align-items: flex-start; gap: 10px; padding: 0 6px 14px 0; }
+    .crops img { width: 44px; }
+    .crops b { display: flex; flex: 1; flex-direction: column; justify-content: space-between; font-size: 16px; }
+    .crops small { font-size: 15px; }
+    .counter article { grid-template-columns: minmax(0, 1fr); margin-top: 20px; }
+    .counter .shot { min-height: 0; aspect-ratio: 1 / 1.02; }
+    .counter .shot img { width: 58%; }
+    .panel { padding: 24px 0 0; }
+    .order { gap: 24px; margin-top: 24px; }
+    .sizes span { padding: 11px 12px 12px; }
+    .order .pay { gap: 14px; }
+    .order .pay strong { min-width: 2.6em; }
   }
 }

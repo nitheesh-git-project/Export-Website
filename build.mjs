@@ -46,7 +46,15 @@ function site(b) {
   const band = (more) => `<section class="packs">${b.beforePacks}<div class="wrap"><div class="two head"><h2>${b.packs[0]}</h2><p class="lead">${b.packs[1]}</p></div>${packRow}${more ? `<div class="acts">${go('packs', 'See the packs up close')}</div>` : ''}</div></section>`;
   const packBand = band(true);
   const sample = samplePrices ? '<p class="fine">Sample prices for now. We will put your real ones in before launch.</p>' : '';
-  const shelf = (h) => `<section class="shelf"><div class="wrap"><div class="two head"><${h}>${b.shop[0]}</${h}><p class="lead">${b.shop[1]}</p></div><div class="cards">${products.map((p) => `<article class="${p.key}-card"><a class="shot" href="@${p.id}" aria-label="${p.name}">${packPic(p.key, `${b.name} ${p.name.toLowerCase()} packet`)}</a><h3><a href="@${p.id}">${p.name}</a></h3>${buy(p)}</article>`).join('')}</div>${sample}</div></section>`;
+  // one crop at a time: pick it along the top, then see its pack and one order panel
+  const order = (p) => `<form class="buy order" data-buy="${p.id}">
+<fieldset><legend>Type</legend><div class="types">${p.buy.map(([v, , pack], i) => `<label><input type="radio" name="variant" value="${slug(v)}" data-pack="${media(`${b.pack}-${pack}.webp`)}"${/cut$|^w|ground/.test(pack) ? ' data-cut="1"' : ''}${i ? '' : ' checked'}><span>${v}</span></label>`).join('')}</div></fieldset>
+<fieldset><legend>Packet</legend><div class="sizes">${sizes.map((s, i) => `<label><input type="radio" name="size" value="${slug(s)}"${i === 1 ? ' checked' : ''}><span>${s}<small data-for="${slug(s)}">${rupees(p.buy[0][1][i])}</small></span></label>`).join('')}</div></fieldset>
+<div class="pay"><strong data-price>${rupees(p.buy[0][1][1])}</strong><button class="btn main" type="submit" aria-label="Add ${esc(p.name.toLowerCase())} to basket">Add to basket</button></div></form>`;
+  const counter = () => `<div class="counter"><form class="crops"><fieldset><legend>Choose a crop</legend>${products.map((p, i) => `<label><input type="radio" name="crop" value="${p.key}"${i ? '' : ' checked'}><span>${packPic(p.key, '')}<b>${p.name}<small>From ${rupees(Math.min(...p.buy.map((v) => v[1][0])))}</small></b></span></label>`).join('')}</fieldset></form>
+${products.map((p) => `<article class="${p.key}-card"><a class="shot" href="@${p.id}" aria-label="See ${esc(p.name.toLowerCase())} up close">${packPic(p.key, `${b.name} ${p.name.toLowerCase()} packet`)}</a><div class="panel"><h3>${p.name}</h3><p>Grown in ${p.origin}</p>${order(p)}</div></article>`).join('')}</div>`;
+  const cards = () => `<div class="cards">${products.map((p) => `<article class="${p.key}-card"><a class="shot" href="@${p.id}" aria-label="${p.name}">${packPic(p.key, `${b.name} ${p.name.toLowerCase()} packet`)}</a><h3><a href="@${p.id}">${p.name}</a></h3>${buy(p)}</article>`).join('')}</div>`;
+  const shelf = (h) => `<section class="shelf"><div class="wrap"><div class="two head"><${h}>${b.shop[0]}</${h}><p class="lead">${b.shop[1]}</p></div>${b.counter ? counter() : cards()}${sample}</div></section>`;
 
   const crop = (p, i) => `<section class="crop ${p.key}${i % 2 ? ' flip' : ''}"><div class="wrap split"><div class="words"><h2>${p.name}</h2><p class="lead">${p.line}</p><dl>${p.points.map(([a, t]) => `<div><dt>${a}</dt><dd>${t}</dd></div>`).join('')}</dl><div class="foot"><div class="acts">${go(p.id, 'See ' + p.name.toLowerCase())}<p>From ${rupees(p.buy[0][1][0])} a packet</p></div></div></div><div class="stage">${film(p.key, `${p.name} cracking open, closeup film`)}${packPic(p.key, `${b.name} ${p.name.toLowerCase()} packet`, ' class="pack"')}</div></div></section>`;
 
@@ -124,7 +132,9 @@ ${data}
   const links = (h) => h.replace(/href="@([a-z-]+)"/g, (_, id) => { if (!pages.some((p) => p[0] === id)) throw Error('Broken link: ' + id); return `href="${url(id)}"`; });
 
   const out = join(root, 'dist', b.dir + (preview ? '-preview' : ''));
-  rmSync(out, { recursive: true, force: true }); mkdirSync(join(out, 'media'), { recursive: true });
+  // --keep writes over the last build instead of clearing it first
+  if (!process.argv.includes('--keep')) rmSync(out, { recursive: true, force: true });
+  mkdirSync(join(out, 'media'), { recursive: true });
   if (preview) {
     const all = pages.map(([id, t, , h], i) => `<main data-page="${id}" data-title="${esc(t)}"${i ? ' hidden' : ' id="main"'}>${h}</main>`).join('\n');
     writeFileSync(join(out, 'index.html'), links(doc(b.name, `A complete website for ${b.name}, a seller of arecanut, black pepper, coffee and cashew. It has a home page, a page for each product with closeup films and a slider that cracks the product open, a packaging page that shows every pack front and back, a packet shop with a basket, and a wholesale quote form.`, head('home').replace(/<a class="skip".*?<\/a>/, '') + all + foot)));
