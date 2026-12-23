@@ -117,7 +117,7 @@ const M={
   +at(arch(66,120,868,1010,434,`background:${d}`))+at(arch(80,134,840,982,420,`background:${CR};overflow:hidden`),at('left:0;top:360px;transform:scale(1.07);transform-origin:0 0',scene(k,786,560)))
   +at('left:0;right:0;top:172px;text-align:center',emblem(150,d))+at(`left:0;right:0;top:338px;text-align:center;font:400 96px/1 Rozha One`,'Malnad &amp; Coast')
   +at('left:0;right:0;top:445px;text-align:center;font:600 34px/1 Mukta','From the hills and the shore')
-  +pic('coffee',`left:50%;top:790px;width:330px;transform:translate(-50%,-50%) rotate(12deg);filter:drop-shadow(0 20px 14px rgba(20,8,4,.5))`)
+  +heap(k,500,1000,700)
   +at(`left:0;right:0;top:1010px;height:290px;background:${f}`)+at(`left:0;right:0;top:1022px;height:5px;background:${GO}`)+at(`left:0;right:0;top:1283px;height:5px;background:${GO}`)
   +at(`left:76px;right:76px;top:1050px;color:${CR};display:flex;justify-content:space-between;align-items:center`,`<div style="font:400 112px/1 Rozha One">Coffee<div style="font:600 36px/1.25 Mukta;margin-top:8px">Roasted beans<br>Coorg and Chikkamagaluru</div></div><div style="text-align:right;font:400 148px/.9 Rozha One">10 kg<div style="font:600 32px/1 Mukta;margin-top:18px">Net quantity</div></div>`)
  },

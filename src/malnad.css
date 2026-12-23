@@ -25,8 +25,12 @@
   .hero.item .split { padding-block: 32px clamp(64px, 6cqi, 88px); }
   .crop:not(.flip) .split { grid-template-columns: min(42cqi, 620px, calc(var(--fit) * .8)) minmax(0, 1fr); }
   .crop:not(.flip) .stage { order: -1; }
-  .stage .pack { width: 30%; bottom: -7%; right: -7%; }
-  .flip .stage .pack { right: auto; left: -7%; }
+  .stage .pack { width: 41%; bottom: -8%; right: -8%; }
+  .flip .stage .pack { right: auto; left: -8%; }
+  .crop .film video { translate: 0 -9%; } /* lifts the crop so the pack has its corner to itself */
+  .crop.coffee .film video { scale: .9; translate: -3% -11%; }
+  .crop.cashew .film video { scale: .8; translate: -4% -13%; }
+  .crop.cashew.flip .film video { translate: 4% -13%; }
   .areca { background: #a63d1f; --act: #f2f0dc; --act-2: #fff; --on-act: #a63d1f; --pick: #f2f0dc; --on-pick: #7e2b13; }
   .pepper { background: #123c3a; }
   .coffee { background: #4b1f2b; --on-act: #4b1f2b; --on-pick: #4b1f2b; }
@@ -74,7 +78,7 @@
   footer { background: #a63d1f; }
 
   @container page (max-width: 900px) {
-    .stage .pack { width: 34%; }
+    .stage .pack { width: 43%; }
   }
   @container page (max-width: 640px) {
     .brand { font-size: 21px; line-height: 1; } .brand > span { width: min-content; white-space: normal; }
@@ -84,7 +88,7 @@
     .hero:not(.item) .stage { order: 0; }
     .hero:not(.item) .split { gap: 30px; padding-top: 14px; }
     .stage { width: 100%; justify-self: center; padding: 8px; border-width: 3px; }
-    .stage .pack { width: 30%; right: -2%; bottom: -8%; }
+    .stage .pack { width: 40%; right: -2%; bottom: -8%; }
     .flip .stage .pack { left: -2%; }
     .ground .three { gap: 14px; }
     .look img { aspect-ratio: 1; border-radius: 50cqi 50cqi 8px 8px; }
