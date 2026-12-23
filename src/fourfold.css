@@ -17,8 +17,12 @@
   .hero:not(.item) .words { margin-right: -7cqi; }
   .flip .split { grid-template-columns: min(54cqi, 860px, var(--fit)) minmax(0, 1fr); }
   .flip .stage { order: -1; margin: 0 0 0 calc(-1 * clamp(0px, 3cqi, 48px)); }
-  .stage .pack { width: 17%; right: 7%; bottom: 3%; }
-  .flip .stage .pack { right: auto; left: 7%; }
+  .stage .pack { width: 28%; right: 5%; bottom: 1.5%; filter: brightness(1.1) drop-shadow(0 0 26px rgb(245 238 231 / .16)); }
+  .flip .stage .pack { right: auto; left: 5%; }
+  .crop .film video { translate: 0 -7%; } /* lifts the crop so the pack has its corner to itself */
+  .crop.coffee .film video { scale: .9; translate: -3% -9%; }
+  .crop.cashew .film video { scale: .8; translate: -7% -10%; }
+  .crop.cashew.flip .film video { translate: 7% -10%; }
   .playpause { left: 50%; bottom: 3%; translate: -50% 0; background: rgb(245 238 231 / .14); }
   .playpause:hover { background: #ef4b32; color: #150a07; }
 
@@ -95,7 +99,9 @@
     .crop .words { margin-top: -30px; }
     .hero .split, .crop .split { gap: 0; padding-block: 0 32px; }
     .packs .wrap, .shelf, .ask { padding-block: 44px; }
-    .stage .pack { width: 19%; bottom: 8%; }
+    .stage .pack, .flip .stage .pack { width: 31%; right: 5%; left: auto; bottom: 7%; }
+    .crop .film video { translate: 0 -9%; }
+    .crop.cashew .film video, .crop.cashew.flip .film video { scale: .76; translate: -9% -13%; }
     .playpause { left: auto; right: 12px; top: 10px; bottom: auto; translate: none; }
     .open .split { gap: 8px; }
     .shot img { width: 84%; }

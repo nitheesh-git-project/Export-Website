@@ -1,7 +1,9 @@
-const {chromium}=require('playwright');const fs=require("fs");const K=require('./brandart.cjs');const {A,qm,emblem,PL,tile,veg,bars,ico,leaf,ball,palm}=K;
+const {chromium}=require('playwright');const fs=require('fs');const K=require('./brandart.cjs');const {A,qm,emblem,PL,tile,veg,bars,ico,leaf,ball,palm}=K;
 const FONT='<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,100..900&family=Rozha+One&family=Mukta:wght@400;500;600;700;800&display=block" rel="stylesheet">';
 const at=(s,h='',c='')=>`<div class="${c}" style="position:absolute;${s}">${h}</div>`;
 const pic=(k,s)=>`<img src="${A+k}_w.webp" style="position:absolute;${s}">`;
+// the crop in a full heap: centred on x, standing on y
+const heap=(k,x,y,w,b=1)=>`<img src="${A+(k=='ground'?'ground_w':'heap_'+k)}.webp" style="position:absolute;left:${x-w/2}px;bottom:calc(100% - ${y}px);width:${w}px;filter:brightness(${b}) drop-shadow(0 14px 16px rgba(20,6,2,.30))">`;
 // what each packet says. Origins, grades and tips match the website copy.
 const P={
  areca:{n:'Arecanut',s:'Whole, white chali',o:'Coastal Karnataka and Malnad',g:'White chali',f:'Whole nut',i:0,c:'Cut one across the middle. Look for white flesh, sharp brown veins and no dark ring.',k:'Keep it dry, with a little air around it. Close the zip after every use.',ing:'Arecanut',cut:'areca'},
@@ -28,10 +30,10 @@ const F={
  front(k){const p=P[k],[a,b,d]=FC[k],c=fi(k),r=730,y=290;
   const lg=p.n.length>9;
   return `<body style="background:${a};color:${c};font-family:Archivo">`+seal(c,d)
-  +disc(p.i,r,y,b)
+  +disc(p.i,r,y,b).replace(`width="${r}" height="${r}"`,`width="960" height="750" viewBox="0 0 ${r} ${r}" preserveAspectRatio="none"`).replace(/left:\d+px/,`left:${p.i==0||p.i==3?40:0}px`)
   +at(`left:76px;top:206px;display:flex;align-items:center;gap:20px`,qm(66,c,p.i,b==='#f6b48c'||b==='#c3d2c4'||b==='#ee9a55'?b:(b))+`<span style="font:650 56px/1 Archivo;font-stretch:122%;letter-spacing:-1.500px;color:${c}">Fourfold</span>`)
   +at(`right:80px;top:214px;text-align:right;font:500 23px/1.2 Archivo;color:${c}`,'Packed at<br>the source')
-  +pic(p.cut,`left:${p.i==0||p.i==3?565:435}px;top:${y+r/2+ (k=='ground'?40:0)}px;width:${W1[k]*1.16}px;transform:translate(-50%,-50%) rotate(${{coffee:14,cashew:-8,cashew240:-8,cashewcut:-10}[k]||0}deg);filter:drop-shadow(0 26px 22px rgba(20,6,2,.42))`)
+  +heap(k,500,1046,({ground:860,arecacut:850,cashew240:890})[k]||940,{pepper:1.3,coffee:1.12}[k])
   +at(`left:74px;right:60px;top:1052px;font:600 ${lg?120:134}px/1 Archivo;font-stretch:${lg?88:104}%;letter-spacing:-4px;white-space:nowrap`,p.n)
   +at(`left:80px;top:${1180}px;font:450 35px/1 Archivo`,p.s)
   +at(`right:80px;top:1171px`,veg(42))
@@ -95,7 +97,7 @@ const M={
   +at('left:0;right:0;top:246px;text-align:center',emblem(116,d))
   +at(`left:0;right:0;top:374px;text-align:center;font:400 62px/1 Rozha One;color:${d}`,'Malnad &amp; Coast')
   +at(`left:0;right:0;top:438px;text-align:center;font:600 25px/1 Mukta;color:${d}`,'From the hills and the shore')
-  +pic(p.cut,`left:50%;top:${k=='ground'?790:760}px;width:${W1[k]*({cashew:.78,cashew240:.78,cashewcut:.78,ground:.8}[k]||.8)}px;transform:translate(-50%,-50%) rotate(${{coffee:12,cashew:-6,cashew240:-6}[k]||0}deg);filter:drop-shadow(0 20px 14px rgba(20,8,4,.5))`)
+  +at(arch(107,217,786,752,393,'overflow:hidden'),at('left:-107px;top:-217px;width:1000px;height:1000px',heap(k,500,972,({ground:640,arecacut:570,cashew240:590})[k]||700)))
   // ribbon with the crop's name
   +at('left:0;top:948px',`<svg width="1000" height="200" viewBox="0 0 1000 200"><path d="M30 44H150V184H30L64 114Z" fill="${d}"/><path d="M970 44H850V184H970L936 114Z" fill="${d}"/><path d="M96 160H150V184Z" fill="#000" opacity=".5"/><path d="M904 160H850V184Z" fill="#000" opacity=".5"/><rect x="96" y="14" width="808" height="146" fill="${f}"/><g class="foil"><rect x="96" y="24" width="808" height="4" fill="${GO}"/><rect x="96" y="146" width="808" height="4" fill="${GO}"/></g></svg>`)
   +at(`left:96px;right:96px;top:${lg?984:978}px;text-align:center;font:400 ${lg?108:122}px/1 Rozha One;color:${{cashew:d,cashew240:d,wpepper:d}[k]||CR}`,p.n)
@@ -135,7 +137,7 @@ const M={
 const S={fourfold:F,malnad:M};
 const MASK='<style>body,body *{background-image:none!important;color:#000!important;border-color:#000!important;box-shadow:none!important;fill:#000;stroke:#000;filter:none!important}svg *{fill:#000!important;stroke:#000!important}img{filter:brightness(0)!important}.foil,.foil *{color:#fff!important}div.foil:empty{background:#fff!important}svg.foil *,g.foil *,.foil svg *{fill:#fff!important}</style>';
 module.exports={P,FC,MC,GO,CR,INK,scene,FONT,S};
-if(require.main===module)(async()=>{fs.mkdirSync(__dirname+"/out",{recursive:true});const px=process.env.HTTPS_PROXY||process.env.https_proxy;const b=await chromium.launch(px?{proxy:{server:px}}:{});const only=process.argv.slice(2);
+if(require.main===module)(async()=>{fs.mkdirSync(__dirname+'/out',{recursive:true});const px=process.env.HTTPS_PROXY||process.env.https_proxy;const b=await chromium.launch(px?{proxy:{server:px}}:{});const only=process.argv.slice(2);
  const jobs=[];for(const br in S){for(const k in P){jobs.push([br,k,()=>S[br].front(k),1]);jobs.push([br,k+'-back',()=>S[br].back(k),0])}for(const x of['bulk','bulkside','sack'])jobs.push([br,x,S[br][x],0])}
  const L=jobs.filter(([a,k])=>!only.length||only.some(o=>(a+'_'+k).startsWith(o)));
  const run=async(q)=>{const p=await b.newPage({viewport:{width:1000,height:1420},deviceScaleFactor:2});p.on('requestfailed',r=>console.log('fail',r.url().slice(0,90)));
