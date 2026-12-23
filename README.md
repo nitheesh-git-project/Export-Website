@@ -31,3 +31,18 @@ The brand names, headlines and colours are in `src/brands.mjs`, `src/fourfold.cs
 - The films and packs are 3D renders and some photos are stock. Swap in your own footage by replacing the files in `media/` with the same names.
 - Orders and quotes open as a ready written WhatsApp message or email. Online payment is not connected yet.
 - The basket is kept in the visitor's own browser.
+
+## Photo sources
+
+The films, pack labels and close-ups are built from these photos. Swap in photos of your own goods when you have them.
+
+| Used for | Source | Terms |
+| --- | --- | --- |
+| Black and white pepper | Pexels photo 33948998 | Pexels licence |
+| Pepper close-up | Pexels photo 5001423 | Pexels licence |
+| Coffee bean | Pexels photo 33788268 | Pexels licence |
+| Ground coffee | Pexels photo 5908468 | Pexels licence |
+| Cashew | Pexels photo 4663476 | Pexels licence |
+| Arecanut skin and cut faces | K.E. Clancy, USDA APHIS PPQ, from the Fruit and Seed Family ID on idtools.org | No terms stated on the page. Confirm before launch or replace |
+
+The films are 3D scenes made from these photos, not footage of your own lots.
