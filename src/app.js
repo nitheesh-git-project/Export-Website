@@ -13,7 +13,8 @@
     if (on) { const p = v.play(); if (p) p.catch(() => {}); } else v.pause();
     if (b) { b.dataset.on = on ? '1' : ''; b.setAttribute('aria-label', on ? 'Pause film' : 'Play film'); }
   };
-  const load = (v) => { if (!v.src) { v.src = v.dataset.film + (small.matches ? '-s' : '') + '.mp4'; v.muted = true; } };
+  // Skip the fade-in the first time, so a film never opens on black.
+  const load = (v) => { if (!v.src) { v.addEventListener('loadedmetadata', () => { v.currentTime = .6; }, { once: true }); v.src = v.dataset.film + (small.matches ? '-s' : '') + '.mp4'; v.muted = true; } };
   const near = new IntersectionObserver((es) => es.forEach((e) => {
     const v = e.target;
     if (e.isIntersecting) { load(v); if (!v.dataset.held && !still.matches) setFilm(v, true); } else if (v.src) v.pause();

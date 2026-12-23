@@ -44,7 +44,7 @@ export const products = [
     line: 'A peppercorn keeps its aroma in the skin and its heat in the core. Both need slow, thorough drying.',
     points: [
       ['Aroma under the skin', 'The oils sit in the thin, dark outer layer.', 'macro1'],
-      ['White pepper inside', 'Take the dark skin off a ripe berry and this is what is left.', 'macro2'],
+      ['White pepper inside', 'A ripe berry with its skin taken off.', 'macro2'],
       ['Dark, even wrinkles', 'A sign the berry was dried slowly and fully.', 'whole'],
     ],
     buy: [['Whole black peppercorns', [130, 290, 1090]], ['Whole white pepper', [170, 390, 1490]]],
@@ -63,7 +63,7 @@ export const products = [
     id: 'coffee', key: 'coffee', name: 'Coffee', origin: 'Coorg and Chikkamagaluru',
     line: 'We look at the crease, the colour and the way the bean snaps, because that is what you taste in the cup.',
     points: [
-      ['Whole or ground', 'Buy the beans, or the same roast ground for the filter.', 'macro2'],
+      ['Whole or ground', 'The same roast, as beans or powder.', 'macro2'],
       ['Snaps clean', 'Dry and brittle, so it grinds evenly.', 'crack'],
       ['Clean centre cut', 'A straight crease and a sound, whole bean.', 'macro1'],
     ],
