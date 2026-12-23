@@ -24,7 +24,7 @@ const FC={areca:['#b93a1a','#f6b48c','#2a0d05'],pepper:['#20302e','#c3d2c4','#0d
 const fi=k=>({cashew:'#3b1508',cashew240:'#3b1508',arecacut:'#3a1206',wpepper:'#14211f',ground:'#33100a'}[k]||INK);
 const disc=(i,r,y,c)=>{const L=i==0||i==3,x=L?1000-r:0,T=i<2;const d=[`M0 ${r}A${r} ${r} 0 0 1 ${r} 0V${r}Z`,`M0 0H${r}A${r} ${r} 0 0 1 0 ${r}Z`,`M${r} 0A${r} ${r} 0 0 1 0 ${r}V0Z`,`M${r} ${r}H0A${r} ${r} 0 0 1 ${r} 0Z`];
  const e=[`M0 ${r}A${r} ${r} 0 0 1 ${r} 0V${r}Z`,`M0 0H${r}A${r} ${r} 0 0 1 0 ${r}Z`,`M${r} 0A${r} ${r} 0 0 1 0 ${r}V0Z`,`M${r} ${r}H0A${r} ${r} 0 0 1 ${r} 0Z`];return `<svg width="${r}" height="${r}" style="position:absolute;left:${x}px;top:${y}px"><path d="${e[i]}" fill="${c}"/></svg>`};
-const cells=(a,c,top,sz=25)=>at(`left:80px;right:80px;top:${top}px;display:grid;grid-template-columns:1.35fr 1fr 1fr;border-top:3px solid ${c};color:${c}`,a.map(([l,v],i)=>`<div style="padding:14px ${i<a.length-1?18:0}px 0 ${i?20:0}px;${i?`border-left:3px solid ${c}`:''};min-height:112px;font:500 ${sz}px/1.18 Archivo"><span style="opacity:.78;font-weight:400">${l}</span><br><b style="font-weight:650">${v}</b></div>`).join(''));
+const cells=(a,c,top,sz=25)=>at(`left:80px;right:80px;top:${top}px;display:grid;grid-template-columns:1.42fr .92fr 1fr;border-top:3px solid ${c};color:${c}`,a.map(([l,v],i)=>`<div style="padding:14px ${i<a.length-1?18:0}px 0 ${i?20:0}px;${i?`border-left:3px solid ${c}`:''};min-height:112px;font:500 ${sz}px/1.18 Archivo"><span style="opacity:.78;font-weight:400">${l}</span><br><b style="font-weight:650">${v}</b></div>`).join(''));
 const seal=(c,bg,words='Press to close')=>at(`left:0;right:0;top:0;height:86px;background:${bg}`)+at(`left:44px;top:92px;font:500 20px Archivo;color:${c};opacity:.85`,'Tear here')+at(`left:0;right:0;top:104px;height:0;border-top:3px dashed ${c};opacity:.45;margin:0 40px 0 150px`);
 const F={
  front(k){const p=P[k],[a,b,d]=FC[k],c=fi(k),r=730,y=290;
@@ -32,12 +32,12 @@ const F={
   return `<body style="background:${a};color:${c};font-family:Archivo">`+seal(c,d)
   +disc(p.i,r,y,b).replace(`width="${r}" height="${r}"`,`width="960" height="750" viewBox="0 0 ${r} ${r}" preserveAspectRatio="none"`).replace(/left:\d+px/,`left:${p.i==0||p.i==3?40:0}px`)
   +at(`left:76px;top:206px;display:flex;align-items:center;gap:20px`,qm(66,c,p.i,b==='#f6b48c'||b==='#c3d2c4'||b==='#ee9a55'?b:(b))+`<span style="font:650 56px/1 Archivo;font-stretch:122%;letter-spacing:-1.500px;color:${c}">Fourfold</span>`)
-  +at(`right:80px;top:214px;text-align:right;font:500 23px/1.2 Archivo;color:${c}`,'Packed at<br>the source')
+  +at(`right:80px;top:209px;text-align:right;font:550 27px/1.15 Archivo;color:${c}`,'Packed at<br>the source')
   +heap(k,500,1046,({ground:860,arecacut:850,cashew240:890})[k]||940,{pepper:1.3,coffee:1.12}[k])
   +at(`left:74px;right:60px;top:1052px;font:600 ${lg?120:134}px/1 Archivo;font-stretch:${lg?88:104}%;letter-spacing:-4px;white-space:nowrap`,p.n)
-  +at(`left:80px;top:${1180}px;font:450 35px/1 Archivo`,p.s)
+  +at(`left:80px;top:${1183}px;font:500 39px/1 Archivo`,p.s)
   +at(`right:80px;top:1171px`,veg(42))
-  +cells([['Grown in',p.o],['Grade',p.g],['Net quantity','<span style="font-size:44px;line-height:1;letter-spacing:-1px">250 g</span>']],c,1236,24)
+  +cells([['Grown in',p.o],['Grade',p.g],['Net quantity','<span style="font-size:44px;line-height:1;letter-spacing:-1px">250 g</span>']],c,1232,28)
  },
  back(k){const p=P[k],[a,b,d]=FC[k],c=fi(k);
   return `<body style="background:${a};color:${c};font-family:Archivo">`+seal(c,d)
@@ -51,9 +51,10 @@ const F={
  },
  bulk(){const c='#20302e',b='#c3d2c4';return `<body style="background:${c};color:${INK};font-family:Archivo">`
   +`<svg width="1000" height="1000" viewBox="0 0 40 40" style="position:absolute;left:0;top:-90px;transform:scale(1.18)">${K.LEAF.map((d,i)=>`<path d="${d}" fill="${['#b93a1a',b,'#ee9a55','#eeb02b'][i]}"/>`).join('')}</svg>`
-  +at('left:0;right:0;top:940px;bottom:0;background:'+c)
-  +at('left:70px;top:970px;font:650 124px/1 Archivo;font-stretch:122%;letter-spacing:-4px','Fourfold','foil')
-  +at(`left:74px;right:74px;top:1120px;border-top:4px solid ${INK};padding-top:20px;display:flex;justify-content:space-between;align-items:flex-start`,`<div style="font:600 60px/1.05 Archivo">Black pepper<div style="font:450 32px/1.35 Archivo;margin-top:8px">Whole peppercorns<br>Kerala and Coorg</div></div><div style="text-align:right;font:650 128px/.9 Archivo;letter-spacing:-5px">10 kg<div style="font:450 28px/1 Archivo;letter-spacing:0;margin-top:16px">Net quantity</div></div>`)
+  +heap('pepper',500,1000,800,1.4)
+  +at('left:0;right:0;top:985px;bottom:0;background:'+c)
+  +at('left:70px;top:1000px;font:650 112px/1 Archivo;font-stretch:122%;letter-spacing:-4px','Fourfold','foil')
+  +at(`left:74px;right:74px;top:1128px;border-top:4px solid ${INK};padding-top:20px;display:flex;justify-content:space-between;align-items:flex-start`,`<div style="font:600 60px/1.05 Archivo">Black pepper<div style="font:500 36px/1.3 Archivo;margin-top:8px">Whole peppercorns<br>Kerala and Coorg</div></div><div style="text-align:right;font:650 128px/.9 Archivo;letter-spacing:-5px">10 kg<div style="font:450 28px/1 Archivo;letter-spacing:0;margin-top:16px">Net quantity</div></div>`)
  },
  bulkside(){const c='#20302e';return `<body style="background:${c};color:${INK};font-family:Archivo;width:500px">`
   +at('left:0;width:500px;top:200px;text-align:center',qm(150,INK))
@@ -96,14 +97,14 @@ const M={
     at('left:0;top:262px',scene(k,786,500)))
   +at('left:0;right:0;top:246px;text-align:center',emblem(116,d))
   +at(`left:0;right:0;top:374px;text-align:center;font:400 62px/1 Rozha One;color:${d}`,'Malnad &amp; Coast')
-  +at(`left:0;right:0;top:438px;text-align:center;font:600 25px/1 Mukta;color:${d}`,'From the hills and the shore')
+  +at(`left:0;right:0;top:437px;text-align:center;font:700 31px/1 Mukta;color:${d}`,'From the hills and the shore')
   +at(arch(107,217,786,752,393,'overflow:hidden'),at('left:-107px;top:-217px;width:1000px;height:1000px',heap(k,500,972,({ground:640,arecacut:570,cashew240:590})[k]||700)))
   // ribbon with the crop's name
   +at('left:0;top:948px',`<svg width="1000" height="200" viewBox="0 0 1000 200"><path d="M30 44H150V184H30L64 114Z" fill="${d}"/><path d="M970 44H850V184H970L936 114Z" fill="${d}"/><path d="M96 160H150V184Z" fill="#000" opacity=".5"/><path d="M904 160H850V184Z" fill="#000" opacity=".5"/><rect x="96" y="14" width="808" height="146" fill="${f}"/><g class="foil"><rect x="96" y="24" width="808" height="4" fill="${GO}"/><rect x="96" y="146" width="808" height="4" fill="${GO}"/></g></svg>`)
   +at(`left:96px;right:96px;top:${lg?984:978}px;text-align:center;font:400 ${lg?108:122}px/1 Rozha One;color:${{cashew:d,cashew240:d,wpepper:d}[k]||CR}`,p.n)
-  +at(`left:0;right:0;top:1126px;text-align:center;color:${d};font:700 37px/1.1 Mukta`,p.s)
-  +at(`left:150px;right:150px;top:1184px;border-top:3px solid ${d};display:grid;grid-template-columns:1.32fr .92fr 1fr;color:${d};font:500 23px/1.16 Mukta;padding-top:13px`,[['Grown in',p.o],['Grade',p.g],['Net quantity','<span style="font:400 48px/1 Rozha One">250 g</span>']].map(([a,b],i)=>`<div style="padding:0 ${i<2?14:0}px 0 ${i?16:0}px;${i?`border-left:3px solid ${d}`:''};min-height:92px">${a}<br><b style="font-weight:700">${b}</b></div>`).join(''))
-  +at('right:150px;top:1124px',veg(38))
+  +at(`left:0;right:0;top:1119px;text-align:center;color:${d};font:700 44px/1.1 Mukta`,p.s)
+  +at(`left:136px;right:136px;top:1180px;border-top:3px solid ${d};display:grid;grid-template-columns:1.42fr .86fr .98fr;color:${d};font:500 29px/1.1 Mukta;padding-top:12px`,[['Grown in',p.o],['Grade',p.g],['Net quantity','<span style="font:400 54px/1 Rozha One">250 g</span>']].map(([a,b],i)=>`<div style="padding:0 ${i<2?14:0}px 0 ${i?16:0}px;${i?`border-left:3px solid ${d}`:''};min-height:100px">${a}<br><b style="font-weight:700">${b}</b></div>`).join(''))
+  +at('right:140px;top:1122px',veg(42))
  },
  back(k){const p=P[k],[f,sky,sun,h1,h2,d]=MC[k];
   return `<body style="background:${f};color:${CR};font-family:Mukta"><div style="position:absolute;inset:0;background:${tile(p.b||k,CR)} 0 0/150px;opacity:.17"></div>`+mseal(k)

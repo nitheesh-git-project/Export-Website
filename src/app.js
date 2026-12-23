@@ -1,4 +1,4 @@
-// Shared behaviour for both brands: films, crack-it-open slider, basket, checkout, quotes.
+// Shared behaviour for both brands: films, crack-it-open slider, basket, checkout, quote and farmer forms.
 {
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const shop = JSON.parse($('#shop-data').textContent);
@@ -42,6 +42,7 @@
   for (const id in basket) if (!shop.items[id] || !(basket[id] > 0)) delete basket[id];
   const count = () => Object.values(basket).reduce((a, b) => a + b, 0);
   const total = () => Object.entries(basket).reduce((a, [id, n]) => a + n * shop.items[id].price, 0);
+  const delivery = () => (total() >= shop.delivery.freeFrom ? 0 : shop.delivery.charge);
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(basket)); } catch { /* private mode */ } draw(); };
   const set = (id, n) => { n = Math.max(0, Math.min(99, n)); if (n) basket[id] = n; else delete basket[id]; save(); };
 
@@ -75,35 +76,60 @@
         el('div', { className: 'stepper' }, b('−', 'One less: ' + what, () => set(id, n - 1)), el('output', { textContent: n }), b('+', 'One more: ' + what, () => set(id, n + 1))),
         el('strong', { className: 'sum', textContent: rupees(it.price * n) }));
     }));
-    $$('[data-total]').forEach((n) => { n.textContent = rupees(total()); });
+    const { freeFrom } = shop.delivery, sum = total(), send = delivery();
+    $('[data-total]').textContent = rupees(sum);
+    $('[data-delivery]').textContent = send ? rupees(send) : 'Free';
+    $('[data-pay]').textContent = rupees(sum + send);
+    $('[data-free]').textContent = send ? 'Add ' + rupees(freeFrom - sum) + ' more and delivery is free.' : '';
     $$('[data-full]').forEach((n) => { n.hidden = !c; });
     $$('[data-empty]').forEach((n) => { n.hidden = !!c; });
-    if (c) $('[data-done]').hidden = true;
+    $('[data-done]').hidden = true;
   }
 
   const wa = (text) => 'https://wa.me/' + shop.whatsapp + '?text=' + encodeURIComponent(text);
-  const checkout = $('form[data-checkout]');
-  if (checkout) checkout.addEventListener('submit', (e) => {
-    e.preventDefault(); if (!count()) return;
-    const g = (k) => checkout.elements[k].value.trim();
-    const lines = Object.entries(basket).map(([id, n]) => n + ' x ' + shop.items[id].name + ', ' + shop.items[id].size);
-    const text = 'Hello, I would like to order:\n' + lines.join('\n') + '\nTotal ' + rupees(total()) + '\n\n' + [g('name'), g('phone'), g('address'), g('city') + ' ' + g('pin')].join('\n');
-    const done = $('[data-done]');
-    $('a', done).href = wa(text); $('pre', done).textContent = text;
-    basket = {}; checkout.reset(); save(); done.hidden = false; $('h2', done).focus(); done.scrollIntoView({ block: 'center' });
-  });
+  const hello = 'Hello ' + shop.name + ', ';
+  // The basket is only emptied when the buyer says the order was sent.
+  const checkout = $('form[data-checkout]'), done = $('[data-done]');
+  if (checkout) {
+    checkout.addEventListener('submit', (e) => {
+      e.preventDefault(); if (!count()) return;
+      const g = (k) => checkout.elements[k].value.trim(), send = delivery();
+      const lines = Object.entries(basket).map(([id, n]) => n + ' x ' + shop.items[id].name + ', ' + shop.items[id].size);
+      const text = hello + 'I would like to order:\n' + lines.join('\n') + '\nDelivery ' + (send ? rupees(send) : 'free') + '\nTotal ' + rupees(total() + send) + '\n\n' + [g('name'), g('phone'), g('address'), g('city') + ' ' + g('pin')].join('\n');
+      $('a', done).href = wa(text); $('pre', done).textContent = text;
+      done.hidden = false; $('h2', done).focus({ preventScroll: true }); done.scrollIntoView({ block: 'center' });
+    });
+    checkout.addEventListener('input', () => { done.hidden = true; });
+    $('[data-sent]').addEventListener('click', () => { basket = {}; checkout.reset(); save(); $('[data-empty] a').focus(); });
+  }
 
-  // ---------- quote forms: write the message, then hand it to WhatsApp or email
-  $$('form[data-quote]').forEach((f) => {
-    const out = $('[data-message]', f), note = $('[data-note]', f);
-    const text = () => {
-      const g = (k) => f.elements[k].value.trim();
-      return 'Hello, please quote for ' + g('product').toLowerCase() + ' in a ' + g('pack').toLowerCase() + (g('qty') ? ', ' + g('qty') : '') + (g('dest') ? ', delivered to ' + g('dest') : '') + '.';
+  // ---------- quote and farmer forms: write the message, then hand it to WhatsApp or email
+  const write = {
+    quote: (g, f) => [hello + 'please send me a price.', ['For', f.dataset.about], ['Crop', g('product') && g('product') + (g('grade') ? ', ' + g('grade') : '')], ['Pack', g('pack')], ['Quantity', g('qty') && g('qty') + ' ' + g('unit')], ['Deliver to', g('dest')], ['Name', g('name') + (g('company') ? ', ' + g('company') : '')], ['Phone', g('phone')], ['Country', g('country')]],
+    farm: (g) => [hello + 'I have a crop to sell.', ['Crop', g('product')], ['Quantity', g('qty') && g('qty') + ' ' + g('unit')], ['Condition', g('state')], ['Ready', g('ready')], ['Place', g('place')], ['Name', g('name')], ['Phone', g('phone')]],
+  };
+  $$('form[data-quote], form[data-farm]').forEach((f) => {
+    const out = $('[data-message]', f), note = $('[data-note]', f), kind = 'farm' in f.dataset ? 'farm' : 'quote', grade = f.elements.grade;
+    const g = (k) => (f.elements[k]?.value || '').trim();
+    const text = () => write[kind](g, f).map((x) => (Array.isArray(x) ? x[1] && x[0] + ': ' + x[1] : x)).filter(Boolean).join('\n');
+    let crop = null;
+    const show = () => {
+      if (grade && g('product') !== crop) { crop = g('product'); grade.replaceChildren(grade.options[0], ...(shop.grades[crop] || []).map((t) => new Option(t))); grade.selectedIndex = 0; }
+      out.textContent = text(); note.textContent = '';
+      $('[data-wa]', f).href = wa(text());
+      $('[data-mail]', f).href = 'mailto:' + shop.email + '?subject=' + encodeURIComponent(kind === 'farm' ? 'Crop to sell' : 'Price request') + '&body=' + encodeURIComponent(text());
     };
-    const show = () => { out.textContent = text(); $('[data-wa]', f).href = wa(text()); $('[data-mail]', f).href = 'mailto:' + shop.email + '?subject=' + encodeURIComponent('Quote request') + '&body=' + encodeURIComponent(text()); note.textContent = ''; };
+    // the first thing still missing is named, in place, before anything opens
+    const ready = () => {
+      const bad = [...f.elements].find((e) => e.name && e.willValidate && !e.checkValidity()); if (!bad) return true;
+      note.textContent = bad.name === 'product' ? 'Please pick a crop first.' : 'Please fill in: ' + bad.closest('label').firstChild.textContent.trim().toLowerCase() + '.';
+      bad.focus(); return false;
+    };
     f.addEventListener('input', show); f.addEventListener('change', show); f.addEventListener('submit', (e) => e.preventDefault()); show();
+    for (const a of $$('[data-wa], [data-mail]', f)) a.addEventListener('click', (e) => { if (!ready()) e.preventDefault(); });
     $('[data-copy]', f).addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(text()); note.textContent = 'Message copied.'; } catch { note.textContent = 'Could not copy. Select the message above and copy it.'; }
+      if (!ready()) return;
+      try { await navigator.clipboard.writeText(text()); note.textContent = 'Message copied.'; } catch { $('.see', f).open = true; note.textContent = 'Could not copy. Select the message below and copy it.'; }
     });
   });
 
@@ -111,8 +137,8 @@
   const menu = $('.menu'), nav = $('#nav');
   const shut = () => { nav.classList.remove('open'); menu.setAttribute('aria-expanded', 'false'); };
   menu.addEventListener('click', () => { const o = nav.classList.toggle('open'); menu.setAttribute('aria-expanded', String(o)); });
-  nav.addEventListener('click', (e) => { if (e.target.closest('a')) shut(); });
-  addEventListener('keydown', (e) => { if (e.key === 'Escape' && nav.classList.contains('open')) { shut(); menu.focus(); } });
+  nav.addEventListener('click', (e) => { if (e.target.closest('a')) { shut(); document.activeElement?.blur(); } });
+  addEventListener('keydown', (e) => { if (e.key !== 'Escape') return; if (nav.classList.contains('open')) { shut(); menu.focus(); } else if (document.activeElement?.closest('.sub')) document.activeElement.blur(); });
 
   // ---------- single-file preview: every page is in the document, the hash picks one
   const pages = $$('[data-page]');

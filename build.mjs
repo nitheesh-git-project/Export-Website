@@ -1,112 +1,198 @@
 // node build.mjs            -> dist/<brand>/ with one HTML file per page
 // node build.mjs --preview  -> dist/<brand>-preview/ with every page in a single index.html
-import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync, existsSync } from 'node:fs';
+import { cpSync, mkdirSync, rmSync, writeFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
-import { products, packs, steps, sizes, contact, registrations, samplePrices, onPack, ownLabel } from './src/content.mjs';
+import * as C from './src/content.mjs';
 import { brands } from './src/brands.mjs';
 
+const { products, packs, steps, sizes, contact, company, registrations, draft, onPack, ownLabel, terms, paths, proof, places, papers, farmSteps, faq, policies, siteUrl, analytics } = C;
 const root = import.meta.dirname, preview = process.argv.includes('--preview');
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const rupees = (n) => '₹' + n.toLocaleString('en-IN');
+const least = (p) => Math.min(...p.buy.map((v) => v[1][0]));
+// a note for the owner, shown only while draft is true
+const todo = (t) => (draft ? `<p class="todo">${t}</p>` : '');
+const tba = draft ? 'To be added' : '';
 
 function site(b) {
   const used = new Set();
   const media = (f) => { used.add(f); return 'media/' + f; };
   const pic = (f, alt, w, h, x = '') => `<img src="${media(f)}" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy" decoding="async"${x}>`;
   const packPic = (k, alt, x) => pic(`${b.pack}-${k}.webp`, alt, 748, 1003, x);
-  const film = (k, label, first) => {
+  const heap = (k, alt = '', x) => pic(`heap-${k}.webp`, alt, 760, 560, x);
+  const film = (k, label) => {
     media(k + '.mp4'); media(k + '-s.mp4');
-    return `<div class="film"><video data-film="media/${k}" poster="${media(k + '-inside.jpg')}" muted loop playsinline preload="none" width="1440" height="1440" aria-label="${esc(label)}"></video><button type="button" class="playpause" aria-label="Play film"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path class="i-play" d="M7 4v16l13-8Z"/><path class="i-pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button></div>`;
+    return `<div class="film"><video data-film="media/${k}" poster="${media(k + '-poster.webp')}" muted loop playsinline preload="none" width="1440" height="1440" aria-label="${esc(label)}"></video><button type="button" class="playpause" aria-label="Play film"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path class="i-play" d="M7 4v16l13-8Z"/><path class="i-pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button></div>`;
   };
   const go = (href, text, kind = 'main') => `<a class="btn ${kind}" href="@${href}">${text}</a>`;
+  const table = (cls, headRow, rows) => `<table class="${cls}"><thead><tr>${headRow.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => (i ? `<td data-l="${esc(headRow[i])}">${c}</td>` : `<th scope="row">${c}</th>`)).join('')}</tr>`).join('')}</tbody></table>`;
 
   // every variant and size as one priced item
   const items = {};
   for (const p of products) for (const [v, prices, pack] of p.buy) sizes.forEach((s, i) => { items[[p.id, slug(v), slug(s)].join('-')] = { product: p.name, variant: v, name: v.toLowerCase().includes(p.name.toLowerCase()) || p.id === 'black-pepper' ? v : `${p.name}, ${v.toLowerCase().replace(/w(\d)/, 'W$1')}`, size: s, price: prices[i], img: media(`${b.pack}-${pack}.webp`) }; });
 
-  const buy = (p, where) => `<form class="buy" data-buy="${p.id}">
+  const sample = todo('Sample prices for now. Your real prices go in before launch.');
+  const buy = (p) => `<form class="buy" data-buy="${p.id}">
 <fieldset><legend>Type</legend><div class="chips">${p.buy.map(([v, , pack], i) => `<label><input type="radio" name="variant" value="${slug(v)}" data-pack="${media(`${b.pack}-${pack}.webp`)}"${i ? '' : ' checked'}><span>${v}</span></label>`).join('')}</div></fieldset>
 <fieldset><legend>Packet</legend><div class="chips">${sizes.map((s, i) => `<label><input type="radio" name="size" value="${slug(s)}"${i === 1 ? ' checked' : ''}><span>${s}</span></label>`).join('')}</div></fieldset>
 <div class="pay"><strong data-price>${rupees(p.buy[0][1][1])}</strong><button class="btn main" type="submit" aria-label="Add ${esc(p.name.toLowerCase())} to basket">Add to basket</button></div></form>`;
 
-  const chips = (name, list, on) => `<div class="chips">${list.map((v) => `<label><input type="radio" name="${name}" value="${v}"${v === on ? ' checked' : ''}><span>${v}</span></label>`).join('')}</div>`;
-  const quote = (product = 'Black pepper') => `<form class="quote" data-quote>
-<fieldset><legend>Product</legend>${chips('product', products.map((p) => p.name), product)}</fieldset>
-<fieldset><legend>Pack size</legend>${chips('pack', packs.map((p) => p[0]), 'Trade sack')}</fieldset>
-<div class="fields"><label>Quantity<input name="qty" placeholder="e.g. 2 tonnes" autocomplete="off"></label><label>Deliver to<input name="dest" placeholder="City or port" autocomplete="off"></label></div>
-<p class="message" data-message></p>
-<div class="acts"><a class="btn main" data-wa target="_blank" rel="noopener" href="https://wa.me/">Send on WhatsApp</a><a class="btn line" data-mail href="mailto:">Send by email</a><button class="btn text" type="button" data-copy>Copy message</button></div>
-<p class="note" data-note role="status"></p></form>`;
-  const quoteBand = (product) => `<section class="ask"><div class="wrap two"><div><h2>${b.quote[0]}</h2><p class="lead">${b.quote[1]}</p><h3 class="how">${b.steps}</h3><ol>${steps.map(([a, t]) => `<li><strong>${a}</strong><span>${t}</span></li>`).join('')}</ol></div>${quote(product)}</div></section>`;
+  // ---------- forms that write a message for WhatsApp or email
+  const chips = (name, list, on) => `<div class="chips">${list.map((v) => `<label><input type="radio" name="${name}" value="${esc(v)}" required${v === on ? ' checked' : ''}><span>${v}</span></label>`).join('')}</div>`;
+  const text = (n, label, x = '', opt = true) => `<label>${label}${opt ? ' <small>optional</small>' : ''}<input name="${n}"${opt ? '' : ' required'} ${x}></label>`;
+  const pick = (n, label, list) => `<label>${label}<select name="${n}">${list.map(([v, t]) => `<option value="${esc(v)}">${esc(t ?? v)}</option>`).join('')}</select></label>`;
+  const amount = (units) => `<label>Quantity<span class="amount"><input name="qty" inputmode="decimal" placeholder="e.g. 500" autocomplete="off"><select name="unit" aria-label="Unit">${units.map((u) => `<option>${u}</option>`).join('')}</select></span></label>`;
+  const sendRow = `<p class="note" data-note role="status"></p><div class="acts"><a class="btn main" data-wa target="_blank" rel="noopener" href="https://wa.me/">Send on WhatsApp</a><a class="btn line" data-mail href="mailto:">Send by email</a><button class="btn text" type="button" data-copy>Copy message</button></div>
+<details class="see"><summary>Read the message before you send it</summary><p class="message" data-message></p></details>${contact.whatsapp ? '' : todo('Your WhatsApp number is not in yet, so WhatsApp will ask who to send this to.')}`;
+  const quote = (product = '', about = '') => `<form class="quote" data-quote data-about="${esc(about)}">
+<fieldset><legend>Which crop?</legend>${chips('product', products.map((p) => p.name), product)}</fieldset>
+<div class="fields">${pick('grade', 'Type or grade', [['', 'Not sure, please advise']])}${pick('pack', 'Pack', [['', 'Not sure, please advise'], ...packs.slice(0, 3).map(([n, s]) => [n, `${n}, ${s}`])])}</div>
+<div class="fields">${amount(['kg', 'tonnes', 'packets'])}${text('dest', 'Deliver to', 'placeholder="City or port" autocomplete="off"', false)}</div>
+<div class="fields">${text('name', 'Your name', 'autocomplete="name"', false)}${text('company', 'Company', 'autocomplete="organization"')}</div>
+<div class="fields">${text('phone', 'Phone or WhatsApp', 'type="tel" autocomplete="tel" placeholder="With country code"', false)}${text('country', 'Country', 'autocomplete="country-name"', false)}</div>
+${sendRow}</form>`;
+  const farm = `<form class="quote" data-farm>
+<fieldset><legend>What do you grow?</legend>${chips('product', products.map((p) => p.name))}</fieldset>
+<div class="fields">${amount(['kg', 'quintals', 'tonnes', 'bags'])}${text('ready', 'Ready from', 'placeholder="e.g. now, or 15 January" autocomplete="off"')}</div>
+<div class="fields">${text('state', 'Condition', 'placeholder="e.g. dried, in husk, sorted" autocomplete="off"')}${text('place', 'Village and district', 'autocomplete="off"', false)}</div>
+<div class="fields">${text('name', 'Your name', 'autocomplete="name"', false)}${text('phone', 'Phone', 'type="tel" autocomplete="tel"', false)}</div>
+${sendRow}</form>`;
+  const quoteBand = (product, about, h = b.quote[0]) => `<section class="ask" id="${preview ? '' : 'quote'}"><div class="wrap two"><div><h2>${h}</h2><p class="lead">${b.quote[1]}</p><h3 class="how">${b.steps}</h3><ol>${steps.map(([a, t]) => `<li><strong>${a}</strong><span>${t}</span></li>`).join('')}</ol></div>${quote(product, about)}</div></section>`.replace(' id=""', '');
 
-  const packRow = `<div class="packrow">${packs.map(([n, s, t], i) => `<figure>${packPic(['cashew', 'bulk', 'sack'][i], `${b.name} ${n.toLowerCase()}`, ` class="p${i + 1}"`)}<figcaption><h3>${n}</h3><p class="big">${s}</p><p>${t}</p></figcaption></figure>`).join('')}</div>`;
+  // ---------- pieces used on several pages
+  const stock = table('stock', ['Crop', 'Types and grades', 'Packets', 'Bulk packs', 'Sacks', 'Next step'], products.map((p) => [
+    `<a href="@${p.id}">${heap(p.key)}<span><strong>${p.name}</strong><small>${p.origin}</small></span></a>`,
+    `${p.summary}<small>${p.sizing}</small>`, `100 g to 1 kg<small>From ${rupees(least(p))}</small>`, `5, 10 and 25 kg<small>Price by quote</small>`, `${p.sack}<small>Price by quote</small>`,
+    `<a class="btn line" href="@${p.id}">Full details<span class="sr"> for ${p.name.toLowerCase()}</span></a>`]));
+  const packRow = `<div class="packrow">${packs.map(([n, s, min, t, k], i) => `<figure><span class="shelfpic p${i + 1}">${k === 'pile' ? [0, 1, 2].map(() => packPic('sack', '')).join('') : packPic(k, `${b.name} ${n.toLowerCase()}`)}</span><figcaption><h3>${n}</h3><p class="big">${s}</p><p class="min">Smallest order: <strong>${min}</strong></p><p>${t}</p></figcaption></figure>`).join('')}</div>`;
   const wide = (k, alt, w, h) => `<div class="wide">${pic(`${b.pack}-${k}.webp`, alt, w, h)}</div>`;
   const range = wide('range', `The ${b.name} range: four retail pouches, a 10 kg bulk bag and a jute trade sack`, 2200, 1100);
-  const band = (more) => `<section class="packs">${b.beforePacks}<div class="wrap"><div class="two head"><h2>${b.packs[0]}</h2><p class="lead">${b.packs[1]}</p></div>${packRow}${more ? `<div class="acts">${go('packs', 'See the packs up close')}</div>` : ''}</div></section>`;
-  const packBand = band(true);
-  const sample = samplePrices ? '<p class="fine">Sample prices for now. We will put your real ones in before launch.</p>' : '';
-  // one crop at a time: pick it along the top, then see its pack and one order panel
+  const band = (acts = '') => `<section class="packs">${b.beforePacks}<div class="wrap"><div class="two head"><h2>${b.packs[0]}</h2><p class="lead">${b.packs[1]}</p></div>${packRow}${acts ? `<div class="acts">${acts}</div>` : ''}${todo('Smallest orders are proposed. Please confirm them before launch.')}</div></section>`;
+  const ask5 = (list) => `<div class="faqs">${list.map(([q, a]) => `<details><summary>${q}</summary><p>${a}</p></details>`).join('')}</div>`;
+  const head = (h, lead, more = '') => `<section class="plain top"><div class="wrap two"><h1>${h}</h1><div><p class="lead">${lead}</p>${more}</div></div></section>`;
+  const list = (rows) => `<dl class="facts">${rows.map(([a, t]) => `<div><dt>${a}</dt><dd>${t}</dd></div>`).join('')}</dl>`;
+  const warn = (p) => `<section class="warn"><div class="wrap"><p><strong>Please read.</strong> ${p.warn}</p></div></section>`;
+  const areca = products.find((p) => p.warn);
+  const pdf = `${b.dir}-product-list.pdf`, hasPdf = existsSync(join(root, 'media', pdf));
+  const pdfLink = hasPdf ? `<a class="btn line" href="${media(pdf)}" target="_blank" rel="noopener" download>Product list (PDF)</a>` : '';
+
+  // ---------- shop
   const order = (p) => `<form class="buy order" data-buy="${p.id}">
 <fieldset><legend>Type</legend><div class="types">${p.buy.map(([v, , pack], i) => `<label><input type="radio" name="variant" value="${slug(v)}" data-pack="${media(`${b.pack}-${pack}.webp`)}"${/cut$|^w|ground/.test(pack) ? ' data-cut="1"' : ''}${i ? '' : ' checked'}><span>${v}</span></label>`).join('')}</div></fieldset>
 <fieldset><legend>Packet</legend><div class="sizes">${sizes.map((s, i) => `<label><input type="radio" name="size" value="${slug(s)}"${i === 1 ? ' checked' : ''}><span>${s}<small data-for="${slug(s)}">${rupees(p.buy[0][1][i])}</small></span></label>`).join('')}</div></fieldset>
 <div class="pay"><strong data-price>${rupees(p.buy[0][1][1])}</strong><button class="btn main" type="submit" aria-label="Add ${esc(p.name.toLowerCase())} to basket">Add to basket</button></div></form>`;
-  const counter = () => `<div class="counter"><form class="crops"><fieldset><legend>Choose a crop</legend>${products.map((p, i) => `<label><input type="radio" name="crop" value="${p.key}"${i ? '' : ' checked'}><span>${packPic(p.key, '')}<b>${p.name}<small>From ${rupees(Math.min(...p.buy.map((v) => v[1][0])))}</small></b></span></label>`).join('')}</fieldset></form>
+  const cropPicks = (name, sub) => `<form class="crops"><fieldset><legend>Choose a crop</legend>${products.map((p, i) => `<label><input type="radio" name="${name}" value="${p.key}"${i ? '' : ' checked'}><span>${sub(p)}</span></label>`).join('')}</fieldset></form>`;
+  const counter = () => `<div class="counter">${cropPicks('crop', (p) => `${packPic(p.key, '')}<b>${p.name}<small>From ${rupees(least(p))}</small></b>`)}
 ${products.map((p) => `<article class="${p.key}-card"><a class="shot" href="@${p.id}" aria-label="See ${esc(p.name.toLowerCase())} up close">${packPic(p.key, `${b.name} ${p.name.toLowerCase()} packet`)}</a><div class="panel"><h3>${p.name}</h3><p>Grown in ${p.origin}</p>${order(p)}</div></article>`).join('')}</div>`;
   const cards = () => `<div class="cards">${products.map((p) => `<article class="${p.key}-card"><a class="shot" href="@${p.id}" aria-label="${p.name}">${packPic(p.key, `${b.name} ${p.name.toLowerCase()} packet`)}</a><h3><a href="@${p.id}">${p.name}</a></h3>${buy(p)}</article>`).join('')}</div>`;
-  const shelf = (h) => `<section class="shelf"><div class="wrap"><div class="two head"><${h}>${b.shop[0]}</${h}><p class="lead">${b.shop[1]}</p></div>${b.counter ? counter() : cards()}${sample}</div></section>`;
+  const d = terms.delivery;
+  const shopFacts = `<dl class="three shopfacts"><div><dt>Delivery</dt><dd>${rupees(d.charge)}, or free from ${rupees(d.freeFrom)}. About ${d.days} inside India.</dd></div><div><dt>Price</dt><dd>GST is included. No extra charge at the end.</dd></div><div><dt>If something is wrong</dt><dd>Send a photo within ${terms.returns} days. We replace it or return your money. <a href="@delivery">See the rules</a></dd></div></dl>`;
+  const shop = `<section class="shelf first"><div class="wrap"><div class="two head"><h1>${b.shop[0]}</h1><p class="lead">${b.shop[1]}</p></div>${b.counter ? counter() : cards()}${shopFacts}${sample}</div></section>`;
 
-  const crop = (p, i) => `<section class="crop ${p.key}${i % 2 ? ' flip' : ''}"><div class="wrap split"><div class="words"><h2>${p.name}</h2><p class="lead">${p.line}</p><dl>${p.points.map(([a, t]) => `<div><dt>${a}</dt><dd>${t}</dd></div>`).join('')}</dl><div class="foot"><div class="acts">${go(p.id, 'See ' + p.name.toLowerCase())}<p>From ${rupees(p.buy[0][1][0])} a packet</p></div></div></div><div class="stage">${film(p.key, `${p.name} cracking open, closeup film`)}${packPic(p.key, `${b.name} ${p.name.toLowerCase()} packet`, ' class="pack"')}</div></div></section>`;
+  // ---------- home
+  const view = (p) => `<article class="crop ${p.key}"><div class="split"><div class="words"><h3>${p.name}</h3><p class="lead">${p.line}</p><dl>${p.points.map(([a, t]) => `<div><dt>${a}</dt><dd>${t}</dd></div>`).join('')}</dl><div class="acts">${go(p.id, 'See ' + p.name.toLowerCase())}</div></div><div class="stage">${film(p.key, `${p.name} cracking open, closeup film`)}${packPic(p.key, `${b.name} ${p.name.toLowerCase()} packet`, ' class="pack"')}</div></div></article>`;
+  const inside = `<section class="inside"><div class="wrap"><div class="two head"><h2>${b.inside[0]}</h2><p class="lead">${b.inside[1]}</p></div>${cropPicks('look', (p) => `<b>${p.name}</b>`)}${products.map(view).join('')}</div></section>`;
+  const doors = `<section class="paths"><div class="wrap two"><h2>${b.paths}</h2><ul>${paths.map(([a, t, id]) => `<li><a href="@${id}"><strong>${a}</strong><span>${t}</span><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.200" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>`).join('')}</ul></div></section>`;
+  const checks = `<section class="proof"><div class="wrap"><div class="two head"><h2>${b.proof[0]}</h2><p class="lead">${b.proof[1]}</p></div><dl class="four">${proof.map(([a, t]) => `<div><dt>${a}</dt><dd>${t}</dd></div>`).join('')}</dl><div class="acts">${go('about', 'Who we are', 'line')}</div></div></section>`;
+  const questions = `<section class="asked"><div class="wrap two"><div><h2>Quick answers</h2><div class="acts">${go('help', 'All questions', 'line')}</div></div>${ask5(faq.slice(0, 5))}</div></section>`;
+  const home = `<section class="hero"><div class="wrap"><div class="words"><h1>${b.hero[0]}</h1><p class="lead">${b.hero[1]}</p><div class="acts">${go('wholesale', 'Get a wholesale price')}${go('shop', 'Buy a packet', 'line')}</div></div>${b.crops({ products, heap: (k, a) => heap(k, a).replace('loading="lazy"', 'fetchpriority="high"') })}</div></section>
+<section class="supply"><div class="wrap"><div class="two head"><h2>${b.supply[0]}</h2><p class="lead">${b.supply[1]}</p></div>${stock}${sample}</div></section>
+${band(go('wholesale', 'Ask for a wholesale price') + go('shop', 'Buy a packet', 'line'))}
+${doors}${inside}${checks}${b.place({ places, pic })}${questions}${quoteBand()}`;
 
-  const home = `<section class="hero"><div class="wrap split"><div class="words"><h1>${b.hero[0]}</h1><p class="lead">${b.hero[1]}</p><div class="acts">${go('wholesale', 'Get a bulk quote')}${go('shop', 'Buy a packet', 'line')}</div></div><div class="stage">${film('reel', 'Closeup film of all four products cracking open')}</div></div></section>
-${b.afterHero}${products.map(crop).join('\n')}${range}${packBand}${shelf('h2')}${quoteBand()}`;
-
+  // ---------- product pages
   const kernels = `<div class="kernels" role="img" aria-label="Three cashew kernels side by side: W180 is the largest, then W240, then W320">${[['W180', 100], ['W240', 91], ['W320', 82.5]].map(([n, w]) => `<div><span>${pic('cashew-cut.webp', '', 720, 500, ` style="width:${w}%"`)}</span><strong>${n}</strong></div>`).join('')}</div>`;
+  const limits = (rows) => table('spec', ['What is tested', 'Limit', 'Set by'], rows);
   const product = (p, i) => {
-    const next = products[(i + 1) % products.length];
+    const next = products[(i + 1) % products.length], low = p.name.toLowerCase();
     const say = { whole: 'whole, close up', crack: 'at the moment it splits', inside: 'cut open', macro1: 'surface, very close up', macro2: 'cut face, very close up' };
-    return `<section class="hero item crop ${p.key}"><div class="wrap split"><div class="words"><h1>${p.name}</h1><p class="lead">${p.line}</p><p class="from">From ${p.origin}</p>${buy(p)}${samplePrices ? '<p class="fine">Sample price for now.</p>' : ''}</div><div class="stage">${film(p.key, `${p.name} cracking open, closeup film`)}${packPic(p.key, `${b.name} ${p.name.toLowerCase()} packet`, ' class="pack"')}</div></div></section>
+    return `<section class="hero item crop ${p.key}"><div class="wrap split"><div class="words"><h1>${p.name}</h1><p class="from">${p.also}. From ${p.origin}.</p><p class="lead">${p.line}</p>${buy(p)}<div class="acts">${go('wholesale', 'Need more? Get a wholesale price', 'line')}</div>${sample}</div><div class="stage">${film(p.key, `${p.name} cracking open, closeup film`)}${packPic(p.key, `${b.name} ${low} packet`, ' class="pack"')}</div></div></section>
+${p.warn ? warn(p) : ''}
+<section class="forms kinds"><div class="wrap"><div class="two head"><h2>What you can order</h2><p class="lead">Packets of 100 g to 1 kg, bulk packs of 5, 10 and 25 kg, and a ${p.sack} for trade. Tonnes by quote.</p></div><ul class="three">${p.types.map(([n, t, k, h]) => `<li>${heap(h, `A heap of ${low}: ${n.toLowerCase().replace(/w(\d)/g, 'W$1')}`)}<h3>${n}</h3><p>${t}</p><p class="how-packed">${k}</p></li>`).join('')}</ul></div></section>
+<section class="forms specs"><div class="wrap two"><div><h2>Grades</h2>${p.id === 'cashew' ? kernels : ''}${p.gradeTitle === 'Grades' ? '' : `<h3>${p.gradeTitle}</h3>`}${table('spec', p.gradeHead, p.grades)}<p class="fine">${p.gradeNote}</p></div><div><h2>Specification</h2><h3>${p.specTitle || (p.id === 'black-pepper' ? 'Black pepper' : p.name)}</h3>${limits(p.spec)}${p.spec2 ? `<h3>${p.spec2[0]}</h3>${limits(p.spec2[1])}` : ''}<p class="fine">These are the limits we pack to. FSSAI is the food safety authority of India${p.id === 'black-pepper' ? ', and IS 1798 is the Indian Standard for black pepper' : ''}. You get the lab result for your own lot before it leaves.</p></div></div></section>
 <section class="look"><div class="wrap"><h2>Look closer</h2><div class="three">${p.points.map(([a, t, s]) => `<figure>${pic(`${p.key}-${s}.jpg`, `${p.name}, ${(p.alt?.[s] || say[s])}`, 1200, 1200)}<figcaption><h3>${a}</h3><p>${t}</p></figcaption></figure>`).join('')}</div></div></section>
-<section class="open"><div class="wrap split" data-scrub><div class="words"><h2>Crack it open yourself</h2><p class="lead">Drag the slider, slowly or fast. Stop anywhere and take a good look.</p><label class="slide"><span>Whole</span><input type="range" min="0" max="1000" value="0" aria-label="Crack the ${p.name.toLowerCase()} open"><span>Open</span></label></div><div class="stage"><div class="film"><video data-src="${media(p.key + '-scrub.mp4')}" poster="${media(p.key + '-whole.jpg')}" muted playsinline preload="none" width="960" height="960" aria-label="${p.name}, controlled by the slider"></video></div></div></div></section>
-<section class="forms"><div class="wrap"><h2>What you can order</h2>${p.id === 'cashew' ? kernels : ''}<table><thead><tr><th scope="col">Type</th><th scope="col">What it is</th><th scope="col">How it is packed</th></tr></thead><tbody>${p.forms.map(([a, t, k]) => `<tr><th scope="row">${a}</th><td>${t}</td><td>${k}</td></tr>`).join('')}</tbody></table></div></section>
-<section class="grown"><div class="wrap split"><div class="photo">${pic('ph-' + p.photo[0] + '.jpg', p.photo[1], 1500, 1000)}</div><div class="words"><h2>How it grows</h2><p>${p.grown}</p><h3>Check it yourself</h3><p>${p.check}</p><h3>Store it well</h3><p>${p.keep}</p></div></div></section>
-${quoteBand(p.name)}<a class="next" href="@${next.id}"><span class="wrap"><span>Next</span><strong>${next.name}</strong></span></a>`;
+<section class="open"><div class="wrap split" data-scrub><div class="words"><h2>Crack it open yourself</h2><p class="lead">Drag the slider, slowly or fast. Stop anywhere and take a good look.</p><label class="slide"><span>Whole</span><input type="range" min="0" max="1000" value="0" aria-label="Crack the ${low} open"><span>Open</span></label></div><div class="stage"><div class="film"><video data-src="${media(p.key + '-scrub.mp4')}" poster="${media(p.key + '-whole.jpg')}" muted playsinline preload="none" width="960" height="960" aria-label="${p.name}, controlled by the slider"></video></div></div></div></section>
+<section class="forms about-crop"><div class="wrap two"><div><h2>All the details</h2>${list(p.facts)}</div><div class="care"><div class="photo">${pic('ph-' + p.photo[0] + '.webp', p.photo[1], 1400, 933)}</div><h3>How it grows</h3><p>${p.grown}</p><h3>Check it yourself</h3><p>${p.check}</p><h3>Store it well</h3><p>${p.keep}</p></div></div></section>
+${quoteBand(p.name, '', `Ask for a ${low} price`)}<a class="next" href="@${next.id}"><span class="wrap"><span>Next</span><strong>${next.name}</strong></span></a>`;
   };
 
+  // ---------- packaging
   const kinds = products.flatMap((p) => p.buy.map(([v, , pack]) => [p, v, pack]));
-  const packing = `<section class="plain packhead"><div class="wrap two"><h1>${b.packing[0]}</h1><p class="lead">${b.packing[1]}</p></div></section>${range}
+  const packing = `${head(b.packing[0], b.packing[1])}${range}
 <section class="family"><div class="wrap"><div class="two head"><h2>${b.colours[0]}</h2><p class="lead">${b.colours[1]}</p></div><ul>${kinds.map(([p, v, k]) => `<li class="${p.key}-card${/cut$|^w|ground/.test(k) ? ' cut' : ''}"><a class="shot" href="@${p.id}">${packPic(k, `${b.name} ${p.name.toLowerCase()} pouch, ${v.toLowerCase().replace(/w(\d)/, 'W$1')}`)}</a><strong>${k === 'wpepper' ? 'White pepper' : p.name}</strong><span>${k === 'pepper' || k === 'wpepper' ? 'Whole peppercorns' : v}</span></li>`).join('')}<li class="more">${go('shop', 'Buy a packet')}</li></ul></div></section>
 <section class="turn"><div class="wrap"><h2>Turn it over</h2><p class="lead">The front helps you choose. The back helps you check.</p></div>${wide('fb', `Front and back of a ${b.name} pouch`, 1800, 1200)}<div class="wrap"><dl class="three">${onPack.map(([a, t]) => `<div><dt>${a}</dt><dd>${t}</dd></div>`).join('')}</dl></div></section>
-${band(false)}
-<section class="own"><div class="wrap two"><h2>${ownLabel[0]}</h2><div><p class="lead">${ownLabel[1]}</p><div class="acts">${go('wholesale', 'Ask about your own label')}</div></div></div></section>`;
+${band()}
+<section class="own"><div class="wrap two"><h2>${ownLabel[0]}</h2><div><p class="lead">${ownLabel[1]}</p><div class="acts">${go('own-label', 'Pack under your own label')}</div></div></div></section>`;
 
-  const wholesale = `<section class="plain"><div class="wrap two"><h1>Wholesale and export</h1><p class="lead">Sacks for traders and importers, and bulk packs for kitchens, cafes and your own label. Every order starts with a quote.</p></div></section>${packBand}
-<section class="forms"><div class="wrap"><h2>Pack sizes for each crop</h2><table><thead><tr><th scope="col">Crop</th><th scope="col">Bulk pack</th><th scope="col">Trade sack</th><th scope="col">Comes from</th></tr></thead><tbody>${products.map((p) => `<tr><th scope="row"><a href="@${p.id}">${p.name}</a></th><td>${p.bulk[0]}</td><td>${p.bulk[1]}</td><td>${p.origin}</td></tr>`).join('')}</tbody></table><p class="fine">Some countries restrict arecanut. Please check the rules where you are before you order.</p></div></section>${quoteBand()}`;
+  // ---------- trade pages
+  const confirm = todo('These terms are proposed. Please confirm each one before launch.');
+  const packTable = table('stack', ['Crop', 'Types and grades', 'Bulk packs', 'Sack or carton'], products.map((p) => [`<a href="@${p.id}">${p.name}</a>`, `${p.summary}. ${p.sizing}`, '5, 10 and 25 kg', p.sack]));
+  const wholesale = `${head('Wholesale', 'Bulk packs for shops, cafes and kitchens. Sacks and tonnes for traders and factories. Every order starts with a quote.', `<div class="acts">${pdfLink}${go('own-label', 'Your own label', 'line')}</div>`)}${band()}
+<section class="forms"><div class="wrap"><h2>Every crop, grade and pack</h2>${packTable}<p class="fine">The limits for moisture, defects and more are on each product page.</p></div></section>
+<section class="forms rules"><div class="wrap two"><h2>How we work with trade buyers</h2><div>${list([['Smallest order', 'One bag or one sack. The price per kilo falls as the order grows.'], ['How much we can supply', 'We confirm the quantity and the loading date in your quote.'], ['Reply time', `We answer ${terms.reply}.`], ['Samples', terms.sample], ['Payment', terms.payIndia], ['GST', 'Shown on its own line in every quote and invoice.'], ['Transport', 'By road, to your door or to your transporter. Freight is quoted for each order.']])}${confirm}</div></div></section>${quoteBand()}`;
+  const exporting = `${head('Export', 'Arecanut, pepper, coffee and cashew for buyers outside India, in sacks, cartons and full loads.', `<div class="acts">${pdfLink}</div>`)}
+<section class="forms"><div class="wrap"><h2>HS codes and export packs</h2>${table('stack', ['Crop', 'HS code', 'Export pack', 'Grown in'], products.map((p) => [`<a href="@${p.id}">${p.name}</a>`, p.facts.find((f) => f[0] === 'HS code')[1], p.sack, p.origin]))}<p class="fine">The first six digits are used worldwide. Your customs office may add more.</p></div></section>
+${warn(areca)}
+<section class="forms rules"><div class="wrap two"><h2>Papers that come with the goods</h2><div>${list(papers)}</div></div></section>
+<section class="forms rules"><div class="wrap two"><h2>How we work with importers</h2><div>${list([['Price', 'In US dollars or Indian rupees, for the port and terms you ask for (FOB, CFR or CIF).'], ['Port', terms.ports], ['Payment', terms.payExport], ['Samples', terms.sample], ['Before loading', 'You get a video of the lot, the lab report and photos of the packed goods.'], ['Quantity', 'We confirm how much we can load, and when, in your quote.']])}${confirm}${todo('An Import Export Code is needed before the first shipment. Pepper also needs Spices Board registration, and coffee needs Coffee Board registration.')}</div></div></section>${quoteBand('', 'Export')}`;
+  const own = `${head(ownLabel[0], 'You bring the brand. We fill, seal and pack the crop.')}${range}
+<section class="forms rules"><div class="wrap two"><h2>How it works</h2><div>${list([['Pick the crop and grade', 'Any type on this site, from arecanut to cashew splits.'], ['Pick the pack', 'Pouches of 100 g to 1 kg, bulk packs of 5, 10 and 25 kg, or sacks.'], ['Send your design', 'Send your artwork, or tell us your idea and we will quote for the design too.'], ['Approve a sample', 'You see a packed sample before we fill the rest.'], ['Smallest order', 'It depends on the pack and the printing. We tell you in the quote.'], ['What the label must show', 'Your company name and address, FSSAI licence number, batch, dates, net weight and MRP.']])}${confirm}</div></div></section>${quoteBand('', 'Own label')}`;
 
-  const field = (n, label, x = '') => `<label>${label}<input name="${n}" required ${x}></label>`;
+  // ---------- farmers, about, help, policies
+  const farmers = `${head('Sell your crop to us', 'We buy arecanut, pepper, coffee and cashew from growers in Karnataka and Kerala. One bag or a full load, tell us what you have.')}
+<section class="forms kinds"><div class="wrap"><h2>What we are looking for</h2><ul class="four">${products.map((p) => `<li>${heap(p.key)}<h3>${p.name}</h3><p>${p.farm}</p></li>`).join('')}</ul></div></section>
+<section class="forms rules"><div class="wrap two"><h2>How we buy</h2><div><ol class="count">${farmSteps.map(([a, t]) => `<li><strong>${a}</strong><span>${t}</span></li>`).join('')}</ol>${confirm}</div></div></section>
+<section class="ask"><div class="wrap two"><div><h2>Tell us what you have</h2><p class="lead">Fill this in, then add two or three photos in WhatsApp. Take one with the crop in your hand and one of a nut or bean cut open.</p><h3 class="how">A better price starts here</h3><ol><li><strong>Dry it well</strong><span>Damp crop loses weight and value on the way.</span></li><li><strong>Sort before you sell</strong><span>Good and damaged pieces fetch different prices. Keep them apart.</span></li><li><strong>Keep it off the floor</strong><span>Clean sacks, on a pallet or a plank, away from the wall.</span></li></ol></div>${farm}</div></section>`;
+  const contactRows = [['WhatsApp', contact.whatsapp && '+' + contact.whatsapp], ['Phone', contact.phone], ['Email', contact.email], ['Address', contact.address], ['Open', contact.hours], ['Complaints', contact.grievance]].map(([a, v]) => [a, esc(v || tba)]).filter((r) => r[1]);
+  const regRows = registrations.filter((r) => r[1] || draft);
+  const about = `${head('Who we are', `${b.name} is a new company, started in ${company.started}. We sell four crops from Karnataka and Kerala, from a single packet to a full load.`)}
+<section class="forms rules"><div class="wrap two"><h2>What we promise</h2><div>${list(proof)}</div></div></section>
+${b.place({ places, pic })}
+${regRows.length ? `<section class="forms rules"><div class="wrap two"><div><h2>Our registrations</h2><p class="lead">Every number can be checked on the government website that issued it.</p></div><div>${list(regRows.map(([a, v, why]) => [a, esc(v) || `${tba} <small>${why}</small>`]))}</div></div></section>` : ''}
+${contactRows.length ? `<section class="forms rules"><div class="wrap two"><div><h2>Talk to us</h2><p class="lead">We answer ${terms.reply}.</p></div><div>${list(contactRows)}${todo('Your own story, your photo, and real photos of the godown, the drying yard and the packing table go on this page. They do more for trust than anything else on the site.')}</div></div></section>` : ''}${doors}`;
+  const groups = [...new Set(faq.map((f) => f[2]))];
+  const help = `${head('Questions and answers', 'Short answers about ordering, quality, payment and delivery.')}<section class="forms helps"><div class="wrap">${groups.map((g) => `<div class="two"><h2>${g}</h2>${ask5(faq.filter((f) => f[2] === g))}</div>`).join('')}${confirm}</div></section>${quoteBand()}`;
+  const policy = ([t, lead, rows]) => `${head(t, lead)}<section class="forms rules"><div class="wrap">${list(rows)}${todo('This is a simple first draft. Ask a lawyer or your accountant to read it before launch.')}</div></section>`;
+
+  // ---------- basket
+  const field = (n, label, x = '') => text(n, label, x, false);
   const basket = `<section class="plain basket"><div class="wrap"><h1>Your basket</h1>
-<div data-done hidden class="done"><h2 tabindex="-1">Your order is ready to send</h2><p>Online payment is not connected yet, so nothing has been charged. Send the order on WhatsApp and we will confirm it with you.</p><pre></pre><a class="btn main" target="_blank" rel="noopener" href="https://wa.me/">Send order on WhatsApp</a></div>
+<div data-done hidden class="done"><h2 tabindex="-1">Your order is written. Now send it.</h2><p>Press the button and WhatsApp opens with the order inside. Your basket stays here until you tell us it is sent. Nothing has been charged.</p><pre></pre><div class="acts"><a class="btn main" target="_blank" rel="noopener" href="https://wa.me/">Send order on WhatsApp</a><button class="btn line" type="button" data-sent>I have sent it, empty my basket</button></div></div>
 <div data-empty><p class="lead">There is nothing in it yet.</p>${go('shop', 'Go to the shop')}</div>
-<div class="two" data-full hidden><div><ul class="lines" data-lines></ul><p class="tot"><span>Total before delivery</span><strong data-total></strong></p>${sample}</div>
-<form class="quote" data-checkout><h2>Where should it go?</h2>${field('name', 'Full name', 'autocomplete="name"')}${field('phone', 'Mobile number', 'type="tel" autocomplete="tel" pattern="[0-9+ ]{10,16}" title="A mobile number with at least 10 digits"')}${field('address', 'Address', 'autocomplete="street-address"')}<div class="fields">${field('city', 'City', 'autocomplete="address-level2"')}${field('pin', 'PIN code', 'inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{6}" title="A 6 digit PIN code"')}</div><button class="btn main" type="submit">Place order</button></form></div></div></section>`;
+<div class="two" data-full hidden><div><ul class="lines" data-lines></ul><p class="tot"><span>Packets</span><span data-total></span></p><p class="tot"><span>Delivery</span><span data-delivery></span></p><p class="tot big"><span>To pay, GST included</span><strong data-pay></strong></p><p class="fine" data-free></p>${sample}</div>
+<form class="quote" data-checkout><h2>Where should it go?</h2>${field('name', 'Full name', 'autocomplete="name"')}${field('phone', 'Mobile number', 'type="tel" autocomplete="tel" pattern="[0-9+ ]{10,16}" title="A mobile number with at least 10 digits"')}${field('address', 'Address', 'autocomplete="street-address"')}<div class="fields">${field('city', 'City', 'autocomplete="address-level2"')}${field('pin', 'PIN code', 'inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{6}" title="A 6 digit PIN code"')}</div><button class="btn main" type="submit">Write my order</button><p class="fine">You pay after we confirm the order. Packets go to addresses inside India.</p>${todo('Online payment (UPI and cards) is not connected yet.')}</form></div></div></section>`;
 
+  const crops4 = 'arecanut, black pepper, coffee and cashew';
   const pages = [
-    ['home', b.name, `${b.name}: arecanut, black pepper, coffee and cashew from Karnataka and Kerala, in small packets and trade sacks.`, home],
-    ...products.map((p, i) => [p.id, `${p.name} | ${b.name}`, p.line, product(p, i)]),
+    ['home', `${b.name} | Arecanut, pepper, coffee and cashew, wholesale and export`, `${b.name} sells ${crops4} from Karnataka and Kerala. Packets from 100 g, bulk packs, trade sacks and tonnes.`, home],
+    ...products.map((p, i) => [p.id, `${p.name}: grades, specification and price | ${b.name}`, `${p.summary} from ${p.origin}. Grades, moisture and defect limits, HS code, pack sizes and prices.`, product(p, i)]),
     ['packs', `Packaging | ${b.name}`, b.packing[1], packing],
-    ['shop', `Shop | ${b.name}`, b.shop[1], shelf('h1').replace('class="shelf"', 'class="shelf first"') + packBand],
-    ['wholesale', `Wholesale and export | ${b.name}`, b.quote[1], wholesale],
+    ['shop', `Buy packets online | ${b.name}`, `Buy ${crops4} in 100 g, 250 g and 1 kg packets.`, shop],
+    ['wholesale', `Wholesale ${crops4} | ${b.name}`, `Bulk packs, sacks and tonnes of ${crops4}. Grades, smallest order, samples and payment.`, wholesale],
+    ['export', `Export from India | ${b.name}`, `HS codes, export packs, papers and ports for ${crops4} from India.`, exporting],
+    ['own-label', `Your own label | ${b.name}`, ownLabel[1], own],
+    ['farmers', `Sell your crop to us | ${b.name}`, 'We buy arecanut, pepper, coffee and cashew from growers in Karnataka and Kerala.', farmers],
+    ['about', `Who we are | ${b.name}`, `${b.name} is a new company selling four crops from Karnataka and Kerala.`, about],
+    ['help', `Questions and answers | ${b.name}`, 'Ordering, quality, payment, delivery and export.', help],
+    ...Object.entries(policies).map(([id, p]) => [id, `${p[0]} | ${b.name}`, p[1], policy(p)]),
     ['basket', `Basket | ${b.name}`, 'Your basket.', basket],
   ];
 
-  const tba = 'To be added';
-  const nav = [...products.map((p) => [p.id, p.name]), ['packs', 'Packaging'], ['shop', 'Shop'], ['wholesale', 'Wholesale']];
+  const nav = [['wholesale', 'Wholesale'], ['export', 'Export'], ['shop', 'Shop'], ['farmers', 'Farmers'], ['about', 'About']];
+  const drop = [...products.map((p) => [p.id, p.name]), ['packs', 'Packaging']];
   const link = (here) => ([id, t]) => `<a href="@${id}"${here === id ? ' aria-current="page"' : ''}>${t}</a>`;
-  const head = (here) => `<a class="skip" href="#main">Skip to content</a>${b.top}<header class="bar"><div class="wrap"><a class="brand" href="@home" aria-label="${esc(b.name)}, home">${b.logo}</a><nav id="nav" aria-label="Main">${nav.map(link(here)).join('')}</nav><a class="bag" href="@basket">Basket <span data-count>0</span></a><button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button></div></header>`;
-  const foot = `<footer>${b.beforeFoot}<div class="wrap"><p class="brandbig">${esc(b.name)}</p><div class="three"><div><h2>Products</h2>${nav.slice(0, 4).map(link()).join('')}</div><div><h2>Contact</h2><p>${[['Phone', contact.phone], ['Email', contact.email], ['Address', contact.address]].map(([a, v]) => `${a}: ${esc(v || tba)}`).join('<br>')}</p><a href="@wholesale">Get a bulk quote</a></div><div><h2>Registrations</h2><dl>${registrations.map(([a, v]) => `<div><dt>${a}</dt><dd>${esc(v || tba)}</dd></div>`).join('')}</dl></div></div></div></footer>
+  const hello = 'Hello ' + b.name + ', ';
+  const chatIcon = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20.500 5.400 16A8.500 8.500 0 1 1 8.600 19.200L4 20.500Z"/><path d="M9.200 7.900c-.9.6-1 2 .3 3.900 1.300 1.900 3 3.100 4.500 3.200 1 0 1.700-.8 1.500-1.500l-1.900-1-1 .9c-.9-.4-1.700-1.300-2-2.100l.8-1-.8-2.200c-.4-.4-1-.5-1.400-.2Z" fill="currentColor" stroke="none"/></svg>';
+  const top = (here) => `<a class="skip" href="#main">Skip to content</a>${b.top}<header class="bar"><div class="wrap"><a class="brand" href="@home" aria-label="${esc(b.name)}, home">${b.logo}</a><nav id="nav" aria-label="Main"><div class="sub"><button type="button">Products<svg viewBox="0 0 12 8" width="12" height="8" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m1 1.500 5 5 5-5"/></svg></button><div class="drop">${drop.map(link(here)).join('')}</div></div>${nav.map(link(here)).join('')}</nav><a class="bag" href="@basket"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16l-1.500 11h-13L4 9Z"/><path d="M8 9a4 4 0 0 1 8 0"/></svg><b>Basket</b> <span data-count>0</span></a><button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button></div></header>`;
+  const foot = `<footer>${b.beforeFoot}<div class="wrap"><p class="brandbig">${esc(b.name)}</p><div class="four"><div><h2>Products</h2>${drop.map(link()).join('')}</div><div><h2>Buy and sell</h2>${[['shop', 'Shop'], ['wholesale', 'Wholesale'], ['export', 'Export'], ['own-label', 'Your own label'], ['farmers', 'Sell us your crop']].map(link()).join('')}</div><div><h2>Help</h2>${[['help', 'Questions'], ...Object.entries(policies).map(([id, p]) => [id, p[0]]), ['about', 'About us']].map(link()).join('')}</div><div><h2>Contact</h2>${contactRows.length ? `<dl>${contactRows.slice(0, 4).map(([a, v]) => `<div><dt>${a}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}${regRows.some((r) => r[1]) ? `<dl>${regRows.filter((r) => r[1]).map(([a, v]) => `<div><dt>${a}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : todo('FSSAI, GSTIN and export numbers will show here.')}</div></div><p class="legal">${esc(company.legalName || b.name)}, ${company.started}. Prices are in Indian rupees. Arecanut is sold to adults only, and chewing it is harmful to health.</p></div></footer>
+<a class="fab" target="_blank" rel="noopener" data-chat href="https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(hello)}">${chatIcon}<span>Chat on WhatsApp</span></a>
 <div class="toast" role="status" hidden><p></p><a href="@basket">See basket</a></div>`;
-  const data = `<script type="application/json" id="shop-data">${JSON.stringify({ brand: b.dir, whatsapp: contact.whatsapp, email: contact.email, items }).replace(/</g, '\\u003c')}</script>`;
-  const doc = (title, desc, body, extra = '') => `<!DOCTYPE html>
+  const grades = Object.fromEntries(products.map((p) => [p.name, [...p.types.map((t) => t[0]), ...p.grades.map((g) => g[0])]]));
+  const data = `<script type="application/json" id="shop-data">${JSON.stringify({ brand: b.dir, name: b.name, whatsapp: contact.whatsapp, email: contact.email, delivery: { charge: d.charge, freeFrom: d.freeFrom }, grades, items }).replace(/</g, '\\u003c')}</script>`;
+  const at = (f) => (siteUrl ? siteUrl.replace(/\/$/, '') + '/' + f : f);
+  const share = existsSync(join(root, 'media', b.pack + '-share.jpg'));
+  const doc = (title, desc, body, file = 'index.html') => `<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
@@ -114,10 +200,20 @@ ${band(false)}
 <meta name="${preview ? 'claude:search' : 'description'}" content="${esc(desc)}">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="${b.bar}">
+<link rel="icon" href="icon.svg" type="image/svg+xml">${preview ? '' : `
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="${esc(b.name)}">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(desc)}">${share ? `
+<meta property="og:image" content="${at(media(b.pack + '-share.jpg'))}">
+<meta name="twitter:card" content="summary_large_image">` : ''}${siteUrl ? `
+<link rel="canonical" href="${at(file === 'index.html' ? '' : file)}">` : ''}`}
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?${b.fonts}&display=swap">
 <link rel="stylesheet" href="base.css">
-<link rel="stylesheet" href="${b.pack}.css">${extra}
+<link rel="stylesheet" href="${b.pack}.css">${analytics && !preview ? `
+<script async src="https://www.googletagmanager.com/gtag/js?id=${esc(analytics)}"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${esc(analytics)}')</script>` : ''}
 </head>
 <body>
 <div class="site ${b.pack}">
@@ -137,9 +233,15 @@ ${data}
   mkdirSync(join(out, 'media'), { recursive: true });
   if (preview) {
     const all = pages.map(([id, t, , h], i) => `<main data-page="${id}" data-title="${esc(t)}"${i ? ' hidden' : ' id="main"'}>${h}</main>`).join('\n');
-    writeFileSync(join(out, 'index.html'), links(doc(b.name, `A complete website for ${b.name}, a seller of arecanut, black pepper, coffee and cashew. It has a home page, a page for each product with closeup films and a slider that cracks the product open, a packaging page that shows every pack front and back, a packet shop with a basket, and a wholesale quote form.`, head('home').replace(/<a class="skip".*?<\/a>/, '') + all + foot)));
-  } else for (const [id, t, d, h] of pages) writeFileSync(join(out, url(id)), links(doc(t, d, head(id) + `<main id="main">${h}</main>` + foot)));
+    writeFileSync(join(out, 'index.html'), links(doc(b.name, `A complete website for ${b.name}, a new seller of ${crops4}. It has a home page that shows all four crops, grades and pack sizes, a page for each product with a full specification, films and a slider that cracks the product open, a packet shop with a basket, and pages for wholesale, export, own label, farmers and questions.`, top('home').replace(/<a class="skip".*?<\/a>/, '') + all + foot)));
+  } else {
+    for (const [id, t, ds, h] of pages) writeFileSync(join(out, url(id)), links(doc(t, ds, top(id) + `<main id="main">${h}</main>` + foot, url(id))));
+    writeFileSync(join(out, '404.html'), links(doc(`Page not found | ${b.name}`, 'This page does not exist.', top('') + `<main id="main">${head('This page is not here', 'The link may be old. These will get you back on track.', `<div class="acts">${go('home', 'Go to the home page')}${go('help', 'Questions', 'line')}</div>`)}${doors}</main>` + foot)));
+    writeFileSync(join(out, 'robots.txt'), draft ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n${siteUrl ? `Sitemap: ${at('sitemap.xml')}\n` : ''}`);
+    if (siteUrl) writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter((p) => p[0] !== 'basket').map((p) => `<url><loc>${at(p[0] === 'home' ? '' : url(p[0]))}</loc></url>`).join('\n')}\n</urlset>\n`);
+  }
   for (const f of ['base.css', b.pack + '.css', 'app.js']) cpSync(join(root, 'src', f), join(out, f));
+  cpSync(join(root, 'brand', b.pack + '-icon.svg'), join(out, 'icon.svg'));
   const missing = [...used].filter((f) => !existsSync(join(root, 'media', f)));
   if (missing.length) { console.error('Missing media:', missing.join(', ')); if (!process.argv.includes('--draft')) process.exit(1); }
   for (const f of used) if (!missing.includes(f)) cpSync(join(root, 'media', f), join(out, 'media', f));

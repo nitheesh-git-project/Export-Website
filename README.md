@@ -16,13 +16,28 @@ You need Node 20 or newer. Nothing else to install.
 
 Then open http://localhost:4173/fourfold/ or http://localhost:4173/malnad-coast/
 
+## Pages
+
+Home, one page for each crop (types, grades, specification, uses, storage), packaging, shop, wholesale, export, your own label, farmers, about, questions, delivery and returns, privacy, terms of sale, basket and a "page not found" page.
+
 ## What to change before launch
 
 Open `src/content.mjs`:
 
-- `contact`: phone, WhatsApp number, email and address. Anything left empty shows as "To be added".
-- `registrations`: FSSAI, GSTIN, Import Export Code and Spices Board numbers.
-- `products`: names, origins, types, prices and pack weights. The prices are samples. Put your own in, then set `samplePrices` to `false`.
+- `contact`: WhatsApp number, phone, email, address, opening hours and the complaints contact. Anything left empty shows as "To be added".
+- `company`: the legal name of the business.
+- `registrations`: FSSAI, GSTIN, Import Export Code, Spices Board and Coffee Board numbers.
+- `terms`: delivery charge, delivery time, returns, samples, payment and ports. These are proposals. Change any that do not suit you.
+- `products`: names, origins, types, grades, limits and prices. **The prices are samples.**
+- `siteUrl`: your web address, once you have one. It switches on the sitemap and the picture shown when a link is shared.
+- `analytics`: a Google Analytics ID, if you want to count visitors.
+- `draft`: set it to `false` when all of the above is right. The dashed notes to the owner disappear.
+
+Ask a lawyer or your accountant to read the privacy, delivery and terms pages before launch.
+
+After changing products or terms, make the product list and share pictures again:
+
+    npm run build && node tools/product-list.mjs && npm run build
 
 The packaging design, label sources and symbols are in `brand/`.
 
@@ -30,9 +45,11 @@ The brand names, headlines and colours are in `src/brands.mjs`, `src/fourfold.cs
 
 ## Good to know
 
-- The films and packs are 3D renders and some photos are stock. Swap in your own footage by replacing the files in `media/` with the same names.
-- Orders and quotes open as a ready written WhatsApp message or email. Online payment is not connected yet.
+- The films and packs are 3D renders and the photos are stock. Swap in your own by replacing the files in `media/` with the same names.
+- Orders, price requests and farmers' offers open as a ready written WhatsApp message or email. Online payment is not connected yet.
 - The basket is kept in the visitor's own browser.
+- The limits on the product pages come from Indian standards (FSSAI, IS 1798, Agmark, Coffee Board). They are the limits you promise to pack to, so check that your lots meet them.
+- Harvest months, best before periods and the GST rates need your own check.
 
 ## Photo sources
 
@@ -47,5 +64,9 @@ The films, pack labels and close-ups are built from these photos. Swap in photos
 | Cashew (fine skin grain in the film) | Pexels photo 6803749 | Pexels licence |
 | Cashew (kernel, split halves, close-ups) | Pexels photo 4663476 | Pexels licence |
 | Arecanut skin and cut faces | K.E. Clancy, USDA APHIS PPQ, from the Fruit and Seed Family ID on idtools.org | No terms stated on the page. Confirm before launch or replace |
+| Areca palm in "Where it grows" | Pexels photo 35536889 (taken in Bangladesh, not your own farm) | Pexels licence |
+| Ripe areca fruit | Pexels photo 37636717 | Pexels licence |
+
+The pictures of red boiled arecanut and green coffee are the same heaps with the colour changed.
 
 The films are 3D scenes made from these photos, not footage of your own lots.
