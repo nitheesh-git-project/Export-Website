@@ -27,7 +27,8 @@ export const products = [
       ['Solid to the centre', 'No hollow middle and no black patches.', 'inside'],
       ['Dehusked and sun-dried', 'A hard, dry nut that keeps in the sack.', 'macro1'],
     ],
-    buy: [['Whole, white chali', [90, 190, 720]], ['Split nuts', [95, 200, 760]]],
+    // name, prices for each size, pack picture
+    buy: [['Whole, white chali', [90, 190, 720], 'areca'], ['Split nuts', [95, 200, 760], 'arecacut']],
     forms: [
       ['White chali, whole', 'Ripe nuts, dried in the husk and then shelled', 'Packets, bulk packs, 65 kg sacks'],
       ['Red boiled', 'Tender nuts, husked, boiled and dried', 'Bulk packs, 65 kg sacks'],
@@ -47,7 +48,7 @@ export const products = [
       ['White pepper inside', 'A ripe berry with its skin taken off.', 'macro2'],
       ['Dark, even wrinkles', 'A sign the berry was dried slowly and fully.', 'whole'],
     ],
-    buy: [['Whole black peppercorns', [130, 290, 1090]], ['Whole white pepper', [170, 390, 1490]]],
+    buy: [['Whole black peppercorns', [130, 290, 1090], 'pepper'], ['Whole white pepper', [170, 390, 1490], 'wpepper']],
     forms: [
       ['Black, whole', 'Green berries dried in the sun until the skin wrinkles', 'Packets, bulk packs, 50 kg sacks'],
       ['White, whole', 'Ripe berries with the skin taken off, then dried', 'Packets, bulk packs, 50 kg sacks'],
@@ -67,7 +68,7 @@ export const products = [
       ['Snaps clean', 'Dry and brittle, so it grinds evenly.', 'crack'],
       ['Clean centre cut', 'A straight crease and a sound, whole bean.', 'macro1'],
     ],
-    buy: [['Roasted beans', [120, 270, 990]], ['Filter powder', [110, 250, 920]]],
+    buy: [['Roasted beans', [120, 270, 990], 'coffee'], ['Filter powder', [110, 250, 920], 'ground']],
     forms: [
       ['Green beans', 'Unroasted, for roasters and importers', 'Bulk packs, 60 kg sacks'],
       ['Roasted beans', 'Even roast, whole bean', 'Packets, bulk packs'],
@@ -88,7 +89,7 @@ export const products = [
       ['Splits with a crisp snap', 'A sign of a properly dried kernel.', 'crack'],
       ['Whole, unbroken curve', 'Graded by size, from W180 to W320.', 'whole'],
     ],
-    buy: [['Whole kernels, W320', [150, 340, 1290]], ['Whole kernels, W240', [170, 390, 1490]], ['Splits', [130, 290, 1090]]],
+    buy: [['Whole kernels, W320', [150, 340, 1290], 'cashew'], ['Whole kernels, W240', [170, 390, 1490], 'cashew240'], ['Splits', [130, 290, 1090], 'cashewcut']],
     forms: [
       ['W180', 'The largest whole kernel, about 180 to a pound', 'Packets, bulk packs'],
       ['W240', 'Large whole kernel, about 240 to a pound', 'Packets, bulk packs'],
@@ -102,6 +103,18 @@ export const products = [
     bulk: ['10 kg', 'On request'],
   },
 ];
+
+// What a buyer can read on every packet, front and back.
+export const onPack = [
+  ['Grade and place on the front', 'You know what is inside and where it grew before you turn it over.'],
+  ['A test you can do at home', 'The back tells you how to check the crop yourself, in one line.'],
+  ['Batch, dates and price', 'A clear panel for the batch number, packing date, best before and MRP.'],
+  ['A film of your lot', 'Space for a QR code that opens the closeup film of that batch.'],
+  ['Tear, then zip', 'Notches for a clean first opening and a zip that closes it again.'],
+  ['Stands or hangs', 'A flat base for the shelf and a round hole for the hook.'],
+];
+
+export const ownLabel = ['Your label, our crop', 'Selling under your own name? We can fill the same pouches, bulk bags and sacks with your design on them. Tell us the crop, the pack size and how many you need.'];
 
 export const packs = [
   ['Retail packet', '100 g to 1 kg', 'For homes and shops. Buy it online.'],

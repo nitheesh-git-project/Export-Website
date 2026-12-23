@@ -43,9 +43,16 @@
   .packrow .big { color: #e3aa27; }
   .shelf { background: #f2f0dc; color: #123c3a; --act: #a63d1f; --act-2: #8a2f15; --on-act: #fff; --pick: #123c3a; --on-pick: #f2f0dc; --focus: #a63d1f; }
   .shot { aspect-ratio: 1 / 1.22; border: 5px solid #123c3a; border-bottom-width: 16px; border-radius: 50cqi 50cqi 4px 4px; background: #e3aa27; }
-  .cards article:nth-child(2) .shot { background: #a63d1f; }
-  .cards article:nth-child(4) .shot { background: #123c3a; border-color: #e3aa27; }
-  .shot img { width: 66%; }
+  .pepper-card .shot { background: #f0c9a0; } .coffee-card .shot { background: #a9c9bd; } .cashew-card .shot { background: #b5432a; }
+  .areca-card.cut .shot { background: #5b2413; } .pepper-card.cut .shot { background: #123c3a; } .coffee-card.cut .shot { background: #f0c9a0; } .cashew-card.cut .shot { background: #e3aa27; }
+  .brand { display: inline-flex; align-items: center; gap: 12px; }
+  .emblem { flex: none; color: #e3aa27; }
+  .brand b { font-weight: inherit; white-space: nowrap; }
+  .family { background: #f2f0dc; color: #123c3a; }
+  .turn { background: #e3aa27; color: #123c3a; }
+  .turn .wide img { border-radius: 27px; }
+  .own { background: #54202c; color: #f6efd9; --on-act: #54202c; }
+  .shot img { width: 74%; }
   .cards h3 { font-size: 30px; }
   .how { font-size: 29px; }
   .packrow img { max-width: 330px; }
@@ -70,7 +77,7 @@
     .stage .pack { width: 34%; }
   }
   @container page (max-width: 640px) {
-    .brand { font-size: 23px; }
+    .brand { font-size: 21px; line-height: 1; } .brand > span { width: min-content; white-space: normal; }
     .bar .wrap { gap: 10px; }
     .border { height: 60px; }
     .crop:not(.flip) .split, .split, .grown .split { grid-template-columns: minmax(0, 1fr); gap: 46px; }

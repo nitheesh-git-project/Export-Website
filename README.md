@@ -24,6 +24,8 @@ Open `src/content.mjs`:
 - `registrations`: FSSAI, GSTIN, Import Export Code and Spices Board numbers.
 - `products`: names, origins, types, prices and pack weights. The prices are samples. Put your own in, then set `samplePrices` to `false`.
 
+The packaging design, label sources and symbols are in `brand/`.
+
 The brand names, headlines and colours are in `src/brands.mjs`, `src/fourfold.css` and `src/malnad.css`.
 
 ## Good to know

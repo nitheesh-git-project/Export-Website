@@ -6,6 +6,8 @@ const palm = (x, y, h, c) => `<g fill="${c}"><rect x="${x - 3}" y="${y - h}" wid
 const tree = (x, y, r, c) => `<g fill="${c}"><rect x="${x - 3}" y="${y - r}" width="6" height="${r}"/><circle cx="${x}" cy="${y - r * 1.5}" r="${r}"/><circle cx="${x - r * .8}" cy="${y - r * 1.1}" r="${r * .7}"/><circle cx="${x + r * .8}" cy="${y - r * 1.1}" r="${r * .7}"/></g>`;
 const land = `<svg class="land" viewBox="0 0 1440 430" role="img" aria-label="Side view of the land rising from the Karnataka and Kerala coast to the hills"><circle cx="330" cy="130" r="62" fill="#f2f0dc"/><path d="M620 430C760 250 830 210 930 170c70-30 110-90 180-110 60-10 90 50 150 40 70-10 110-60 180-50v380Z" fill="#c98a12"/><path d="M520 430c140-90 240-150 360-170 90-10 130-90 220-100 80 0 120 60 200 50 60-6 90-30 140-34v254Z" fill="#a63d1f"/><path d="M200 400c200-20 330-10 500-60 130-40 210-90 330-90 110 0 160 40 260 30 60-6 100-20 150-24v174H200Z" fill="#1d5a4a"/><path d="M0 372c90-8 180-4 260 6 160 14 330-2 480-10 240-14 440-28 700-40v102H0Z" fill="#123c3a"/><path d="M0 372c40-6 80-7 120-6 60 2 90 8 140 12-40 20-60 40-60 52H0Z" fill="#7fb4ad"/>${[[300, 384, 128], [352, 388, 164], [410, 386, 140], [470, 384, 176], [530, 380, 150], [640, 372, 132]].map((p) => palm(...p, '#123c3a')).join('')}${[[760, 366, 30], [830, 362, 38], [905, 356, 32], [980, 352, 42], [1060, 346, 34], [1140, 342, 44], [1225, 338, 36], [1310, 334, 46], [1395, 330, 38]].map((p) => tree(...p, '#0f4a3c')).join('')}</svg>`;
 
+const emblem = `<svg class="emblem" viewBox="0 0 100 120" width="38" height="45" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round" aria-hidden="true"><path d="M6 116V50a44 44 0 0 1 88 0v66Z"/><g fill="currentColor" stroke="none"><circle cx="50" cy="35" r="11"/><path d="M14 76 36 49l11 13 13-17 26 31Z"/></g><path d="M16 87q8.500-8 17 0t17 0 17 0 17 0M16 98q8.500-8 17 0t17 0 17 0 17 0M27 109q5.500-6 11.500 0t11.500 0 11.500 0 11.500 0"/></svg>`;
+
 export const brands = {
   fourfold: {
     dir: 'fourfold', name: 'Fourfold', pack: 'fourfold', bar: '#0f0b09',
@@ -13,6 +15,8 @@ export const brands = {
     logo: `<svg viewBox="0 0 40 40" width="34" height="34" fill="#ef4b32" aria-hidden="true"><path d="M0 19A19 19 0 0 1 19 0V19Z"/><path d="M21 0H40A19 19 0 0 1 21 19Z"/><path d="M40 21A19 19 0 0 1 21 40V21Z"/><path d="M19 40H0A19 19 0 0 1 19 21Z"/></svg><span>Fourfold</span>`,
     hero: ['We crack it open so you can look inside', 'Arecanut, pepper, coffee and cashew from Karnataka and Kerala. Packed from small packets to trade sacks.'],
     packs: ['From one packet to a full sack', 'The same crop goes into every size. Only the pack changes.'],
+    packing: ['Every crop has its own leaf', 'Our mark has four leaves, one for each crop. On the pack, each crop takes its own leaf and its own colour, so you can find yours from across the shop.'],
+    colours: ['Whole or cut, you can tell', 'The whole crop wears the deep colour. The split, ground or white version swaps the two colours around.'],
     shop: ['Take one home', 'Sealed packets, sold online. The same crop we sell by the sack.'],
     steps: 'You see your lot before you pay',
     quote: ['Ask for a price', 'Pick a crop and a pack. We reply with a price and a video of the actual lot.'],
@@ -22,9 +26,11 @@ export const brands = {
   malnad: {
     dir: 'malnad-coast', name: 'Malnad & Coast', pack: 'malnad', bar: '#123c3a',
     fonts: 'family=Mukta:wght@400;500;600;700&family=Rozha+One',
-    logo: '<span>Malnad &amp; Coast</span>',
+    logo: `${emblem}<span>Malnad <b>&amp; Coast</b></span>`,
     hero: ['From the hills and the coast, whole and honest', 'Coffee and pepper from the hills. Arecanut and cashew from the plains below. Packed by us, from small packets to jute sacks.'],
     packs: ['Packed for a kitchen shelf or a warehouse floor', 'The same crop goes into every size. Only the pack changes.'],
+    packing: ['A label that shows where it grew', 'The arch holds the plant itself, with the hills behind it and the water in front. Every crop has its own scene, colour and pattern.'],
+    colours: ['One family, nine labels', 'The frame stays the same and the scene changes, so the shelf reads as one brand and every crop stands out.'],
     shop: ['From our shelf to yours', 'Small packets, sold online. Choose a size and we pack it fresh for you.'],
     steps: 'See your lot before you agree a price',
     quote: ['Order the way you like', 'Tell us the crop, the pack and the place. We reply with a price and a video of the actual lot.'],

@@ -24,8 +24,16 @@
 
   .packs, .ask { background: #ef4b32; color: #150a07; --act: #150a07; --act-2: #3a1c14; --on-act: #f5eee7; --pick: #150a07; --on-pick: #f5eee7; --focus: #150a07; }
   .shelf { background: #f5eee7; color: #150a07; --act: #150a07; --act-2: #3a1c14; --on-act: #f5eee7; --pick: #150a07; --on-pick: #f5eee7; --focus: #c02d16; }
-  .shot { aspect-ratio: 1 / 1.16; background: linear-gradient(#ef4b32, #ef4b32) 0 100% / 100% 74% no-repeat; padding: 0 0 5%; }
-  .cards article:nth-child(odd) .shot { clip-path: none; }
+  /* each crop stands on its own leaf of the mark */
+  .shot { position: relative; aspect-ratio: 1 / 1.16; padding: 0 0 5%; --leaf: #f6b48c; }
+  .shot::before { content: ""; position: absolute; inset: auto 0 0; height: 80%; background: var(--leaf); border-top-left-radius: 100% 100%; }
+  .shot img { position: relative; }
+  .pepper-card .shot { --leaf: #c3d2c4; } .pepper-card .shot::before, .coffee-card .shot::before { border-radius: 0 100% 0 0 / 0 100% 0 0; }
+  .coffee-card .shot { --leaf: #ee9a55; } .cashew-card .shot { --leaf: #8c2f16; }
+  .areca-card.cut .shot { --leaf: #b93a1a; } .pepper-card.cut .shot { --leaf: #20302e; } .coffee-card.cut .shot { --leaf: #5a2119; } .cashew-card.cut .shot { --leaf: #eeb02b; }
+  .family, .turn { background: #f5eee7; color: #150a07; }
+  .turn { border-top: 1px solid #150a07; }
+  .own { background: #20302e; color: #f7efe4; --act: #c3d2c4; --act-2: #dce7dc; --on-act: #14211f; }
   .shot img { width: 72%; }
   .cards h3 { font-size: 24px; }
 
