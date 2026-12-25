@@ -4,6 +4,8 @@
   const shop = JSON.parse($('#shop-data').textContent);
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const small = matchMedia('(max-width: 700px)');
+  const { t } = Lang; // every line a visitor reads goes through t(), so it follows the chosen language
+  const redo = []; // what must be written again when the language changes
   const rupees = (n) => '₹' + n.toLocaleString('en-IN');
 
   // ---------- films: load near the screen, play only while visible
@@ -11,7 +13,7 @@
   const setFilm = (v, on) => {
     const b = v.parentElement.querySelector('.playpause');
     if (on) { const p = v.play(); if (p) p.catch(() => {}); } else v.pause();
-    if (b) { b.dataset.on = on ? '1' : ''; b.setAttribute('aria-label', on ? 'Pause film' : 'Play film'); }
+    if (b) { b.dataset.on = on ? '1' : ''; b.setAttribute('aria-label', t(on ? 'Pause film' : 'Play film')); }
   };
   // Skip the fade-in the first time, so a film never opens on black.
   const load = (v) => { if (!v.src) { v.addEventListener('loadedmetadata', () => { v.currentTime = .6; }, { once: true }); v.src = v.dataset.film + (small.matches ? '-s' : '') + '.mp4'; v.muted = true; } };
@@ -90,7 +92,7 @@
     f.addEventListener('change', show); show();
     f.addEventListener('submit', (e) => {
       e.preventDefault(); const it = shop.items[id()];
-      set(id(), (basket[id()] || 0) + 1); say(it.name + ', ' + it.size + ' added to your basket');
+      set(id(), (basket[id()] || 0) + 1); say(t('{what} added to your basket', { what: t(it.name) + ', ' + t(it.size) }));
     });
   });
 
@@ -100,33 +102,36 @@
     $$('[data-count]').forEach((n) => { n.textContent = c; });
     const list = $('[data-lines]'); if (!list) return;
     list.replaceChildren(...Object.entries(basket).map(([id, n]) => {
-      const it = shop.items[id], b = (t, label, fn) => { const x = el('button', { type: 'button', textContent: t, onclick: () => { const at = [...list.children].indexOf(x.closest('li')), i = $$('button', x.closest('li')).indexOf(x); fn(); const li = list.children[Math.min(at, list.children.length - 1)]; if (li) $$('button', li)[i]?.focus(); } }); x.setAttribute('aria-label', label); return x; };
-      const what = it.name + ', ' + it.size;
+      const it = shop.items[id], b = (sign, label, fn) => { const x = el('button', { type: 'button', textContent: sign, onclick: () => { const at = [...list.children].indexOf(x.closest('li')), i = $$('button', x.closest('li')).indexOf(x); fn(); const li = list.children[Math.min(at, list.children.length - 1)]; if (li) $$('button', li)[i]?.focus(); } }); x.setAttribute('aria-label', label); return x; };
+      const what = t(it.name) + ', ' + t(it.size);
       return el('li', {}, el('img', { src: it.img, alt: '', width: 72, height: 93 }),
-        el('div', { className: 'what' }, el('strong', { textContent: it.product }), el('span', { textContent: it.variant + ', ' + it.size }), el('span', { textContent: rupees(it.price) + ' each' })),
-        el('div', { className: 'stepper' }, b('−', 'One less: ' + what, () => set(id, n - 1)), el('output', { textContent: n }), b('+', 'One more: ' + what, () => set(id, n + 1))),
+        el('div', { className: 'what' }, el('strong', { textContent: t(it.product) }), el('span', { textContent: t(it.variant) + ', ' + t(it.size) }), el('span', { textContent: t('{price} each', { price: rupees(it.price) }) })),
+        el('div', { className: 'stepper' }, b('−', t('One less: {what}', { what }), () => set(id, n - 1)), el('output', { textContent: n }), b('+', t('One more: {what}', { what }), () => set(id, n + 1))),
         el('strong', { className: 'sum', textContent: rupees(it.price * n) }));
     }));
     const { freeFrom } = shop.delivery, sum = total(), send = delivery();
     $('[data-total]').textContent = rupees(sum);
-    $('[data-delivery]').textContent = send ? rupees(send) : 'Free';
+    $('[data-delivery]').textContent = send ? rupees(send) : t('Free');
     $('[data-pay]').textContent = rupees(sum + send);
-    $('[data-free]').textContent = send ? 'Add ' + rupees(freeFrom - sum) + ' more and delivery is free.' : '';
+    $('[data-free]').textContent = send ? t('Add {more} more and delivery is free.', { more: rupees(freeFrom - sum) }) : '';
     $$('[data-full]').forEach((n) => { n.hidden = !c; });
     $$('[data-empty]').forEach((n) => { n.hidden = !!c; });
     $('[data-done]').hidden = true;
   }
 
+  redo.push(draw);
+
   const wa = (text) => 'https://wa.me/' + shop.whatsapp + '?text=' + encodeURIComponent(text);
-  const hello = 'Hello ' + shop.name + ', ';
+  // Messages are written in the visitor's language, with the same message in English below it, so anyone on the team can answer.
+  const both = (make) => make() + (Lang.code === 'en' ? '' : '\n\n---\n' + Lang.english(make));
   // The basket is only emptied when the buyer says the order was sent.
   const checkout = $('form[data-checkout]'), done = $('[data-done]');
   if (checkout) {
     checkout.addEventListener('submit', (e) => {
       e.preventDefault(); if (!count()) return;
       const g = (k) => checkout.elements[k].value.trim(), send = delivery();
-      const lines = Object.entries(basket).map(([id, n]) => n + ' x ' + shop.items[id].name + ', ' + shop.items[id].size);
-      const text = hello + 'I would like to order:\n' + lines.join('\n') + '\nDelivery ' + (send ? rupees(send) : 'free') + '\nTotal ' + rupees(total() + send) + '\n\n' + [g('name'), g('phone'), g('address'), g('city') + ' ' + g('pin')].join('\n');
+      const text = both(() => [t('Hello {B}, I would like to order:'), ...Object.entries(basket).map(([id, n]) => n + ' x ' + t(shop.items[id].name) + ', ' + t(shop.items[id].size)),
+        t('Delivery') + ': ' + (send ? rupees(send) : t('Free')), t('Total') + ': ' + rupees(total() + send), '', g('name'), g('phone'), g('address'), g('city') + ' ' + g('pin')].join('\n'));
       $('a', done).href = wa(text); $('pre', done).textContent = text;
       done.hidden = false; $('h2', done).focus({ preventScroll: true }); done.scrollIntoView({ block: 'center' });
     });
@@ -136,31 +141,34 @@
 
   // ---------- quote and farmer forms: write the message, then hand it to WhatsApp or email
   const write = {
-    quote: (g, f) => [hello + 'please send me a price.', ['For', f.dataset.about], ['Crop', g('product') && g('product') + (g('grade') ? ', ' + g('grade') : '')], ['Pack', g('pack')], ['Quantity', g('qty') && g('qty') + ' ' + g('unit')], ['Deliver to', g('dest')], ['Name', g('name') + (g('company') ? ', ' + g('company') : '')], ['Phone', g('phone')], ['Country', g('country')]],
-    farm: (g) => [hello + 'I have a crop to sell.', ['Crop', g('product')], ['Quantity', g('qty') && g('qty') + ' ' + g('unit')], ['Condition', g('state')], ['Ready', g('ready')], ['Place', g('place')], ['Name', g('name')], ['Phone', g('phone')]],
+    quote: (g, f) => [t('Hello {B}, please send me a price.'), ['For', t(f.dataset.about)], ['Crop', g('product') && t(g('product')) + (g('grade') ? ', ' + t(g('grade')) : '')], ['Pack', t(g('pack'))], ['Quantity', g('qty') && g('qty') + ' ' + t(g('unit'))], ['Deliver to', g('dest')], ['Name', g('name') + (g('company') ? ', ' + g('company') : '')], ['Phone', g('phone')], ['Country', g('country')]],
+    farm: (g) => [t('Hello {B}, I have a crop to sell.'), ['Crop', t(g('product'))], ['Quantity', g('qty') && g('qty') + ' ' + t(g('unit'))], ['Condition', g('state')], ['Ready from', g('ready')], ['Place', g('place')], ['Name', g('name')], ['Phone', g('phone')]],
   };
   $$('form[data-quote], form[data-farm]').forEach((f) => {
     const out = $('[data-message]', f), note = $('[data-note]', f), kind = 'farm' in f.dataset ? 'farm' : 'quote', grade = f.elements.grade;
     const g = (k) => (f.elements[k]?.value || '').trim();
-    const text = () => write[kind](g, f).map((x) => (Array.isArray(x) ? x[1] && x[0] + ': ' + x[1] : x)).filter(Boolean).join('\n');
-    let crop = null;
+    const text = () => both(() => write[kind](g, f).map((x) => (Array.isArray(x) ? x[1] && t(x[0]) + ': ' + x[1] : x)).filter(Boolean).join('\n'));
+    let crop = null, tongue = '';
     const show = () => {
-      if (grade && g('product') !== crop) { crop = g('product'); grade.replaceChildren(grade.options[0], ...(shop.grades[crop] || []).map((t) => new Option(t))); grade.selectedIndex = 0; }
+      if (grade && (g('product') !== crop || tongue !== Lang.code)) {
+        const at = g('product') === crop ? grade.selectedIndex : 0; crop = g('product'); tongue = Lang.code;
+        grade.replaceChildren(grade.options[0], ...(shop.grades[crop] || []).map((x) => new Option(t(x), x))); grade.selectedIndex = at;
+      }
       out.textContent = text(); note.textContent = '';
       $('[data-wa]', f).href = wa(text());
-      $('[data-mail]', f).href = 'mailto:' + shop.email + '?subject=' + encodeURIComponent(kind === 'farm' ? 'Crop to sell' : 'Price request') + '&body=' + encodeURIComponent(text());
+      $('[data-mail]', f).href = 'mailto:' + shop.email + '?subject=' + encodeURIComponent(t(kind === 'farm' ? 'Crop to sell' : 'Price request')) + '&body=' + encodeURIComponent(text());
     };
     // the first thing still missing is named, in place, before anything opens
     const ready = () => {
       const bad = [...f.elements].find((e) => e.name && e.willValidate && !e.checkValidity()); if (!bad) return true;
-      note.textContent = bad.name === 'product' ? 'Please pick a crop first.' : 'Please fill in: ' + bad.closest('label').firstChild.textContent.trim().toLowerCase() + '.';
+      note.textContent = bad.name === 'product' ? t('Please pick a crop first.') : t('Please fill in: {field}.', { field: bad.closest('label').firstChild.textContent.trim().toLowerCase() });
       bad.focus(); return false;
     };
-    f.addEventListener('input', show); f.addEventListener('change', show); f.addEventListener('submit', (e) => e.preventDefault()); show();
+    f.addEventListener('input', show); f.addEventListener('change', show); f.addEventListener('submit', (e) => e.preventDefault()); redo.push(show);
     for (const a of $$('[data-wa], [data-mail]', f)) a.addEventListener('click', (e) => { if (!ready()) e.preventDefault(); });
     $('[data-copy]', f).addEventListener('click', async () => {
       if (!ready()) return;
-      try { await navigator.clipboard.writeText(text()); note.textContent = 'Message copied.'; } catch { $('.see', f).open = true; note.textContent = 'Could not copy. Select the message below and copy it.'; }
+      try { await navigator.clipboard.writeText(text()); note.textContent = t('Message copied.'); } catch { $('.see', f).open = true; note.textContent = t('Could not copy. Select the message below and copy it.'); }
     });
   });
 
@@ -174,20 +182,38 @@
   // ---------- single-file preview: every page is in the document, the hash picks one
   const pages = $$('[data-page]');
   if (pages.length > 1) {
+    const name = () => { document.title = Lang.title((pages.find((p) => !p.hidden) || pages[0]).dataset.title); };
+    redo.push(name);
     const go = (first) => {
       const want = location.hash.slice(1), page = pages.find((p) => p.dataset.page === want) || pages[0];
       pages.forEach((p) => { p.hidden = p !== page; });
       $$('#nav a, .brand').forEach((a) => { if (a.hash === '#' + page.dataset.page) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
-      document.title = page.dataset.title; scrollTo(0, 0); if (!first) { toast.hidden = true; const h = $('h1', page); h.tabIndex = -1; h.focus({ preventScroll: true }); }
+      name(); scrollTo(0, 0); if (!first) { toast.hidden = true; const h = $('h1', page); h.tabIndex = -1; h.focus({ preventScroll: true }); }
     };
     addEventListener('hashchange', () => go()); go(true);
     // the private preview hands the product list over through its own save dialog
     if (window.claude?.use) for (const a of $$('a[download]')) a.addEventListener('click', async (e) => {
       e.preventDefault();
       const saver = await window.claude.use('downloads');
-      if (!saver) { a.textContent = 'Open this page in a browser to save it'; return; }
-      try { await saver.save({ filename: a.href.split('/').pop(), data: await (await fetch(a.href)).blob() }); } catch (err) { if (err.code !== 'declined') a.textContent = 'Could not save. Please try again'; }
+      if (!saver) { a.textContent = t('Open this page in a browser to save it'); return; }
+      try { await saver.save({ filename: a.href.split('/').pop(), data: await (await fetch(a.href)).blob() }); } catch (err) { if (err.code !== 'declined') a.textContent = t('Could not save. Please try again'); }
     });
   }
-  draw();
+
+  // ---------- language button
+  const box = $('.lang'), pick = $('button', box), langs = $('.langs', box);
+  const fold = (open) => { langs.hidden = !open; pick.setAttribute('aria-expanded', String(open)); };
+  pick.addEventListener('click', () => { shut(); fold(langs.hidden); if (!langs.hidden) $('[aria-current]', langs)?.focus(); });
+  addEventListener('click', (e) => { if (!box.contains(e.target)) fold(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && !langs.hidden) { fold(false); pick.focus(); } });
+  box.addEventListener('focusout', (e) => { if (e.relatedTarget && !box.contains(e.relatedTarget)) fold(false); });
+  $$('[data-lang]').forEach((b) => b.addEventListener('click', () => { Lang.set(b.dataset.lang); if (langs.contains(b)) { fold(false); pick.focus(); } }));
+  redo.push(() => {
+    $$('[data-lang]').forEach((b) => { if (b.dataset.lang === Lang.code) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    $('.tongue', pick).textContent = Lang.all[Lang.code]; $('.short', pick).textContent = Lang.short[Lang.code];
+    $$('.playpause').forEach((b) => b.setAttribute('aria-label', t(b.dataset.on ? 'Pause film' : 'Play film')));
+    $$('a[download]').forEach((a) => { a.dataset.pdfEn ??= a.getAttribute('href'); a.href = a.getAttribute('data-pdf-' + Lang.code) || a.dataset.pdfEn; });
+    toast.hidden = true;
+  });
+  Lang.start(() => redo.forEach((f) => f()));
 }

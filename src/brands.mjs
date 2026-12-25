@@ -17,6 +17,7 @@ export const brands = {
   fourfold: {
     dir: 'fourfold', name: 'Fourfold', pack: 'fourfold', bar: '#0f0b09', counter: true, tag: 'Crops from South India',
     fonts: 'family=Archivo:wdth,wght@100..125,300..700',
+    scripts: { hi: 'family=Anek+Devanagari:wdth,wght@100..125,300..700', ta: 'family=Anek+Tamil:wdth,wght@100..125,300..700', kn: 'family=Anek+Kannada:wdth,wght@100..125,300..700', ml: 'family=Anek+Malayalam:wdth,wght@100..125,300..700', te: 'family=Anek+Telugu:wdth,wght@100..125,300..700' },
     logo: `<svg viewBox="0 0 40 40" width="38" height="38" fill="#ef4b32" aria-hidden="true"><path d="M0 19A19 19 0 0 1 19 0V19Z"/><path d="M21 0H40A19 19 0 0 1 21 19Z"/><path d="M40 21A19 19 0 0 1 21 40V21Z"/><path d="M19 40H0A19 19 0 0 1 19 21Z"/></svg><span>Fourfold<small>Crops from South India</small></span>`,
     hero: ['Arecanut, pepper, coffee and cashew from South India', 'We sell wholesale, for export and by the packet. From 100&nbsp;g to full tonnes, grown in Karnataka and Kerala.'],
     crops: four('leaves'),
@@ -37,6 +38,7 @@ export const brands = {
   malnad: {
     dir: 'malnad-coast', name: 'Malnad & Coast', pack: 'malnad', bar: '#123c3a', tag: 'From Karnataka and Kerala',
     fonts: 'family=Mukta:wght@400;500;600;700&family=Rozha+One',
+    scripts: { ta: 'family=Mukta+Malar:wght@400;500;600;700&family=Noto+Serif+Tamil:wght@700', kn: 'family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Kannada:wght@700', ml: 'family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Noto+Serif+Malayalam:wght@700', te: 'family=Noto+Sans+Telugu:wght@400;500;600;700&family=Noto+Serif+Telugu:wght@700' },
     logo: `${emblem}<span>Malnad <b>&amp; Coast</b><small>From Karnataka and Kerala</small></span>`,
     hero: ['Arecanut, pepper, coffee and cashew from the hills and the coast', 'Sold wholesale, for export and by the packet, from 100&nbsp;g to full tonnes. Malnad is the hill country of Karnataka. The coast runs from there down to Kerala.'],
     crops: four('arcade'),

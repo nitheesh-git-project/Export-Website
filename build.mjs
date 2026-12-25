@@ -1,12 +1,15 @@
 // node build.mjs            -> dist/<brand>/ with one HTML file per page
 // node build.mjs --preview  -> dist/<brand>-preview/ with every page in a single index.html
-import { cpSync, mkdirSync, rmSync, writeFileSync, existsSync } from 'node:fs';
+import { cpSync, mkdirSync, rmSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import * as C from './src/content.mjs';
 import { brands } from './src/brands.mjs';
 
 const { products, packs, steps, sizes, contact, company, registrations, draft, onPack, ownLabel, terms, paths, proof, places, papers, farmSteps, faq, policies, siteUrl, analytics } = C;
 const root = import.meta.dirname, preview = process.argv.includes('--preview');
+// Every language: its own name, and its name in English. The words are in src/lang/hi.json and so on: English on the left, the translation on the right.
+const langs = { en: ['English', 'English'], hi: ['हिन्दी', 'Hindi'], ta: ['தமிழ்', 'Tamil'], kn: ['ಕನ್ನಡ', 'Kannada'], ml: ['മലയാളം', 'Malayalam'], te: ['తెలుగు', 'Telugu'] };
+const words = (c) => { const f = join(root, 'src', 'lang', c + '.json'); return existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : {}; };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const PILE = [1240, 755]; // size of the stacked-sacks picture
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
@@ -77,7 +80,9 @@ ${sendRow}</form>`;
   const warn = (p) => `<section class="warn"><div class="wrap"><p><strong>Please read.</strong> ${p.warn}</p></div></section>`;
   const areca = products.find((p) => p.warn);
   const pdf = `${b.dir}-product-list.pdf`, hasPdf = existsSync(join(root, 'media', pdf));
-  const pdfLink = hasPdf ? `<a class="btn line" href="${media(pdf)}" target="_blank" rel="noopener" download>Product list (PDF)</a>` : '';
+  // the same list in every other language; the link follows the language the visitor reads in
+  const pdfs = Object.keys(langs).map((c) => [c, `${b.dir}-product-list-${c}.pdf`]).filter(([, f]) => hasPdf && existsSync(join(root, 'media', f))).map(([c, f]) => `data-pdf-${c}="${media(f)}"`).join(' ');
+  const pdfLink = hasPdf ? `<a class="btn line" href="${media(pdf)}" ${pdfs} target="_blank" rel="noopener" download>Product list (PDF)</a>` : '';
 
   // ---------- shop
   const order = (p) => `<form class="buy order" data-buy="${p.id}">
@@ -118,7 +123,7 @@ ${p.warn ? warn(p) : ''}
 <section class="look"><div class="wrap"><h2>Look closer</h2><div class="three">${p.points.map(([a, t, s]) => `<figure>${pic(`${p.key}-${s}.jpg`, `${p.name}, ${(p.alt?.[s] || say[s])}`, 1200, 1200)}<figcaption><h3>${a}</h3><p>${t}</p></figcaption></figure>`).join('')}</div></div></section>
 <section class="open"><div class="wrap split" data-scrub><div class="words"><h2>Crack it open yourself</h2><p class="lead">Drag the slider, slowly or fast. Stop anywhere and take a good look.</p><label class="slide"><span>Whole</span><input type="range" min="0" max="1000" value="0" aria-label="Crack the ${low} open"><span>Open</span></label></div><div class="stage"><div class="film"><video data-src="${media(p.key + '-scrub.mp4')}" poster="${media(p.key + '-whole.jpg')}" muted playsinline preload="none" width="960" height="960" aria-label="${p.name}, controlled by the slider"></video></div></div></div></section>
 <section class="forms about-crop"><div class="wrap two"><div><h2>All the details</h2>${list(p.facts)}</div><div class="care"><div class="photo">${pic('ph-' + p.photo[0] + '.webp', p.photo[1], 1400, 933)}</div><h3>How it grows</h3><p>${p.grown}</p><h3>Check it yourself</h3><p>${p.check}</p><h3>Store it well</h3><p>${p.keep}</p></div></div></section>
-${quoteBand(p.name, '', `Ask for a ${low} price`)}<a class="next" href="@${next.id}"><span class="wrap"><span>Next</span><strong>${next.name}</strong></span></a>`;
+${quoteBand(p.name, '', `Ask for ${/^[aeiou]/.test(low) ? 'an' : 'a'} ${low} price`)}<a class="next" href="@${next.id}"><span class="wrap"><span>Next</span><strong>${next.name}</strong></span></a>`;
   };
 
   // ---------- packaging
@@ -148,7 +153,7 @@ ${warn(areca)}
 <section class="forms kinds"><div class="wrap"><h2>What we are looking for</h2><ul class="four">${products.map((p) => `<li>${heap(p.heap || p.key)}<h3>${p.name}</h3><p>${p.farm}</p></li>`).join('')}</ul></div></section>
 <section class="forms rules"><div class="wrap two"><h2>How we buy</h2><div><ol class="count">${farmSteps.map(([a, t]) => `<li><strong>${a}</strong><span>${t}</span></li>`).join('')}</ol>${confirm}</div></div></section>
 <section class="ask"><div class="wrap two"><div><h2>Tell us what you have</h2><p class="lead">Fill this in, then add two or three photos in WhatsApp. Take one with the crop in your hand and one of a nut or bean cut open.</p><h3 class="how">A better price starts here</h3><ol><li><strong>Dry it well</strong><span>Damp crop loses weight and value on the way.</span></li><li><strong>Sort before you sell</strong><span>Good and damaged pieces fetch different prices. Keep them apart.</span></li><li><strong>Keep it off the floor</strong><span>Clean sacks, on a pallet or a plank, away from the wall.</span></li></ol></div>${farm}</div></section>`;
-  const contactRows = [['WhatsApp', contact.whatsapp && '+' + contact.whatsapp], ['Phone', contact.phone], ['Email', contact.email], ['Address', contact.address], ['Open', contact.hours], ['Complaints', contact.grievance]].map(([a, v]) => [a, esc(v || tba)]).filter((r) => r[1]);
+  const contactRows = [['WhatsApp', contact.whatsapp && '+' + contact.whatsapp], ['Phone', contact.phone], ['Email', contact.email], ['Address', contact.address], ['Opening hours', contact.hours], ['Complaints', contact.grievance]].map(([a, v]) => [a, esc(v || tba)]).filter((r) => r[1]);
   const regRows = registrations.filter((r) => r[1] || draft);
   const about = `${head('Who we are', `${b.name} is a new company, started in ${company.started}. We sell four crops from Karnataka and Kerala, from a single packet to a full load.`)}
 <section class="forms rules"><div class="wrap two"><h2>What we promise</h2><div>${list(proof)}</div></div></section>
@@ -188,8 +193,12 @@ ${contactRows.length ? `<section class="forms rules"><div class="wrap two"><div>
   const link = (here) => ([id, t]) => `<a href="@${id}"${here === id ? ' aria-current="page"' : ''}>${t}</a>`;
   const hello = 'Hello ' + b.name + ', ';
   const chatIcon = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 20.500 5.400 16A8.500 8.500 0 1 1 8.600 19.200L4 20.500Z"/><path d="M9.200 7.900c-.9.6-1 2 .3 3.900 1.300 1.900 3 3.100 4.500 3.200 1 0 1.700-.8 1.500-1.500l-1.900-1-1 .9c-.9-.4-1.700-1.300-2-2.100l.8-1-.8-2.200c-.4-.4-1-.5-1.400-.2Z" fill="currentColor" stroke="none"/></svg>';
-  const top = (here) => `<a class="skip" href="#main">Skip to content</a>${b.top}<header class="bar"><div class="wrap"><a class="brand" href="@home" aria-label="${esc(b.name)}, home">${b.logo}</a><nav id="nav" aria-label="Main"><div class="sub"><button type="button">Products<svg viewBox="0 0 12 8" width="12" height="8" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m1 1.500 5 5 5-5"/></svg></button><div class="drop">${drop.map(link(here)).join('')}</div></div>${nav.map(link(here)).join('')}</nav><a class="bag" href="@basket"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16l-1.500 11h-13L4 9Z"/><path d="M8 9a4 4 0 0 1 8 0"/></svg><b>Basket</b> <span data-count>0</span></a><button class="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button></div></header>`;
-  const foot = `<footer>${b.beforeFoot}<div class="wrap"><p class="brandbig">${esc(b.name)}</p><div class="four"><div><h2>Products</h2>${drop.map(link()).join('')}</div><div><h2>Buy and sell</h2>${[['shop', 'Shop'], ['wholesale', 'Wholesale'], ['export', 'Export'], ['own-label', 'Your own label'], ['farmers', 'Sell us your crop']].map(link()).join('')}</div><div><h2>Help</h2>${[['help', 'Questions'], ...Object.entries(policies).map(([id, p]) => [id, p[0]]), ['about', 'About us']].map(link()).join('')}</div><div><h2>Contact</h2>${contactRows.length ? `<dl>${contactRows.slice(0, 4).map(([a, v]) => `<div><dt>${a}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}${regRows.some((r) => r[1]) ? `<dl>${regRows.filter((r) => r[1]).map(([a, v]) => `<div><dt>${a}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : todo('FSSAI, GSTIN and export numbers will show here.')}</div></div><p class="legal">${esc(company.legalName || b.name)}, ${company.started}. Prices are in Indian rupees. Arecanut is sold to adults only, and chewing it is harmful to health.</p></div></footer>
+  // the language button, in the header on every page and every screen size. The names stay in their own script.
+  const names = (cls) => Object.entries(langs).map(([c, [own, en]]) => `<button type="button" data-lang="${c}" lang="${c}"${c === 'en' ? ' aria-current="true"' : ''}>${own}${cls && c !== 'en' ? `<small lang="en">${en}</small>` : ''}</button>`).join('');
+  const globe = '<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5.500h10M8 3v2.500M5 5.500c.6 3.500 3 6.200 6.500 7.500M11.200 5.500C10.500 9.300 8 12.200 4 13.500M12.500 21l4.250-11L21 21M14 17.500h5.500"/></svg>';
+  const tongues = `<div class="lang"><button type="button" aria-expanded="false" aria-controls="langs" aria-label="Change language">${globe}<span translate="no"><b class="tongue">English</b><b class="short" aria-hidden="true">EN</b></span></button><div class="langs" id="langs" translate="no" hidden>${names(true)}</div></div>`;
+  const top = (here) => `<a class="skip" href="#main">Skip to content</a>${b.top}<header class="bar"><div class="wrap"><a class="brand" href="@home" aria-label="${esc(b.name)}, home">${b.logo}</a><nav id="nav" aria-label="Main"><div class="sub"><button type="button">Products<svg viewBox="0 0 12 8" width="12" height="8" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="m1 1.500 5 5 5-5"/></svg></button><div class="drop">${drop.map(link(here)).join('')}</div></div>${nav.map(link(here)).join('')}</nav>${tongues}<a class="bag" href="@basket"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M4 9h16l-1.500 11h-13L4 9Z"/><path d="M8 9a4 4 0 0 1 8 0"/></svg><b>Basket</b> <span data-count>0</span></a><button class="menu" type="button" aria-expanded="false" aria-controls="nav" aria-label="Menu"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2.400" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><b>Menu</b></button></div></header>`;
+  const foot = `<footer>${b.beforeFoot}<div class="wrap"><p class="brandbig" translate="no">${esc(b.name)}</p><div class="langrow"><h2>Language</h2><div translate="no">${names()}</div></div><div class="four"><div><h2>Products</h2>${drop.map(link()).join('')}</div><div><h2>Buy and sell</h2>${[['shop', 'Shop'], ['wholesale', 'Wholesale'], ['export', 'Export'], ['own-label', 'Your own label'], ['farmers', 'Sell us your crop']].map(link()).join('')}</div><div><h2>Help</h2>${[['help', 'Questions'], ...Object.entries(policies).map(([id, p]) => [id, p[0]]), ['about', 'About us']].map(link()).join('')}</div><div><h2>Contact</h2>${contactRows.length ? `<dl>${contactRows.slice(0, 4).map(([a, v]) => `<div><dt>${a}</dt><dd>${v}</dd></div>`).join('')}</dl>` : ''}${regRows.some((r) => r[1]) ? `<dl>${regRows.filter((r) => r[1]).map(([a, v]) => `<div><dt>${a}</dt><dd>${esc(v)}</dd></div>`).join('')}</dl>` : todo('FSSAI, GSTIN and export numbers will show here.')}</div></div><p class="legal">${esc(company.legalName || b.name)}, ${company.started}. Prices are in Indian rupees. Arecanut is sold to adults only, and chewing it is harmful to health.</p></div></footer>
 <a class="fab" target="_blank" rel="noopener" data-chat href="https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(hello)}">${chatIcon}<span>Chat on WhatsApp</span></a>
 <div class="toast" role="status" hidden><p></p><a href="@basket">See basket</a></div>`;
   const grades = Object.fromEntries(products.map((p) => [p.name, [...p.types.map((t) => t[0]), ...p.grades.map((g) => g[0])]]));
@@ -215,7 +224,8 @@ ${contactRows.length ? `<section class="forms rules"><div class="wrap two"><div>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?${b.fonts}&display=swap">
 <link rel="stylesheet" href="base.css">
-<link rel="stylesheet" href="${b.pack}.css">${analytics && !preview ? `
+<link rel="stylesheet" href="${b.pack}.css">
+<script src="lang.js" data-brand="${b.dir}" data-name="${esc(b.name)}" data-fonts="${esc(JSON.stringify(b.scripts))}"></script>${analytics && !preview ? `
 <script async src="https://www.googletagmanager.com/gtag/js?id=${esc(analytics)}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${esc(analytics)}')</script>` : ''}
 </head>
@@ -244,7 +254,9 @@ ${data}
     writeFileSync(join(out, 'robots.txt'), draft ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n${siteUrl ? `Sitemap: ${at('sitemap.xml')}\n` : ''}`);
     if (siteUrl) writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter((p) => p[0] !== 'basket').map((p) => `<url><loc>${at(p[0] === 'home' ? '' : url(p[0]))}</loc></url>`).join('\n')}\n</urlset>\n`);
   }
-  for (const f of ['base.css', b.pack + '.css', 'app.js']) cpSync(join(root, 'src', f), join(out, f));
+  for (const f of ['base.css', b.pack + '.css', 'lang.js', 'app.js']) cpSync(join(root, 'src', f), join(out, f));
+  mkdirSync(join(out, 'lang'), { recursive: true });
+  for (const c of Object.keys(langs)) if (c !== 'en') writeFileSync(join(out, 'lang', c + '.js'), `Lang.load('${c}', ${JSON.stringify(words(c))});\n`);
   cpSync(join(root, 'brand', b.pack + '-icon.svg'), join(out, 'icon.svg'));
   const missing = [...used].filter((f) => !existsSync(join(root, 'media', f)));
   if (missing.length) { console.error('Missing media:', missing.join(', ')); if (!process.argv.includes('--draft')) process.exit(1); }

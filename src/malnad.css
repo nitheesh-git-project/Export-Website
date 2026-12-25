@@ -1,8 +1,11 @@
 /* Malnad & Coast: heritage, arches, block print borders */
+/* Mukta and Rozha One already have Hindi. The other scripts get a plain face for text and a bold serif for headlines. */
+html[lang=ta] { --script: "Mukta Malar"; --serif: "Noto Serif Tamil"; } html[lang=kn] { --script: "Noto Sans Kannada"; --serif: "Noto Serif Kannada"; }
+html[lang=ml] { --script: "Noto Sans Malayalam"; --serif: "Noto Serif Malayalam"; } html[lang=te] { --script: "Noto Sans Telugu"; --serif: "Noto Serif Telugu"; }
 .malnad {
-  --bg: #123c3a; --ink: #f2f0dc; --scheme: dark; --body: Mukta, "Trebuchet MS", sans-serif;
-  --display: 400 1em/1 "Rozha One", "Bodoni MT", Georgia, serif; --track: -.01em; --tight: 1.02;
-  --sub: 400 23px/1.2 "Rozha One", "Bodoni MT", Georgia, serif; --logo: 400 28px/1 "Rozha One", "Bodoni MT", Georgia, serif;
+  --bg: #123c3a; --ink: #f2f0dc; --scheme: dark; --body: Mukta, var(--script, "Trebuchet MS"), "Trebuchet MS", sans-serif;
+  --display: 400 1em/1 "Rozha One", var(--serif, Georgia), "Bodoni MT", Georgia, serif; --track: -.01em; --tight: 1.02;
+  --sub: 400 23px/1.2 "Rozha One", var(--serif, Georgia), "Bodoni MT", Georgia, serif; --logo: 400 28px/1 "Rozha One", var(--serif, Georgia), "Bodoni MT", Georgia, serif;
   --h1: clamp(36px, 4.7cqi, 78px); --h2: clamp(42px, 5.6cqi, 90px); --pad: clamp(42px, 4.800cqi, 74px); --hair: 2px;
   --r: 27px 27px 5px 5px; --chip: 8px; --bar: #123c3a; --on-bar: #f2f0dc; --mark: #e3aa27; --focus: #e3aa27;
   --act: #e3aa27; --act-2: #f2c04a; --on-act: #123c3a; --pick: #f2f0dc; --on-pick: #123c3a;
@@ -22,7 +25,8 @@
   /* first screen: an arcade, one arch for each crop */
   .hero:not(.item) .wrap { padding-block: 14px clamp(32px, 3.4cqi, 52px); }
   .hero:not(.item) .words { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); align-items: center; column-gap: clamp(28px, 4cqi, 80px); }
-  .hero:not(.item) h1 { font-size: clamp(34px, min(4.200cqi, calc(var(--fit) * .078)), 84px); }
+  .hero:not(.item) h1 { font-size: calc(clamp(34px, min(4.200cqi, calc(var(--fit) * .078)), 84px) * var(--sz, 1)); }
+  html:is([lang=ta], [lang=ml]) & .hero:not(.item) h1 { --sz: .64; }
   .hero:not(.item) .lead { font-size: 19px; align-self: end; margin-top: 16px; }
   .hero:not(.item) .acts { align-self: start; }
   .hero:not(.item) .words > * { grid-column: 1; }
@@ -41,6 +45,7 @@
     .arcade span { padding-inline: 9px; font-size: 15px; }
     .arcade .more { display: none; }
     .hero:not(.item) .words { align-items: end; }
+    html:not([lang=en]) & .hero:not(.item) .fromto { display: none; } html:not([lang=en]) & .hero:not(.item) .words > * { grid-column: 1 / -1; }
     .hero:not(.item) .fromto { --tall: 128px; gap: 8px; } .fromto { grid-template-columns: .85fr 1.150fr .85fr 1.350fr; } .fromto strong { font-size: 15px; } .fromto small { display: none; }
   }
   .arcade .areca { --wall: #e3aa27; --on: #123c3a; } .arcade .pepper { --wall: #f0c9a0; --on: #123c3a; } .arcade .coffee { --wall: #a9c9bd; --on: #123c3a; } .arcade .cashew { --wall: #a63d1f; --on: #fbf3df; }
@@ -106,7 +111,7 @@
     .stage .pack { width: 43%; }
   }
   @container page (max-width: 640px) {
-    .brand { font-size: 21px; line-height: 1; } .brand small { margin-top: 3px; }
+    .brand { font-size: 19px; line-height: 1.05; } .brand b { display: block; } .emblem { width: 38px; height: auto; }
     .bar .wrap { gap: 10px; }
     .border { height: 60px; }
     .crop:not(.flip) .split, .split { grid-template-columns: minmax(0, 1fr); gap: 46px; }

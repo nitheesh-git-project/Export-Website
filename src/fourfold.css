@@ -1,8 +1,10 @@
 /* Fourfold: dark, cinematic, wide light type */
+/* Archivo has no Indian letters; Anek is its match in each script, with the same light weights and widths. */
+html[lang=hi] { --script: "Anek Devanagari"; } html[lang=ta] { --script: "Anek Tamil"; } html[lang=kn] { --script: "Anek Kannada"; } html[lang=ml] { --script: "Anek Malayalam"; } html[lang=te] { --script: "Anek Telugu"; }
 .fourfold {
-  --bg: #0f0b09; --ink: #f5eee7; --scheme: dark; --body: Archivo, "Helvetica Neue", Arial, sans-serif;
-  --display: 300 1em/1 Archivo, "Helvetica Neue", Arial, sans-serif; --track: -.035em; --tight: .98;
-  --sub: 600 20px/1.2 Archivo, "Helvetica Neue", Arial, sans-serif; --logo: 600 25px/1 Archivo, "Helvetica Neue", Arial, sans-serif;
+  --bg: #0f0b09; --ink: #f5eee7; --scheme: dark; --body: Archivo, var(--script, Arial), "Helvetica Neue", Arial, sans-serif;
+  --display: 300 1em/1 var(--body); --track: -.035em; --tight: .98;
+  --sub: 600 20px/1.2 var(--body); --logo: 600 25px/1 var(--body);
   --h1: clamp(38px, 5cqi, 84px); --h2: clamp(40px, 5.6cqi, 92px); --pad: clamp(42px, 5.4cqi, 84px); --hair: 1px;
   --r: 0; --chip: 0; --bar: #0f0b09; --on-bar: #f5eee7; --mark: #ef4b32; --focus: #ffb4a4;
   --act: #ef4b32; --act-2: #ff6a50; --on-act: #150a07; --pick: #f5eee7; --on-pick: #0f0b09;
@@ -17,7 +19,7 @@
   .hero:not(.item) .words { display: flex; flex-direction: column; }
   .hero:not(.item) h1 { margin-top: auto; }
   .tap { margin-bottom: 14px; }
-  .hero:not(.item) h1 { font-size: clamp(36px, min(3.950cqi, calc(var(--fit) * .075)), 56px); }
+  .hero:not(.item) h1 { font-size: calc(clamp(36px, min(3.950cqi, calc(var(--fit) * .075)), 56px) * var(--sz, 1)); }
   .fromto { --tall: clamp(96px, calc(var(--fit) * .25), 230px); margin-top: auto; padding-top: 30px; }
   @container page (max-width: 1120px) { .fromto { grid-template-columns: .9fr 1.150fr .9fr 1.350fr; } .fromto strong { font-size: 15px; } .fromto small { display: none; } }
   @container page (max-width: 900px) { .fromto { display: none; } .hero:not(.item) .words { justify-content: center; } }
@@ -94,7 +96,7 @@
   .counter .coffee-card:has([data-cut]:checked) .shot { --leaf: #733022; background: #5a2119; }
   .counter .cashew-card:has([data-cut]:checked) .shot { --leaf: #eeb02b; background: #f6d078; }
   .panel { display: flex; flex-direction: column; padding-left: clamp(24px, 5cqi, 76px); }
-  .panel h3 { font: 300 clamp(34px, 3.6cqi, 56px)/1.05 var(--body); font-stretch: 116%; letter-spacing: -.03em; }
+  .panel h3 { font: 300 calc(clamp(34px, 3.6cqi, 56px) * var(--sz, 1))/1.05 var(--body); font-stretch: 116%; letter-spacing: -.03em; }
   .panel > p { margin-top: 10px; font-size: 18px; }
   .order { flex: 1; align-content: space-between; gap: 28px; margin-top: 32px; }
   .types { border-top: 1px solid #150a07; }
@@ -123,6 +125,7 @@
   footer { background: #0f0b09; }
 
   @container page (max-width: 640px) {
+    .brand { font-size: 20px; gap: 8px; } .brand svg { width: 32px; height: auto; }
     .split .stage, .flip .stage { margin: 0 calc(-1 * clamp(20px, 5cqi, 80px)); }
     .flip .split { grid-template-columns: minmax(0, 1fr); }
     h1, h2, .packrow .big, .next strong { font-weight: 400; }

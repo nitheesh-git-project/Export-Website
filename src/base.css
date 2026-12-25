@@ -1,6 +1,7 @@
 /* Layout shared by both brands. Every size responds to the page's own width (container queries),
    so the same page adjusts on a phone, a tablet, a laptop or a wide screen. */
 body { margin: 0; }
+html[data-wait] body { visibility: hidden; } /* a saved language is loading: never flash English first */
 html { -webkit-text-size-adjust: 100%; }
 
 .site {
@@ -14,8 +15,8 @@ html { -webkit-text-size-adjust: 100%; }
   h1, h2, h3, p, ul, ol, dl, dd, figure, fieldset, pre { margin: 0; padding: 0; border: 0; }
   ol, ul { list-style: none; }
   h1, h2, .brandbig { font: var(--display); letter-spacing: var(--track); line-height: var(--tight); text-wrap: balance; overflow-wrap: break-word; }
-  h1 { font-size: var(--h1); outline: 0; }
-  h2 { font-size: var(--h2); }
+  h1 { font-size: calc(var(--h1) * var(--sz, 1)); outline: 0; }
+  h2 { font-size: calc(var(--h2) * var(--sz, 1)); }
   h3 { font: var(--sub); line-height: 1.2; }
   .lead { font-size: 1.18em; line-height: 1.5; max-width: 34em; text-wrap: pretty; }
   .fine { font-size: 15px; margin-top: 18px; }
@@ -68,7 +69,25 @@ html { -webkit-text-size-adjust: 100%; }
   nav a { border-block: 2px solid transparent; }
   nav a:hover { border-bottom-color: currentColor; }
   nav a[aria-current] { border-bottom-color: var(--mark); }
-  .menu { display: none; min-height: 44px; padding: 0 16px; border: 2px solid currentColor; border-radius: var(--chip); background: none; color: inherit; font: 700 16px var(--body); cursor: pointer; }
+  /* language button: always in the header, at every width */
+  .lang { position: relative; flex: none; }
+  .lang > button { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 14px; border: 2px solid currentColor; border-radius: var(--chip); background: none; color: inherit; font: 700 16px/1.2 var(--body); white-space: nowrap; cursor: pointer; transition: background .18s, color .18s; }
+  .lang > button svg { flex: none; }
+  .lang > button:hover, .lang > button[aria-expanded=true] { background: var(--on-bar); border-color: var(--on-bar); color: var(--bar); }
+  .lang .short { display: none; }
+  .langs { position: absolute; z-index: 5; right: 0; top: calc(100% + 8px); display: grid; width: 270px; padding: 8px; background: var(--toast); color: var(--on-toast); border-radius: var(--chip); box-shadow: 0 14px 40px rgb(0 0 0 / .4); }
+  .langs button { display: flex; align-items: center; justify-content: space-between; gap: 14px; min-height: 48px; padding: 6px 14px; border: 0; border-radius: var(--chip); background: none; color: inherit; font: 600 18px/1.3 var(--body); text-align: left; cursor: pointer; }
+  .langs small { font-size: 15px; font-weight: 400; }
+  .langs button:hover { background: color-mix(in srgb, currentColor 12%, transparent); }
+  .langs button[aria-current] { background: var(--on-toast); color: var(--toast); }
+  .langs button:focus-visible { outline-color: currentColor; outline-offset: -5px; }
+  .langrow { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 22px; margin: 22px 0 34px; }
+  .langrow h2 { margin: 0; }
+  .langrow div { display: flex; flex-wrap: wrap; gap: 8px; }
+  .langrow button { min-height: 46px; padding: 4px 16px; border: 2px solid currentColor; border-radius: var(--chip); background: none; color: inherit; font: 600 17px/1.3 var(--body); cursor: pointer; }
+  .langrow button:hover { background: color-mix(in srgb, currentColor 14%, transparent); }
+  .langrow button[aria-current] { background: var(--pick); border-color: var(--pick); color: var(--on-pick); }
+  .menu { display: none; align-items: center; gap: 8px; min-height: 46px; padding: 0 16px; border: 2px solid currentColor; border-radius: var(--chip); background: none; color: inherit; font: 700 16px var(--body); cursor: pointer; }
 
   /* films */
   .split { display: grid; grid-template-columns: minmax(0, 1fr) min(54cqi, 860px, var(--fit)); align-items: center; gap: clamp(20px, 4cqi, 64px); }
@@ -300,7 +319,7 @@ html { -webkit-text-size-adjust: 100%; }
   .photo img { aspect-ratio: 5 / 4; }
   .next { display: block; text-decoration: none; }
   .next .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 28px; padding-block: 34px; }
-  .next strong { font: var(--display); font-size: var(--h2); line-height: 1; letter-spacing: var(--track); }
+  .next strong { font: var(--display); font-size: calc(var(--h2) * var(--sz, 1)); line-height: var(--tight); letter-spacing: var(--track); }
   .next:hover strong { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 8px; }
 
   /* basket */
@@ -336,7 +355,7 @@ html { -webkit-text-size-adjust: 100%; }
 
   /* small laptop and tablet */
   @container page (max-width: 1120px) {
-    .menu { display: block; }
+    .menu { display: inline-flex; }
     nav { display: none; }
     nav.open { display: grid; position: absolute; left: 0; right: 0; top: 100%; padding: 8px clamp(20px, 5cqi, 80px) 24px; background: var(--bar); }
     nav.open a { min-height: 52px; font-size: 20px; border: 0; border-top: 1px solid color-mix(in srgb, currentColor 35%, transparent); }
@@ -372,7 +391,15 @@ html { -webkit-text-size-adjust: 100%; }
     .bar .wrap { min-height: 62px; gap: 14px; }
     .bag { gap: 4px; min-width: 48px; min-height: 48px; justify-content: center; } .bag svg { display: block; } .bag b { position: absolute; clip-path: inset(50%); }
     .brand { min-width: 0; } .brand small { font-size: 14px; letter-spacing: -.01em; }
-    .menu { padding-inline: 12px; }
+    .bar .wrap { padding-inline: 16px 8px; }
+    .menu { justify-content: center; width: 44px; padding: 0; border: 0; } .menu b { position: absolute; clip-path: inset(50%); }
+    .brand small { display: none; }
+    /* the list opens across the whole width, two big buttons in a row */
+    .lang { position: static; }
+    .lang > button { gap: 7px; min-height: 44px; padding: 0 11px; }
+    .langs { left: 0; right: 0; top: 100%; width: auto; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; padding: 12px 16px 16px; border-radius: 0; }
+    .langs button { min-height: 58px; border: 1px solid color-mix(in srgb, currentColor 40%, transparent); flex-direction: column; align-items: flex-start; justify-content: center; gap: 0; }
+    .langs small { font-size: 14px; }
     .split, .two, .two.head, .paths .two, .asked .two, .helps .two, .rules .two { grid-template-columns: minmax(0, 1fr); }
     .stock tbody { grid-template-columns: minmax(0, 1fr); gap: 0; }
     .stock tr { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; gap: 10px 8px; padding: 14px 0 16px; }
@@ -441,3 +468,58 @@ html { -webkit-text-size-adjust: 100%; }
   }
   @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
 }
+
+/* The Indian scripts stand taller and run longer than English: no tight letters, more room between lines, slightly smaller headlines. */
+html:not([lang=en]) .site {
+  --track: 0; --tight: 1.26; --sz: .84;
+  line-height: 1.65; overflow-wrap: break-word;
+  h1, h2, h3, .brandbig, .next strong, .packrow .big, .panel h3, .order .pay strong { letter-spacing: 0; }
+  h3, .crop dt, .packrow .big, .panel h3, .leaves strong, .arcade strong, .btn { line-height: 1.35; }
+  .leaves span, .arcade span, .fromto a, .tap { line-height: 1.4; }
+  .brand, .brandbig { line-height: 1; }
+  .stock td:nth-child(n+3), .stock .btn, .hero:not(.item) .acts .btn { white-space: normal; }
+  .btn { font-size: 16.5px; padding-inline: 20px; }
+  .fromto { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+  .fromto strong { font-size: 15px; white-space: normal; overflow-wrap: anywhere; } .fromto small { font-size: 14px; white-space: normal; }
+  nav { column-gap: clamp(12px, 1.5cqi, 24px); }
+}
+html:is([lang=ta], [lang=ml]) .site { --sz: .68; }
+/* the longer words of the menu: first the line under the name goes, then the menu folds away */
+@container page (max-width: 1440px) { html:not([lang=en]) .bar .brand small { display: none; } }
+html[lang=ml] .bar .brand small { display: none; }
+@container page (max-width: 1240px) {
+  html:not([lang=en]) .site {
+    .menu { display: inline-flex; }
+    nav { display: none; }
+    nav.open { display: grid; position: absolute; left: 0; right: 0; top: 100%; padding: 8px clamp(20px, 5cqi, 80px) 24px; background: var(--bar); }
+    nav.open a { min-height: 52px; font-size: 19px; border: 0; border-top: 1px solid color-mix(in srgb, currentColor 35%, transparent); }
+    .sub button { display: none; }
+    .drop { position: static; visibility: visible; opacity: 1; padding: 0; border: 0; min-width: 0; }
+  }
+}
+@container page (max-width: 1120px) {
+  html:is([lang=ta], [lang=ml]) .site {
+    .look h3, .kinds h3, .packrow h3, .packrow .big, .three h3, .family li strong, dt, .count strong { font-size: 17px; }
+    .counter .crops b, .sizes span { font-size: 16px; }
+    .family li strong { font-size: 14px; } .fromto strong { font-size: 13px; }
+  }
+}
+@container page (max-width: 900px) { html:not([lang=en]) .site .sizes span { padding-inline: 10px; font-size: 16px; } html:not([lang=en]) .site .sizes small { font-size: 15px; } html:not([lang=en]) .site .counter .crops b { font-size: 16px; } }
+@container page (max-width: 640px) {
+  html:not([lang=en]) .site {
+    .look h3, .kinds h3, .packrow h3, .packrow .big, .family li strong { font-size: 18px; }
+    footer dt { flex: none; }
+    .counter .crops b { font-size: 14.5px; }
+  }
+  html:is([lang=ta], [lang=ml]) .site {
+    .look h3, .kinds h3, .packrow h3, .packrow .big, .family li strong { font-size: 15.5px; }
+    .look p, .kinds p, .stock td:nth-child(n+3), .stock td:nth-child(3) small { font-size: 14.5px; }
+    .spec td, .grades td, table td { overflow-wrap: anywhere; }
+    .counter .crops b { font-size: 13px; }
+    .inside .crops b { font-size: 14px; }
+  }
+}
+@container page (min-width: 1240px) and (max-width: 1500px) { html:is([lang=ta], [lang=ml]) .site .bar { nav a, .sub button, .bag { font-size: 15px; } nav { column-gap: 13px; } .wrap { column-gap: 16px; } } }
+@container page (min-width: 1240px) and (max-width: 1300px) { html[lang=ml] .site .bar { .wrap { column-gap: 12px; } nav { column-gap: 11px; } nav a, .sub button, .bag { font-size: 14.5px; } } }
+@container page (max-width: 380px) { .site .bar .wrap { gap: 6px; } }
+@container page (max-width: 480px) { .site .lang .tongue { position: absolute; clip-path: inset(50%); } .site .lang .short { display: inline; } }

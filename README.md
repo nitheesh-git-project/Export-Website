@@ -39,6 +39,15 @@ After changing products or terms, make the product list and share pictures again
 
     npm run build && node tools/product-list.mjs && npm run build
 
+## Languages
+
+English is the default. The language button in the header (and the row in the footer) switches every page to Hindi, Tamil, Kannada, Malayalam or Telugu, and the choice is remembered in the visitor's browser. Add `?lang=ta` to a link to open it in Tamil (`hi`, `ta`, `kn`, `ml`, `te`).
+
+- The words are in `src/lang/<code>.json`: English on the left, the translation on the right. The extra words for the product list are in `src/lang/product-list.json`.
+- After changing any English text, run `npm run build && node tools/translations.mjs`. It lists what still needs translating. Anything missing shows in English.
+- WhatsApp and email messages go out in the visitor's language with an English copy below.
+- Ask a native speaker of each language to read it once before launch, above all the privacy, delivery and terms pages.
+
 The packaging design, label sources and symbols are in `brand/`.
 
 The brand names, headlines and colours are in `src/brands.mjs`, `src/fourfold.css` and `src/malnad.css`.
