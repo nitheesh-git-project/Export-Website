@@ -1,6 +1,6 @@
 # Export website
 
-Two complete designs for one business selling arecanut, black pepper, coffee and cashew, from 100 g packets to trade sacks.
+Two complete designs for **Pooja Traders**, selling arecanut, black pepper, cardamom, coffee and cashew, from 100 g packets to trade sacks. Both show the same name. Fourfold and Malnad & Coast are only the names of the two designs, so pick one before launch.
 
 - **Fourfold**: dark and cinematic
 - **Malnad & Coast**: heritage colours, arches and block print borders
@@ -26,7 +26,7 @@ Open `src/content.mjs`:
 
 - `contact`: WhatsApp number, phone, email, address, opening hours and the complaints contact. Anything left empty shows as "To be added".
 - `company`: the legal name of the business.
-- `registrations`: FSSAI, GSTIN, Import Export Code, Spices Board and Coffee Board numbers.
+- `registrations`: FSSAI, GSTIN, Import Export Code, Spices Board (exporter registration, and the dealer licence for cardamom) and Coffee Board numbers.
 - `terms`: delivery charge, delivery time, returns, samples, payment and ports. These are proposals. Change any that do not suit you.
 - `products`: names, origins, types, grades, limits and prices. **The prices are samples.**
 - `siteUrl`: your web address, once you have one. It switches on the sitemap and the picture shown when a link is shared.
@@ -68,6 +68,8 @@ The films, pack labels and close-ups are built from these photos. Swap in photos
 | --- | --- | --- |
 | Black and white pepper | Pexels photo 33948998 | Pexels licence |
 | Pepper close-up | Pexels photo 5001423 | Pexels licence |
+| Cardamom pods (film, packs, close-up and page photo) | Pexels photo 10487768 | Pexels licence |
+| Cardamom seeds inside the pod | Pexels photo 19986442 | Pexels licence |
 | Coffee bean | Pexels photo 33788268 | Pexels licence |
 | Ground coffee | Pexels photo 5908468 | Pexels licence |
 | Cashew (fine skin grain in the film) | Pexels photo 6803749 | Pexels licence |

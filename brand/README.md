@@ -1,5 +1,7 @@
 # Brand and packaging files
 
+Both designs carry the name Pooja Traders. The file names keep the names of the two designs, Fourfold and Malnad & Coast.
+
 - `fourfold-symbol.svg` and `malnad-coast-symbol.svg`: the two symbols, ready to scale to any size.
 - `labels/`: the source of every label, front and back, for both brands.
 

@@ -116,10 +116,10 @@ html { -webkit-text-size-adjust: 100%; }
   .packs .wrap, .shelf, .ask, .look, .forms, .open, .plain, .supply, .paths, .inside, .proof, .asked { padding-block: var(--pad); }
   .packrow { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px clamp(16px, 3cqi, 44px); align-items: start; margin-top: clamp(20px, 3cqi, 40px); }
   .packrow figure { display: grid; }
-  /* the tap line above the four crops, and the sizes that stand beside the headline */
+  /* the tap line above the five crops, and the sizes that stand beside the headline */
   .tap { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 500; line-height: 1.3; }
   .tap svg { flex: none; width: 27px; height: 27px; color: var(--mark); }
-  .more { display: inline-block; vertical-align: -.17em; width: 1.05em; height: 1.05em; margin-left: .4em; padding: .16em; border: 2px solid; border-radius: 50%; transition: transform .25s; }
+  svg.more { display: inline-block; vertical-align: -.17em; width: 1.05em; height: 1.05em; margin-left: .4em; padding: .16em; border: 2px solid; border-radius: 50%; transition: transform .25s; }
   a:hover > strong .more { transform: translateX(4px); }
   .fromto { display: grid; grid-template-columns: .8fr .86fr .9fr 1.420fr; align-items: end; gap: clamp(8px, 1.400cqi, 22px); }
   .fromto a { display: block; color: inherit; text-decoration: none; line-height: 1.25; }
@@ -143,6 +143,7 @@ html { -webkit-text-size-adjust: 100%; }
   .packs .acts + .todo { margin-top: 18px; }
   .sr { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
   .four { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px clamp(20px, 3cqi, 44px); }
+  .five { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 32px clamp(16px, 2.2cqi, 34px); }
 
   /* what we sell: every crop, grade and pack in one table */
   .stock { font-size: 17px; line-height: 1.4; }
@@ -173,11 +174,11 @@ html { -webkit-text-size-adjust: 100%; }
   .crops label { position: relative; display: block; cursor: pointer; }
   .crops input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
   .inside .crops { margin-top: clamp(20px, 3cqi, 40px); }
-  .inside .crops fieldset { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .inside .crops fieldset { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
   .inside .crops span { display: flex; align-items: center; min-height: 58px; border-bottom: 2px solid color-mix(in srgb, currentColor 35%, transparent); }
   .inside .crops b { font: var(--sub); }
   .inside .crops input:hover + span { border-color: currentColor; }
-  /* all four views share one place, so one can melt into the next */
+  /* all five views share one place, so one can melt into the next */
   .inside .views { display: grid; }
   .inside article { grid-area: 1 / 1; min-width: 0; opacity: 0; visibility: hidden; transition: opacity .25s .8s, visibility 0s 1.05s; }
   .inside article .words { opacity: 0; transition: opacity .3s; }
@@ -186,8 +187,8 @@ html { -webkit-text-size-adjust: 100%; }
   .inside .crops span::after { content: ''; position: absolute; inset: auto 0 -2px; height: 4px; background: var(--mark); transform: scaleX(0); transform-origin: 0 50%; }
   .inside .crops input:checked + span::after { transform: none; transition: transform .35s; }
   .inside[data-auto="1"] .crops input:checked + span::after { transform: scaleX(var(--played, 0)); transition: transform .3s linear; }
-  .inside:has([value=areca]:checked) article.areca, .inside:has([value=pepper]:checked) article.pepper, .inside:has([value=coffee]:checked) article.coffee, .inside:has([value=cashew]:checked) article.cashew, .inside:not(:has(.crops :checked)) article.areca { z-index: 1; opacity: 1; visibility: visible; transition: opacity .9s ease-in-out; }
-  .inside:has([value=areca]:checked) .areca .words, .inside:has([value=pepper]:checked) .pepper .words, .inside:has([value=coffee]:checked) .coffee .words, .inside:has([value=cashew]:checked) .cashew .words, .inside:not(:has(.crops :checked)) .areca .words { opacity: 1; transition: opacity .55s .4s; }
+  .inside:has([value=areca]:checked) article.areca, .inside:has([value=pepper]:checked) article.pepper, .inside:has([value=cardamom]:checked) article.cardamom, .inside:has([value=coffee]:checked) article.coffee, .inside:has([value=cashew]:checked) article.cashew, .inside:not(:has(.crops :checked)) article.areca { z-index: 1; opacity: 1; visibility: visible; transition: opacity .9s ease-in-out; }
+  .inside:has([value=areca]:checked) .areca .words, .inside:has([value=pepper]:checked) .pepper .words, .inside:has([value=cardamom]:checked) .cardamom .words, .inside:has([value=coffee]:checked) .coffee .words, .inside:has([value=cashew]:checked) .cashew .words, .inside:not(:has(.crops :checked)) .areca .words { opacity: 1; transition: opacity .55s .4s; }
   @media (prefers-reduced-motion: reduce) { .inside article, .inside article .words, .inside .crops span::after { transition: none !important; } }
   .inside h3 { font: var(--display); font-size: clamp(34px, 3.8cqi, 60px); }
 
@@ -257,7 +258,7 @@ html { -webkit-text-size-adjust: 100%; }
 
   /* packaging page */
   .family, .turn, .own { padding-block: var(--pad); }
-  .family ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(28px, 4cqi, 52px) clamp(14px, 1.8cqi, 28px); margin-top: clamp(28px, 4cqi, 56px); list-style: none; }
+  .family ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(28px, 4cqi, 52px) clamp(14px, 1.8cqi, 28px); margin-top: clamp(28px, 4cqi, 56px); list-style: none; }
   .family li { display: grid; align-content: start; }
   .family li strong { margin-top: 14px; font: var(--sub); }
   .family li span { margin-top: 2px; }
@@ -268,7 +269,7 @@ html { -webkit-text-size-adjust: 100%; }
   .turn dd { margin-top: 6px; }
   .turn dl > div { border-top: var(--hair) solid currentColor; padding-top: 14px; }
   .own .acts { margin-top: 24px; }
-  .cards { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 44px clamp(18px, 2.2cqi, 32px); margin-top: clamp(28px, 4cqi, 56px); }
+  .cards { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 44px clamp(18px, 2.2cqi, 32px); margin-top: clamp(28px, 4cqi, 56px); }
   .cards article { display: grid; grid-template-rows: auto auto 1fr; gap: 14px; }
   .cards h3 a { display: flex; align-items: center; min-height: 44px; text-decoration: none; }
   .cards h3 a:hover { text-decoration: underline; text-underline-offset: 5px; }
@@ -372,11 +373,13 @@ html { -webkit-text-size-adjust: 100%; }
     .acts .btn, .quote .btn { padding-inline: 20px; }
     .ask .wrap.two, .basket .two, .specs .two { grid-template-columns: minmax(0, 1fr); }
     .four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .five { grid-template-columns: repeat(6, minmax(0, 1fr)); } .five li { grid-column: span 2; } .five li:nth-child(-n+2) { grid-column: span 3; } .family ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
     footer .four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     /* the table of crops becomes one card for each crop */
     .stock, .stock tbody, .stack, .stack tbody { display: grid; }
     .stock thead, .stack thead { display: none; }
     .stock tbody { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 32px; }
+    .stock tr:last-child:nth-child(odd) { grid-column: 1 / -1; }
     .stock tr, .stack tr { display: block; border-top: var(--hair) solid currentColor; padding: 16px 0; }
     .stock th, .stock td, .stack th, .stack td { display: block; border: 0; padding: 0; text-align: left !important; }
     .stock td, .stack td { position: relative; padding: 10px 0 0 7.2em; }
@@ -424,12 +427,12 @@ html { -webkit-text-size-adjust: 100%; }
     .packrow .big { font-size: 20px; font-stretch: 100%; letter-spacing: -.03em; }
     .packrow figcaption p:last-child { display: none; }
     .four { gap: 22px 18px; }
-    .proof dl, .kinds .four { grid-template-columns: minmax(0, 1fr); }
+    .proof dl, .kinds .four, .kinds .five { grid-template-columns: minmax(0, 1fr); } .kinds .five li { grid-column: auto !important; }
     .proof dl > div { padding-top: 12px; }
     .inside .crops span { justify-content: center; min-height: 52px; }
     .inside .crops b { font-size: 16px; }
-    .inside .crops fieldset { grid-template-columns: 1fr auto 1fr 1fr; }
-    .inside .crops label + label span { padding-left: 6px; }
+    .inside .crops fieldset, .counter .crops fieldset { grid-template-columns: repeat(6, minmax(0, 1fr)) !important; }
+    .crops label { grid-column: span 2; } .crops label:nth-of-type(n+4) { grid-column: span 3; }
     .paths a { padding: 14px 0 15px; }
     .facts div { grid-template-columns: minmax(0, 1fr); padding: 12px 0; }
     .kinds li { grid-template-columns: 38% minmax(0, 1fr); column-gap: 16px; align-items: start; }
@@ -504,7 +507,7 @@ html[lang=ml] .bar .brand small { display: none; }
     .family li strong { font-size: 14px; } .fromto strong { font-size: 13px; }
   }
 }
-@container page (max-width: 900px) { html:not([lang=en]) .site .sizes span { padding-inline: 10px; font-size: 16px; } html:not([lang=en]) .site .sizes small { font-size: 15px; } html:not([lang=en]) .site .counter .crops b { font-size: 16px; } }
+@container page (max-width: 900px) { html:not([lang=en]) .site .sizes span { padding-inline: 7px; font-size: 15px; } html:not([lang=en]) .site .sizes small { font-size: 15px; } html:not([lang=en]) .site .counter .crops b { font-size: 16px; } }
 @container page (max-width: 640px) {
   html:not([lang=en]) .site {
     .look h3, .kinds h3, .packrow h3, .packrow .big, .family li strong { font-size: 18px; }

@@ -21,7 +21,8 @@ export const registrations = [
   ['FSSAI licence', '', 'Needed before any food is sold'],
   ['GSTIN', '', 'Needed to sell online and to send goods to other states'],
   ['Import Export Code', '', 'Needed before the first export'],
-  ['Spices Board registration', '', 'Needed to export pepper'],
+  ['Spices Board registration', '', 'Needed to export pepper and cardamom'],
+  ['Spices Board cardamom dealer licence', '', 'Needed to buy and sell cardamom inside India'],
   ['Coffee Board exporter registration', '', 'Needed to export coffee'],
 ];
 
@@ -148,6 +149,60 @@ export const products = [
     alt: { inside: 'with the dark skin open and white pepper inside', heap: 'a heap of whole peppercorns', white: 'a heap of white peppercorns', many: 'many peppercorns side by side' },
     photo: ['pepper', 'Dried black peppercorns, close up'],
     farm: 'Black pepper, dried until the berries are hard. Garbled or straight from the yard.',
+  },
+  {
+    id: 'cardamom', key: 'cardamom', name: 'Cardamom', origin: 'Idukki, Wayanad and Coorg',
+    also: 'Small green cardamom, also called elaichi',
+    line: 'All the smell sits in the seeds. A good pod is green, closed and full, so nothing has escaped.',
+    summary: 'Whole green pods and seeds', sizing: '5 mm, 6 mm and 7 mm sizes', sack: '50 kg lined sack',
+    points: [
+      ['Green and closed', 'A pod that has not split keeps its smell inside.', 'macro1'],
+      ['Dark seeds, packed tight', 'Pale or shrunken seeds were picked too early.', 'crack'],
+      ['Full to the tip', 'A heavy, rounded pod. Not flat and not hollow.', 'whole'],
+    ],
+    buy: [['Whole green pods', [420, 990, 3790], 'cardamom'], ['Seeds', [520, 1240, 4790], 'cardseed']],
+    types: [
+      ['Whole green pods', 'Picked just before they ripen, then dried slowly to keep the colour.', 'Packets, bulk packs, 50 kg lined sacks', 'cardamom'],
+      ['Seeds', 'The dark seeds alone, taken out of the pod. For grinding, tea and sweets.', 'Packets, bulk packs', 'cardseed'],
+    ],
+    gradeTitle: 'Size grades', gradeHead: ['Grade', 'Width of the pod and weight'],
+    grades: [['Extra bold, AGEB', '7 mm and over. One litre weighs 435 g or more'], ['Bold, AGB', '6 mm and over. One litre weighs 415 g or more'], ['Superior, AGS', '5 mm and over. One litre weighs 385 g or more']],
+    gradeNote: 'These are the trade grades for Alleppey green cardamom. A heavier litre means fuller pods.',
+    specTitle: 'Whole pods',
+    spec: [
+      ['Moisture', '13% or less', 'FSSAI'],
+      ['Empty and badly shaped pods', '3% or less, by count', 'FSSAI'],
+      ['Immature and shrunken pods', '3% or less', 'FSSAI'],
+      ['Insect damage', '1% or less', 'FSSAI'],
+      ['Foreign matter', '1% or less', 'FSSAI'],
+      ['Volatile oil (the aroma), dry basis', '3.5% or more', 'FSSAI'],
+      ['Total ash, dry basis', '9.5% or less', 'FSSAI'],
+      ['Added colour', 'None', 'FSSAI'],
+    ],
+    spec2: ['Seeds', [
+      ['Moisture', '13% or less', 'FSSAI'],
+      ['Light seeds (brown, red, broken or shrunken)', '3% or less', 'FSSAI'],
+      ['Foreign matter', '2% or less', 'FSSAI'],
+      ['Insect damage', '1% or less', 'FSSAI'],
+      ['Volatile oil (the aroma), dry basis', '3.5% or more', 'FSSAI'],
+    ]],
+    facts: [
+      ['Plant', 'Elettaria cardamomum, a tall plant of the ginger family'],
+      ['Harvest', 'About August to February, picked in several rounds'],
+      ['How it is processed', 'Washed, dried slowly in a warm room, rubbed clean and sieved by size'],
+      ['Tastes like', 'Sweet, cool and fresh, with a strong smell'],
+      ['Used for', 'Tea and coffee, sweets, biryani, spice mixes and baking'],
+      ['Best before', '12 months from packing for whole pods, 6 months for seeds'],
+      ['HS code', '0908 31 (not crushed or ground). In India, 0908 31 20 for Alleppey green'],
+      ['GST in India', '5%'],
+      ['Country of origin', 'India'],
+    ],
+    check: 'Open ten pods. Each one should hold dark, slightly sticky seeds packed close together. Rub one seed between your fingers: the smell should be strong and stay on your skin.',
+    keep: 'Keep the pods whole, sealed, cool and in the dark. Light fades the green, and an open pod loses its smell in weeks.',
+    grown: 'Cardamom grows in the cool, wet shade of the high hills. The pods form on long stalks close to the ground and are picked by hand, a few at a time, just before they ripen.',
+    alt: { macro1: 'green pods in a wooden spoon, very close up', crack: 'a pod opening, with the dark seeds inside' },
+    photo: ['cardamom', 'Green cardamom pods in a wooden bowl and spoon'],
+    farm: 'Dried green pods, any size. Tell us how you dried them and how many kilos you have.',
   },
   {
     id: 'coffee', key: 'coffee', name: 'Coffee', origin: 'Coorg and Chikkamagaluru',
@@ -288,7 +343,7 @@ export const proof = [
 export const places = [
   ['The coast', 'Arecanut and cashew', 'Coastal Karnataka and Kerala. Warm, humid and close to the sea.'],
   ['The foothills', 'Arecanut and pepper', 'Gardens in the hill country, where pepper vines climb the areca palms.'],
-  ['The hills', 'Coffee and pepper', 'Coorg and Chikkamagaluru. Coffee grown under shade trees.'],
+  ['The hills', 'Coffee, cardamom and pepper', 'Coorg, Chikkamagaluru, Wayanad and Idukki. Coffee and cardamom grow under tall shade trees.'],
 ];
 
 export const papers = [
@@ -297,7 +352,7 @@ export const papers = [
   ['Phytosanitary certificate', 'Plant health check, issued by the Indian government'],
   ['Lab test report', 'For your lot, against the limits you agree'],
   ['Fumigation certificate', 'If your country asks for it'],
-  ['Spices Board or Coffee Board papers', 'For pepper and coffee'],
+  ['Spices Board or Coffee Board papers', 'For pepper, cardamom and coffee'],
 ];
 
 export const farmSteps = [
@@ -323,7 +378,7 @@ export const faq = [
   ['Do prices include GST?', 'Packet prices include GST. Bulk quotes show GST on its own line, so you can claim it if you are registered.', 'Payment'],
   ['How long does delivery take?', `Packets take about ${terms.delivery.days} inside India. For bulk orders the date is written in your quote.`, 'Delivery'],
   ['What does delivery cost?', `₹${terms.delivery.charge} for packets, and free when your order is ₹${terms.delivery.freeFrom} or more. Bulk freight is quoted for each order.`, 'Delivery'],
-  ['Which countries can you not send arecanut to?', 'The rules change often. The United States stops most arecanut imports, and other countries limit them too. Check with your customs office first. We can quote for the other three crops.', 'Export'],
+  ['Which countries can you not send arecanut to?', 'The rules change often. The United States stops most arecanut imports, and other countries limit them too. Check with your customs office first. We can quote for the other four crops.', 'Export'],
   ['Do you quote in dollars?', 'Yes. Prices on this site are in Indian rupees. Quotes for other countries can be in US dollars.', 'Export'],
 ];
 
