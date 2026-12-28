@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import * as C from './src/content.mjs';
 import { brands } from './src/brands.mjs';
 
-const { products, packs, steps, sizes, contact, company, registrations, draft, onPack, ownLabel, terms, paths, proof, places, papers, farmSteps, faq, policies, siteUrl, analytics } = C;
+const { products, packs, steps, sizes, contact, company, registrations, draft, onPack, ownLabel, terms, paths, proof, places, papers, farmSteps, faq, policies, siteUrl, analytics, pricesUpdated } = C;
 const root = import.meta.dirname, preview = process.argv.includes('--preview');
 // Every language: its own name, and its name in English. The words are in src/lang/hi.json and so on: English on the left, the translation on the right.
 const langs = { en: ['English', 'English'], hi: ['हिन्दी', 'Hindi'], ta: ['தமிழ்', 'Tamil'], kn: ['ಕನ್ನಡ', 'Kannada'], ml: ['മലയാളം', 'Malayalam'], te: ['తెలుగు', 'Telugu'] };
@@ -14,7 +14,7 @@ const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&l
 const PILE = [1240, 755]; // size of the stacked-sacks picture
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const rupees = (n) => '₹' + n.toLocaleString('en-IN');
-const least = (p) => Math.min(...p.buy.map((v) => v[1][0]));
+const least = (p) => Math.min(...p.buy.map((v) => v[1][0]).filter(Boolean)); // types with no price yet are left out
 // a note for the owner, shown only while draft is true
 const todo = (t) => (draft ? `<p class="todo">${t}</p>` : '');
 const tba = draft ? 'To be added' : '';
@@ -37,11 +37,11 @@ function site(b) {
   const items = {};
   for (const p of products) for (const [v, prices, pack] of p.buy) sizes.forEach((s, i) => { items[[p.id, slug(v), slug(s)].join('-')] = { product: p.name, variant: v, name: v.toLowerCase().includes(p.name.toLowerCase()) || p.id === 'black-pepper' ? v : `${p.name}, ${v.toLowerCase().replace(/w(\d)/, 'W$1')}`, size: s, price: prices[i], img: media(`${b.pack}-${pack}.webp`) }; });
 
-  const sample = todo('Sample prices for now. Your real prices go in before launch.');
+  const asOf = `<p class="fine">Prices follow the market and can change from day to day. Last updated: <span translate="no">${pricesUpdated}</span></p>`;
   const buy = (p) => `<form class="buy" data-buy="${p.id}">
 <fieldset><legend>Type</legend><div class="chips">${p.buy.map(([v, , pack], i) => `<label><input type="radio" name="variant" value="${slug(v)}" data-pack="${media(`${b.pack}-${pack}.webp`)}"${i ? '' : ' checked'}><span>${v}</span></label>`).join('')}</div></fieldset>
 <fieldset><legend>Packet</legend><div class="chips">${sizes.map((s, i) => `<label><input type="radio" name="size" value="${slug(s)}"${i === 1 ? ' checked' : ''}><span>${s}</span></label>`).join('')}</div></fieldset>
-<div class="pay"><strong data-price>${rupees(p.buy[0][1][1])}</strong><button class="btn main" type="submit" aria-label="Add ${esc(p.name.toLowerCase())} to basket">Add to basket</button></div></form>`;
+<div class="pay"><strong data-price>${rupees(p.buy[0][1][1])}</strong><button class="btn main" type="submit" aria-label="Add ${esc(p.name.toLowerCase())} to basket">Add to basket</button><a class="btn main" data-ask href="@wholesale" hidden>Ask for a price</a></div></form>`;
 
   // ---------- forms that write a message for WhatsApp or email
   const chips = (name, list, on) => `<div class="chips">${list.map((v) => `<label><input type="radio" name="${name}" value="${esc(v)}" required${v === on ? ' checked' : ''}><span>${v}</span></label>`).join('')}</div>`;
@@ -88,14 +88,14 @@ ${sendRow}</form>`;
   const order = (p) => `<form class="buy order" data-buy="${p.id}">
 <fieldset><legend>Type</legend><div class="types">${p.buy.map(([v, , pack], i) => `<label><input type="radio" name="variant" value="${slug(v)}" data-pack="${media(`${b.pack}-${pack}.webp`)}"${/cut$|seed$|^w|ground/.test(pack) ? ' data-cut="1"' : ''}${i ? '' : ' checked'}><span>${v}</span></label>`).join('')}</div></fieldset>
 <fieldset><legend>Packet</legend><div class="sizes">${sizes.map((s, i) => `<label><input type="radio" name="size" value="${slug(s)}"${i === 1 ? ' checked' : ''}><span>${s}<small data-for="${slug(s)}">${rupees(p.buy[0][1][i])}</small></span></label>`).join('')}</div></fieldset>
-<div class="pay"><strong data-price>${rupees(p.buy[0][1][1])}</strong><button class="btn main" type="submit" aria-label="Add ${esc(p.name.toLowerCase())} to basket">Add to basket</button></div></form>`;
+<div class="pay"><strong data-price>${rupees(p.buy[0][1][1])}</strong><button class="btn main" type="submit" aria-label="Add ${esc(p.name.toLowerCase())} to basket">Add to basket</button><a class="btn main" data-ask href="@wholesale" hidden>Ask for a price</a></div></form>`;
   const cropPicks = (name, sub) => `<form class="crops"><fieldset><legend>Choose a crop</legend>${products.map((p, i) => `<label><input type="radio" name="${name}" value="${p.key}"${i ? '' : ' checked'}><span>${sub(p)}</span></label>`).join('')}</fieldset></form>`;
   const counter = () => `<div class="counter">${cropPicks('crop', (p) => `${packPic(p.key, '')}<b>${p.name}<small>From ${rupees(least(p))}</small></b>`)}
 ${products.map((p) => `<article class="${p.key}-card"><a class="shot" href="@${p.id}" aria-label="See ${esc(p.name.toLowerCase())} up close">${packPic(p.key, `${b.name} ${p.name.toLowerCase()} packet`)}</a><div class="panel"><h3>${p.name}</h3><p>Grown in ${p.origin}</p>${order(p)}</div></article>`).join('')}</div>`;
   const cards = () => `<div class="cards">${products.map((p) => `<article class="${p.key}-card"><a class="shot" href="@${p.id}" aria-label="${p.name}">${packPic(p.key, `${b.name} ${p.name.toLowerCase()} packet`)}</a><h3><a href="@${p.id}">${p.name}</a></h3>${buy(p)}</article>`).join('')}<article class="moreof"><a class="shot" href="@wholesale" aria-label="Wholesale">${packPic('sack', `${b.name} trade sacks`)}</a><h3><a href="@wholesale">Trade sacks</a></h3><p>50 to 65 kg. Bulk packs of 5, 10 and 25 kg too.</p>${go('wholesale', 'Get a wholesale price', 'line')}</article></div>`;
   const d = terms.delivery;
-  const shopFacts = `<dl class="three shopfacts"><div><dt>Delivery</dt><dd>${rupees(d.charge)}, or free from ${rupees(d.freeFrom)}. About ${d.days} inside India.</dd></div><div><dt>Price</dt><dd>GST is included. No extra charge at the end.</dd></div><div><dt>If something is wrong</dt><dd>Send a photo within ${terms.returns} days. We replace it or return your money. <a href="@delivery">See the rules</a></dd></div></dl>`;
-  const shop = `<section class="shelf first"><div class="wrap"><div class="two head"><h1>${b.shop[0]}</h1><p class="lead">${b.shop[1]}</p></div>${b.counter ? counter() : cards()}${shopFacts}${sample}</div></section>`;
+  const shopFacts = `<dl class="three shopfacts"><div><dt>Delivery</dt><dd>From ${rupees(d.small)}, by weight. About ${d.days} inside India.</dd></div><div><dt>Price</dt><dd>GST is included. Only delivery is added.</dd></div><div><dt>If something is wrong</dt><dd>Send a photo within ${terms.returns} days. We replace it or return your money. <a href="@delivery">See the rules</a></dd></div></dl>`;
+  const shop = `<section class="shelf first"><div class="wrap"><div class="two head"><h1>${b.shop[0]}</h1><p class="lead">${b.shop[1]}</p></div>${b.counter ? counter() : cards()}${shopFacts}${asOf}</div></section>`;
 
   // ---------- home
   const view = (p) => `<article class="crop ${p.key}"><div class="split"><div class="words"><h3>${p.name}</h3><p class="lead">${p.line}</p><dl>${p.points.map(([a, t]) => `<div><dt>${a}</dt><dd>${t}</dd></div>`).join('')}</dl><div class="acts">${go(p.id, 'See ' + p.name.toLowerCase())}</div></div><div class="stage">${film(p.key, `${p.name} cracking open, closeup film`)}${packPic(p.key, `${b.name} ${p.name.toLowerCase()} packet`, ' class="pack"')}</div></div></article>`;
@@ -106,7 +106,7 @@ ${products.map((p) => `<article class="${p.key}-card"><a class="shot" href="@${p
   const checks = `<section class="proof"><div class="wrap"><div class="two head"><h2>${b.proof[0]}</h2><p class="lead">${b.proof[1]}</p></div><dl class="four">${proof.map(([a, t]) => `<div><dt>${a}</dt><dd>${t}</dd></div>`).join('')}</dl><div class="acts">${go('about', 'Who we are', 'line')}</div></div></section>`;
   const questions = `<section class="asked"><div class="wrap two"><div><h2>Quick answers</h2><div class="acts">${go('help', 'All questions', 'line')}</div></div>${ask5(faq.slice(0, 5))}</div></section>`;
   const home = `<section class="hero"><div class="wrap"><div class="words"><h1>${b.hero[0]}</h1><p class="lead">${b.hero[1]}</p><div class="acts">${go('wholesale', 'Get a wholesale price')}${go('shop', 'Buy a packet', 'line')}</div>${b.under ? '' : shelfLine}</div>${b.crops({ products, pic, media, heap: (k, a) => heap(k, a).replace('loading="lazy"', 'fetchpriority="high"') })}${b.under ? shelfLine : ''}</div></section>
-<section class="supply"><div class="wrap"><div class="two head"><h2>${b.supply[0]}</h2><p class="lead">${b.supply[1]}</p></div>${stock}${sample}</div></section>
+<section class="supply"><div class="wrap"><div class="two head"><h2>${b.supply[0]}</h2><p class="lead">${b.supply[1]}</p></div>${stock}${asOf}</div></section>
 ${band(go('wholesale', 'Ask for a wholesale price') + go('shop', 'Buy a packet', 'line'))}
 ${doors}${inside}${checks}${b.place({ places, pic })}${questions}${quoteBand()}`;
 
@@ -116,7 +116,7 @@ ${doors}${inside}${checks}${b.place({ places, pic })}${questions}${quoteBand()}`
   const product = (p, i) => {
     const next = products[(i + 1) % products.length], low = p.name.toLowerCase();
     const say = { whole: 'whole, close up', crack: 'at the moment it splits', inside: 'cut open', macro1: 'surface, very close up', macro2: 'cut face, very close up' };
-    return `<section class="hero item crop ${p.key}"><div class="wrap split"><div class="words"><h1>${p.name}</h1><p class="from">${p.also}. From ${p.origin}.</p><p class="lead">${p.line}</p>${buy(p)}<div class="acts">${go('wholesale', 'Need more? Get a wholesale price', 'line')}</div>${sample}</div><div class="stage">${film(p.key, `${p.name} cracking open, closeup film`)}${packPic(p.key, `${b.name} ${low} packet`, ' class="pack"')}</div></div></section>
+    return `<section class="hero item crop ${p.key}"><div class="wrap split"><div class="words"><h1>${p.name}</h1><p class="from">${p.also}. From ${p.origin}.</p><p class="lead">${p.line}</p>${buy(p)}<div class="acts">${go('wholesale', 'Need more? Get a wholesale price', 'line')}</div>${asOf}</div><div class="stage">${film(p.key, `${p.name} cracking open, closeup film`)}${packPic(p.key, `${b.name} ${low} packet`, ' class="pack"')}</div></div></section>
 ${p.warn ? warn(p) : ''}
 <section class="forms kinds"><div class="wrap"><div class="two head"><h2>What you can order</h2><p class="lead">Packets of 100 g to 1 kg, bulk packs of 5, 10 and 25 kg, and a ${p.sack} for trade. Tonnes by quote.</p></div><ul class="three">${p.types.map(([n, t, k, h]) => `<li>${heap(h, `A heap of ${low}: ${n.toLowerCase().replace(/w(\d)/g, 'W$1')}`)}<h3>${n}</h3><p>${t}</p><p class="how-packed">${k}</p></li>`).join('')}</ul></div></section>
 <section class="forms specs"><div class="wrap two"><div><h2>Grades</h2>${p.id === 'cashew' ? kernels : ''}${p.gradeTitle === 'Grades' ? '' : `<h3>${p.gradeTitle}</h3>`}${table('spec', p.gradeHead, p.grades)}<p class="fine">${p.gradeNote}</p></div><div><h2>Specification</h2><h3>${p.specTitle || (p.id === 'black-pepper' ? 'Black pepper' : p.name)}</h3>${limits(p.spec)}${p.spec2 ? `<h3>${p.spec2[0]}</h3>${limits(p.spec2[1])}` : ''}<p class="fine">These are the limits we pack to. FSSAI is the food safety authority of India${p.id === 'black-pepper' ? ', and IS 1798 is the Indian Standard for black pepper' : ''}. You get the lab result for your own lot before it leaves.</p></div></div></section>
@@ -169,7 +169,7 @@ ${contactRows.length ? `<section class="forms rules"><div class="wrap two"><div>
   const basket = `<section class="plain basket"><div class="wrap"><h1>Your basket</h1>
 <div data-done hidden class="done"><h2 tabindex="-1">Your order is written. Now send it.</h2><p>Press the button and WhatsApp opens with the order inside. Your basket stays here until you tell us it is sent. Nothing has been charged.</p><pre></pre><div class="acts"><a class="btn main" target="_blank" rel="noopener" href="https://wa.me/">Send order on WhatsApp</a><button class="btn line" type="button" data-sent>I have sent it, empty my basket</button></div></div>
 <div data-empty><p class="lead">There is nothing in it yet.</p>${go('shop', 'Go to the shop')}</div>
-<div class="two" data-full hidden><div><ul class="lines" data-lines></ul><p class="tot"><span>Packets</span><span data-total></span></p><p class="tot"><span>Delivery</span><span data-delivery></span></p><p class="tot big"><span>To pay, GST included</span><strong data-pay></strong></p><p class="fine" data-free></p>${sample}</div>
+<div class="two" data-full hidden><div><ul class="lines" data-lines></ul><p class="tot"><span>Packets</span><span data-total></span></p><p class="tot"><span>Delivery</span><span data-delivery></span></p><p class="tot big"><span>To pay, GST included</span><strong data-pay></strong></p><p class="fine">Delivery goes by the weight of your order.</p>${asOf}</div>
 <form class="quote" data-checkout><h2>Where should it go?</h2>${field('name', 'Full name', 'autocomplete="name"')}${field('phone', 'Mobile number', 'type="tel" autocomplete="tel" pattern="[0-9+ ]{10,16}" title="A mobile number with at least 10 digits"')}${field('address', 'Address', 'autocomplete="street-address"')}<div class="fields">${field('city', 'City', 'autocomplete="address-level2"')}${field('pin', 'PIN code', 'inputmode="numeric" autocomplete="postal-code" pattern="[0-9]{6}" title="A 6 digit PIN code"')}</div><button class="btn main" type="submit">Write my order</button><p class="fine">You pay after we confirm the order. Packets go to addresses inside India.</p>${todo('Online payment (UPI and cards) is not connected yet.')}</form></div></div></section>`;
 
   const crops5 = 'arecanut, black pepper, cardamom, coffee and cashew';
@@ -202,7 +202,7 @@ ${contactRows.length ? `<section class="forms rules"><div class="wrap two"><div>
 <a class="fab" target="_blank" rel="noopener" data-chat href="https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(hello)}">${chatIcon}<span>Chat on WhatsApp</span></a>
 <div class="toast" role="status" hidden><p></p><a href="@basket">See basket</a></div>`;
   const grades = Object.fromEntries(products.map((p) => [p.name, [...p.types.map((t) => t[0]), ...p.grades.map((g) => g[0])]]));
-  const data = `<script type="application/json" id="shop-data">${JSON.stringify({ brand: b.dir, name: b.name, whatsapp: contact.whatsapp, email: contact.email, delivery: { charge: d.charge, freeFrom: d.freeFrom }, grades, items }).replace(/</g, '\\u003c')}</script>`;
+  const data = `<script type="application/json" id="shop-data">${JSON.stringify({ brand: b.dir, name: b.name, whatsapp: contact.whatsapp, email: contact.email, delivery: { small: d.small, kg: d.kg }, grades, items }).replace(/</g, '\\u003c')}</script>`;
   const at = (f) => (siteUrl ? siteUrl.replace(/\/$/, '') + '/' + f : f);
   const share = existsSync(join(root, 'media', b.pack + '-share.jpg'));
   const doc = (title, desc, body, file = 'index.html') => `<!DOCTYPE html>

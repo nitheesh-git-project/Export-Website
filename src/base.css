@@ -51,6 +51,7 @@ html { -webkit-text-size-adjust: 100%; }
   .pay { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 20px; }
   .pay strong { font: var(--sub); font-size: 30px; font-variant-numeric: tabular-nums; min-width: 2.9em; }
   .pay .btn { flex: 1 1 140px; padding-inline: 14px; }
+  .pay strong.noprice, .order .pay strong.noprice { font: var(--sub); font-size: 21px; line-height: 1.25; letter-spacing: 0; }
 
   /* header */
   .bar { position: sticky; top: 0; z-index: 10; background: var(--bar); color: var(--on-bar); }

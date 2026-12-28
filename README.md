@@ -27,11 +27,23 @@ Open `src/content.mjs`:
 - `contact`: WhatsApp number, phone, email, address, opening hours and the complaints contact. Anything left empty shows as "To be added".
 - `company`: the legal name of the business.
 - `registrations`: FSSAI, GSTIN, Import Export Code, Spices Board (exporter registration, and the dealer licence for cardamom) and Coffee Board numbers.
-- `terms`: delivery charge, delivery time, returns, samples, payment and ports. These are proposals. Change any that do not suit you.
-- `products`: names, origins, types, grades, limits and prices. **The prices are samples.**
+- `terms`: delivery time, returns, samples, payment and ports. These are proposals. Change any that do not suit you.
+- `products`: names, origins, types, grades and limits. **The prices are not here**, see below.
 - `siteUrl`: your web address, once you have one. It switches on the sitemap and the picture shown when a link is shared.
 - `analytics`: a Google Analytics ID, if you want to count visitors.
 - `draft`: set it to `false` when all of the above is right. The dashed notes to the owner disappear.
+
+### Prices and delivery
+
+They come from the "Sales" tab of the price sheet and are kept in `src/prices.json`. To bring in the latest ones, download the sheet as an Excel file and run:
+
+```
+python3 -I tools/site-prices.py sheet.xlsx
+npm run build
+node tools/check-prices.mjs
+```
+
+Only the selling prices and delivery charges are copied, never the buying prices, the profit or the sellers. A price that jumps by more than half is held back and listed as KEPT, so a slip in the sheet cannot reach the site. A type without a price shows "Price on request". Delivery is worked out from the weight in the basket (`delivery` in `src/app.js`).
 
 Ask a lawyer or your accountant to read the privacy, delivery and terms pages before launch.
 

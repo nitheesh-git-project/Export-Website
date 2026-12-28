@@ -109,10 +109,15 @@
   const KEY = shop.brand + '-basket';
   let basket = {};
   try { basket = JSON.parse(localStorage.getItem(KEY)) || {}; } catch { /* private mode */ }
-  for (const id in basket) if (!shop.items[id] || !(basket[id] > 0)) delete basket[id];
+  for (const id in basket) if (!shop.items[id]?.price || !(basket[id] > 0)) delete basket[id];
   const count = () => Object.values(basket).reduce((a, b) => a + b, 0);
   const total = () => Object.entries(basket).reduce((a, [id, n]) => a + n * shop.items[id].price, 0);
-  const delivery = () => (total() >= shop.delivery.freeFrom ? 0 : shop.delivery.charge);
+  // Couriers charge by the half kilo, box included (about a tenth more). One half kilo costs "small". Three, which is a 1 kg packet in its box, cost "kg".
+  const grams = { '100 g': 100, '250 g': 250, '1 kg': 1000 };
+  const delivery = () => {
+    const halves = Math.ceil(Object.entries(basket).reduce((a, [id, n]) => a + n * grams[shop.items[id].size], 0) * 11 / 5000);
+    return halves && Math.ceil((shop.delivery.small + (halves - 1) * (shop.delivery.kg - shop.delivery.small) / 2) / 5) * 5;
+  };
   const save = () => { try { localStorage.setItem(KEY, JSON.stringify(basket)); } catch { /* private mode */ } draw(); };
   const set = (id, n) => { n = Math.max(0, Math.min(99, n)); if (n) basket[id] = n; else delete basket[id]; save(); };
 
@@ -123,12 +128,14 @@
     const id = () => [f.dataset.buy, f.elements.variant.value, f.elements.size.value].join('-');
     const shot = $('.shot img, img.pack', f.closest('article, section'));
     const show = () => {
-      $('[data-price]', f).textContent = rupees(shop.items[id()].price);
-      $$('[data-for]', f).forEach((n) => { n.textContent = rupees(shop.items[[f.dataset.buy, f.elements.variant.value, n.dataset.for].join('-')].price); });
+      const { price } = shop.items[id()], out = $('[data-price]', f);
+      out.textContent = price ? rupees(price) : t('Price on request'); out.classList.toggle('noprice', !price);
+      $('[type=submit]', f).hidden = !price; $('[data-ask]', f).hidden = !!price;
+      $$('[data-for]', f).forEach((n) => { const p = shop.items[[f.dataset.buy, f.elements.variant.value, n.dataset.for].join('-')].price; n.textContent = p ? rupees(p) : ''; });
       const src = $('[name=variant]:checked', f).dataset.pack; if (shot && shot.getAttribute('src') !== src) shot.src = src; };
     f.addEventListener('change', show); show();
     f.addEventListener('submit', (e) => {
-      e.preventDefault(); const it = shop.items[id()];
+      e.preventDefault(); const it = shop.items[id()]; if (!it.price) return;
       set(id(), (basket[id()] || 0) + 1); say(t('{what} added to your basket', { what: t(it.name) + ', ' + t(it.size) }));
     });
   });
@@ -146,11 +153,10 @@
         el('div', { className: 'stepper' }, b('−', t('One less: {what}', { what }), () => set(id, n - 1)), el('output', { textContent: n }), b('+', t('One more: {what}', { what }), () => set(id, n + 1))),
         el('strong', { className: 'sum', textContent: rupees(it.price * n) }));
     }));
-    const { freeFrom } = shop.delivery, sum = total(), send = delivery();
+    const sum = total(), send = delivery();
     $('[data-total]').textContent = rupees(sum);
-    $('[data-delivery]').textContent = send ? rupees(send) : t('Free');
+    $('[data-delivery]').textContent = rupees(send);
     $('[data-pay]').textContent = rupees(sum + send);
-    $('[data-free]').textContent = send ? t('Add {more} more and delivery is free.', { more: rupees(freeFrom - sum) }) : '';
     $$('[data-full]').forEach((n) => { n.hidden = !c; });
     $$('[data-empty]').forEach((n) => { n.hidden = !!c; });
     $('[data-done]').hidden = true;
@@ -168,7 +174,7 @@
       e.preventDefault(); if (!count()) return;
       const g = (k) => checkout.elements[k].value.trim(), send = delivery();
       const text = both(() => [t('Hello {B}, I would like to order:'), ...Object.entries(basket).map(([id, n]) => n + ' x ' + t(shop.items[id].name) + ', ' + t(shop.items[id].size)),
-        t('Delivery') + ': ' + (send ? rupees(send) : t('Free')), t('Total') + ': ' + rupees(total() + send), '', g('name'), g('phone'), g('address'), g('city') + ' ' + g('pin')].join('\n'));
+        t('Delivery') + ': ' + rupees(send), t('Total') + ': ' + rupees(total() + send), '', g('name'), g('phone'), g('address'), g('city') + ' ' + g('pin')].join('\n'));
       $('a', done).href = wa(text); $('pre', done).textContent = text;
       done.hidden = false; $('h2', done).focus({ preventScroll: true }); done.scrollIntoView({ block: 'center' });
     });

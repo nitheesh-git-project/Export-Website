@@ -1,0 +1,62 @@
+{
+  "updated": "28/12/2026",
+  "delivery": {
+    "small": 80,
+    "kg": 220
+  },
+  "prices": {
+    "arecanut": {
+      "Whole, white chali": [
+        75,
+        170,
+        635
+      ],
+      "Split nuts": [
+        75,
+        165,
+        605
+      ]
+    },
+    "black-pepper": {
+      "Whole black peppercorns": [
+        115,
+        275,
+        1055
+      ],
+      "Whole white pepper": null
+    },
+    "cardamom": {
+      "Whole green pods": [
+        430,
+        1055,
+        4165
+      ],
+      "Seeds": null
+    },
+    "coffee": {
+      "Roasted beans": [
+        110,
+        255,
+        945
+      ],
+      "Filter powder": null
+    },
+    "cashew": {
+      "Whole kernels, W320": [
+        125,
+        295,
+        1130
+      ],
+      "Whole kernels, W240": [
+        130,
+        305,
+        1180
+      ],
+      "Splits": [
+        100,
+        235,
+        895
+      ]
+    }
+  }
+}

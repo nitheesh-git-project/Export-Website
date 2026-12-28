@@ -1,6 +1,10 @@
 // Everything the owner edits lives here: contact details, prices, terms, products, questions and policies.
 
-// While this is true the site shows short notes about what is still missing (sample prices, terms to confirm, empty details).
+import { readFileSync } from 'node:fs';
+const sheet = JSON.parse(readFileSync(new URL('prices.json', import.meta.url), 'utf8'));
+export const pricesUpdated = sheet.updated;
+
+// While this is true the site shows short notes about what is still missing (terms to confirm, empty details).
 // Set it to false once everything below is real.
 export const draft = true;
 
@@ -29,7 +33,7 @@ export const registrations = [
 // PROPOSED TERMS. Read each line and change what you cannot promise.
 export const terms = {
   reply: 'within one working day',
-  delivery: { charge: 60, freeFrom: 999, days: '3 to 7 working days' }, // packets, inside India
+  delivery: { ...sheet.delivery, days: '3 to 7 working days' }, // packets, inside India. The charges come from the price sheet: small is up to 450 g, kg is 1 kg
   returns: 7, // days to report a damaged or wrong packet
   sample: 'Up to 500 g of the actual lot. You pay for the sample and the courier, and we take the sample price off your first bulk order.',
   payIndia: 'Part payment to book the lot and the balance before it leaves. Your quote gives the exact split.',
@@ -37,7 +41,8 @@ export const terms = {
   ports: 'New Mangalore and Kochi are the closest ports. We can quote for another one.',
 };
 
-// SAMPLE PRICES in rupees for 100 g, 250 g and 1 kg, with GST included.
+// Prices for 100 g, 250 g and 1 kg, with GST included, come from src/prices.json. tools/site-prices.py fills it from the "Sales" tab of the price sheet.
+// A type with no price there shows "Price on request".
 export const sizes = ['100 g', '250 g', '1 kg'];
 
 // name, sizes, smallest order, who it suits, picture
@@ -60,7 +65,7 @@ export const products = [
       ['Dehusked and sun-dried', 'A hard, dry nut that keeps in the sack.', 'macro1'],
     ],
     // sold online: name, prices for each size, pack picture
-    buy: [['Whole, white chali', [90, 190, 720], 'areca'], ['Split nuts', [95, 200, 760], 'arecacut']],
+    buy: [['Whole, white chali', null, 'areca'], ['Split nuts', null, 'arecacut']],
     // everything we supply: name, what it is, how it is packed, picture
     types: [
       ['White chali, whole', 'Ripe nuts, dried in the husk and then shelled.', 'Packets, bulk packs, 65 kg sacks', 'areca'],
@@ -105,7 +110,7 @@ export const products = [
       ['White pepper inside', 'A ripe berry with its skin taken off.', 'white'],
       ['Dark, even wrinkles', 'A sign the berry was dried slowly and fully.', 'many'],
     ],
-    buy: [['Whole black peppercorns', [130, 290, 1090], 'pepper'], ['Whole white pepper', [170, 390, 1490], 'wpepper']],
+    buy: [['Whole black peppercorns', null, 'pepper'], ['Whole white pepper', null, 'wpepper']],
     types: [
       ['Black, whole', 'Green berries dried in the sun until the skin wrinkles.', 'Packets, bulk packs, 50 kg sacks', 'pepper'],
       ['White, whole', 'Ripe berries with the skin taken off, then dried.', 'Packets, bulk packs, 50 kg sacks', 'wpepper'],
@@ -160,7 +165,7 @@ export const products = [
       ['Dark seeds, packed tight', 'Pale or shrunken seeds were picked too early.', 'crack'],
       ['Full to the tip', 'A heavy, rounded pod. Not flat and not hollow.', 'whole'],
     ],
-    buy: [['Whole green pods', [420, 990, 3790], 'cardamom'], ['Seeds', [520, 1240, 4790], 'cardseed']],
+    buy: [['Whole green pods', null, 'cardamom'], ['Seeds', null, 'cardseed']],
     types: [
       ['Whole green pods', 'Picked just before they ripen, then dried slowly to keep the colour.', 'Packets, bulk packs, 50 kg lined sacks', 'cardamom'],
       ['Seeds', 'The dark seeds alone, taken out of the pod. For grinding, tea and sweets.', 'Packets, bulk packs', 'cardseed'],
@@ -214,7 +219,7 @@ export const products = [
       ['Snaps clean', 'Dry and brittle, so it grinds evenly.', 'crack'],
       ['Clean centre cut', 'A straight crease and a sound, whole bean.', 'macro1'],
     ],
-    buy: [['Roasted beans', [120, 270, 990], 'coffee'], ['Filter powder', [110, 250, 920], 'ground']],
+    buy: [['Roasted beans', null, 'coffee'], ['Filter powder', null, 'ground']],
     types: [
       ['Green beans', 'Unroasted arabica and robusta, for roasters and importers.', 'Bulk packs, 60 kg sacks', 'greencoffee'],
       ['Roasted beans', 'An even roast, kept as whole beans.', 'Packets, bulk packs', 'coffee'],
@@ -266,7 +271,7 @@ export const products = [
       ['Splits with a crisp snap', 'A sign of a properly dried kernel.', 'crack'],
       ['Whole, unbroken curve', 'Graded by size, from W180 to W450.', 'whole'],
     ],
-    buy: [['Whole kernels, W320', [150, 340, 1290], 'cashew'], ['Whole kernels, W240', [170, 390, 1490], 'cashew240'], ['Splits', [130, 290, 1090], 'cashewcut']],
+    buy: [['Whole kernels, W320', null, 'cashew'], ['Whole kernels, W240', null, 'cashew240'], ['Splits', null, 'cashewcut']],
     types: [
       ['Large whole, W180 to W240', 'The biggest kernels, for gifts and snacking.', 'Packets, bulk packs, cartons', 'cashew240'],
       ['Everyday whole, W320 and W450', 'The most traded size. Good for everything.', 'Packets, bulk packs, cartons', 'cashew'],
@@ -377,7 +382,7 @@ export const faq = [
   ['How do I pay for bulk orders?', terms.payIndia, 'Payment'],
   ['Do prices include GST?', 'Packet prices include GST. Bulk quotes show GST on its own line, so you can claim it if you are registered.', 'Payment'],
   ['How long does delivery take?', `Packets take about ${terms.delivery.days} inside India. For bulk orders the date is written in your quote.`, 'Delivery'],
-  ['What does delivery cost?', `₹${terms.delivery.charge} for packets, and free when your order is ₹${terms.delivery.freeFrom} or more. Bulk freight is quoted for each order.`, 'Delivery'],
+  ['What does delivery cost?', `It goes by weight: ₹${terms.delivery.small} up to 450 g and ₹${terms.delivery.kg} for 1 kg. Your basket shows the exact amount before you order. Bulk freight is quoted for each order.`, 'Delivery'],
   ['Which countries can you not send arecanut to?', 'The rules change often. The United States stops most arecanut imports, and other countries limit them too. Check with your customs office first. We can quote for the other four crops.', 'Export'],
   ['Do you quote in dollars?', 'Yes. Prices on this site are in Indian rupees. Quotes for other countries can be in US dollars.', 'Export'],
 ];
@@ -386,7 +391,7 @@ export const policies = {
   delivery: ['Delivery and returns', 'How packets reach you, and what happens if something is wrong.', [
     ['Where we deliver', 'Packets go to addresses inside India. For other countries, please ask for a quote.'],
     ['How long it takes', `About ${terms.delivery.days} after we confirm your order.`],
-    ['What it costs', `₹${terms.delivery.charge} for each order, and free from ₹${terms.delivery.freeFrom}.`],
+    ['What it costs', `It goes by weight: ₹${terms.delivery.small} up to 450 g and ₹${terms.delivery.kg} for 1 kg. Your basket shows the exact amount before you order.`],
     ['Damaged or wrong packet', `Send us a photo within ${terms.returns} days of delivery. We will send a new packet or return your money, whichever you prefer.`],
     ['Opened packets', 'This is food, so we cannot take back a packet that was opened, unless something is wrong with it.'],
     ['Cancelling', 'You can cancel free of charge until the packet has left us.'],
@@ -409,3 +414,9 @@ export const policies = {
     ['Problems', 'Write to us first and we will try to put it right. Indian law applies to every sale.'],
   ]],
 };
+
+// puts the sheet's prices into the products
+for (const p of products) for (const v of p.buy) {
+  if (!(v[0] in (sheet.prices[p.id] || {}))) throw Error(`No line in src/prices.json for ${p.id}, ${v[0]}`);
+  v[1] = sheet.prices[p.id][v[0]] || [null, null, null];
+}
