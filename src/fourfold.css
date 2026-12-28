@@ -46,7 +46,8 @@ html[lang=hi] { --script: "Anek Devanagari"; } html[lang=ta] { --script: "Anek T
   /* the sack under the pointer: a warm lamp comes on above it. Nothing happens to the others */
   .pour i { inset: -46% -16% -7%; }
   .pour i::before { mix-blend-mode: color-dodge; background: radial-gradient(44% 32% at 50% 69%, #4f4133 0, #4c3d2d 50%, #271d12 80%, #000 100%); }
-  .pour i::after { inset: 14% 0 34%; mix-blend-mode: screen; background: linear-gradient(#ffcf8a00, #ffcf8a30 32%, #ffcf8a00 72%); clip-path: polygon(36% 0, 64% 0, 100% 100%, 0 100%); mask: linear-gradient(90deg, transparent 6%, #000 44% 56%, transparent 94%); }
+  /* a beam with no outline: across it the light follows a bell curve, along it a slow fade in and out */
+  .pour i::after { inset: 0 0 26%; mix-blend-mode: screen; background: conic-gradient(from 161deg at 50% -34%, #ffcf8a00 0deg, #ffcf8a01 2.4deg, #ffcf8a03 4.8deg, #ffcf8a08 7.1deg, #ffcf8a11 9.5deg, #ffcf8a1f 11.9deg, #ffcf8a2f 14.2deg, #ffcf8a3d 16.6deg, #ffcf8a42 19deg, #ffcf8a3d 21.4deg, #ffcf8a2f 23.8deg, #ffcf8a1f 26.1deg, #ffcf8a11 28.5deg, #ffcf8a08 30.9deg, #ffcf8a03 33.2deg, #ffcf8a01 35.6deg, #ffcf8a00 38deg, #ffcf8a00 0); mask: linear-gradient(transparent 14%, #0002 24%, #0009 38%, #000 52%, #000a 66%, #0003 84%, transparent); }
   .pour .more { background: #c22f19; box-shadow: 0 .1em .28em #1b0f0899; }
   @media (hover: hover) { .pour a:hover .more { background: #e2452c; } }
   .pour a:focus-visible .more { background: #e2452c; }

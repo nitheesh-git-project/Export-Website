@@ -47,10 +47,10 @@ html[lang=ml] { --script: "Noto Sans Malayalam"; --serif: "Noto Serif Malayalam"
   .pour .more { font-size: .92em; background: #a63d1f; box-shadow: 0 .1em .28em #123c3a80; }
   .pour span { position: absolute; inset-inline: -9.500%; bottom: calc(var(--pic) * .0088); height: calc(var(--pic) * .0421); display: grid; place-content: center; font-size: clamp(13px, calc(var(--pic) * .0128), 21px); font-weight: 500; line-height: 1.2; text-align: center; text-wrap: balance; color: #123c3a; }
   /* the light: a lamp in the arch, so the whole arch glows */
-  .pour i { inset: var(--up) var(--in, -3.2%) 18%; }
-  .pour i::before, .pour i::after { border-radius: 50% 50% 0 0 / 34% 34% 0 0; mask: linear-gradient(#000 74%, transparent 97%); }
-  .pour i::before { mix-blend-mode: color-dodge; background: radial-gradient(62% 60% at 50% 56%, #453823 0, #382c18 55%, #1c160c 100%); }
-  .pour i::after { mix-blend-mode: soft-light; background: radial-gradient(70% 46% at 50% 0, #ffe2a699, #ffe2a600); }
+  .pour i { inset: var(--up) var(--in, -8%) 12%; }
+  /* light that ends nowhere in particular: it has faded to nothing before it meets the arch or the pillars */
+  .pour i::before { mix-blend-mode: color-dodge; background: radial-gradient(50% 40% at 50% 60%, #584930 0%, #54452e 12.5%, #483c27 25%, #382e1e 37.5%, #272015 50%, #18140d 62.5%, #0c0a07 75%, #050402 87.5%, #000000 100%); }
+  .pour i::after { mix-blend-mode: soft-light; background: radial-gradient(44% 27% at 50% 28%, #ffe2a699, #ffe2a673 30%, #ffe2a62e 60%, #ffe2a60c 82%, #ffe2a600); }
   @media (hover: hover) { .pour a:hover .more { background: #c94f2a; } } .pour a:focus-visible .more { background: #c94f2a; }
   /* how much: from one packet to a full load, in one line under the crops */
   .fromto { grid-template-columns: .9fr .9fr .9fr 1.25fr; align-items: center; }
