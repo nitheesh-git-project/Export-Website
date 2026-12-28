@@ -22,35 +22,56 @@ html[lang=ml] { --script: "Noto Sans Malayalam"; --serif: "Noto Serif Malayalam"
   .playpause { left: 50%; bottom: 14px; translate: -50% 0; }
   .playpause:hover { background: #a63d1f; }
 
-  /* first screen: an arcade, one arch for each crop, with the hills behind and the tallest arch in the middle */
-  .hero:not(.item) .wrap { padding-block: 8px clamp(26px, 2.4cqi, 40px); }
-  .hero:not(.item) .words { grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr); align-items: center; column-gap: clamp(28px, 4cqi, 80px); }
-  .hero:not(.item) h1 { font-size: calc(clamp(34px, min(4.200cqi, calc(var(--fit) * .078)), 84px) * var(--sz, 1)); }
+  /* first screen: the words, then a film of an old verandah in the morning sun, five open sacks filling up under its arches. What each crop comes as is written on the step */
+  .hero:not(.item) .wrap { display: grid; gap: clamp(8px, .7cqi, 14px); padding-block: 4px clamp(22px, 2.2cqi, 36px); }
+  .hero:not(.item) .words { grid-template-columns: minmax(0, 1fr) minmax(0, 27em); grid-template-rows: auto auto; align-items: start; gap: clamp(10px, 1.1cqi, 18px) clamp(28px, 4cqi, 72px); }
+  .hero:not(.item) h1 { grid-row: 1 / 3; align-self: center; font-size: calc(clamp(32px, min(3.500cqi, calc(var(--fit) * .064)), 66px) * var(--sz, 1)); text-wrap: balance; }
   html:is([lang=ta], [lang=ml]) & .hero:not(.item) h1 { --sz: .64; }
-  .hero:not(.item) .lead { font-size: 19px; align-self: end; margin-top: 4px; }
-  .hero:not(.item) .acts { align-self: start; }
-  .hero:not(.item) .words > * { grid-column: 1; }
-  .hero:not(.item) .words > h1 { grid-column: 1 / -1; text-wrap: balance; }
-  .hero:not(.item) .fromto { --tall: clamp(96px, calc(var(--fit) * .125), 160px); grid-column: 2; grid-row: 2 / 4; align-self: center; }
-  .arcade { display: grid; grid-template-columns: 1fr 1fr 1.16fr 1fr 1fr; align-items: end; gap: clamp(8px, 1.4cqi, 22px); margin-top: 12px; }
-  .arcade { --rise: clamp(290px, min(calc(var(--fit) * .47), 27cqi), 470px); } .arcade .cardamom a { height: var(--rise); }
-  .tap { margin-top: clamp(12px, 1cqi, 18px); }
-  .arcade a { display: flex; flex-direction: column; justify-content: flex-end; height: calc(var(--rise) * .91); width: 100%; overflow: hidden; padding: 0 0 16px; border-radius: 50cqi 50cqi 8px 8px; background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 170' preserveAspectRatio='none'%3E%3Cg fill='%23123c3a'%3E%3Cpath opacity='.12' d='M0 62C40 20 62 10 92 44 116 14 150-8 184 34 214 6 256 18 300 58V170H0Z'/%3E%3Cpath opacity='.12' d='M0 104C50 74 96 82 140 100 190 70 248 74 300 96V170H0Z'/%3E%3C/g%3E%3C/svg%3E") 50% 100% / 100% 62% no-repeat, var(--wall); color: var(--on); text-align: center; text-decoration: none; box-shadow: inset 0 0 0 4px var(--wall), inset 0 0 0 6px var(--on); }
-  .arcade img { width: 86%; max-width: 330px; margin: auto auto 10px; transition: transform .3s cubic-bezier(.2, .7, .2, 1); }
-  .arcade a:hover img { transform: scale(1.05); }
-  .arcade strong { font: var(--sub); font-size: clamp(22px, 1.95cqi, 32px); line-height: 1.1; white-space: nowrap; }
-  .arcade .more { margin-left: .3em; }
-  .arcade a:hover strong { text-decoration: underline; text-underline-offset: 5px; }
-  .arcade span { padding-inline: 14px; font-size: 17px; line-height: 1.3; }
+  .hero:not(.item) .lead { font-size: 17.5px; line-height: 1.45; margin-top: 4px; }
+  .hero:not(.item) .words, .pour .tap { position: relative; z-index: 2; }
+  .pour .tap { position: absolute; }
+  .pour { position: relative; }
+  .scene { --pic: min(100cqi, calc(var(--fit) * 1.52)); width: var(--pic); margin: calc(var(--pic) * -.016) 0 0 calc(50% - var(--pic) / 2); }
+  .room { aspect-ratio: 2418 / 1032; transform-origin: 50% 90%; }
+  .room video { mask: linear-gradient(90deg, transparent, #000 1.5%, #000 98.5%, transparent); }
+  .scene.on .room { animation: nearer 6s cubic-bezier(.22, .7, .25, 1) both; }
+  @keyframes nearer { from { transform: scale(1.045); } }
+  .room .dust { display: none; }
+  .pour li:nth-child(1) { --x: 12.42%; --w: 15.23%; --t: 35.54%; --lt: 47.76%; --lh: 18.95%; --li: 9.59%; --up: -31%; }
+  .pour li:nth-child(2) { --x: 30.91%; --w: 15.23%; --t: 37.01%; --lt: 46.55%; --lh: 19.39%; --li: 9.59%; --up: -34%; }
+  .pour li:nth-child(3) { --x: 50.00%; --w: 16.17%; --t: 35.05%; --lt: 47.13%; --lh: 19.97%; --li: 9.59%; --up: -38%; }
+  .pour li:nth-child(4) { --x: 69.09%; --w: 15.23%; --t: 36.52%; --lt: 46.96%; --lh: 19.24%; --li: 9.59%; --up: -33%; }
+  .pour li:nth-child(5) { --x: 87.58%; --w: 15.23%; --t: 35.54%; --lt: 47.76%; --lh: 18.95%; --li: 9.59%; --up: -31%; }
+  .pour strong { padding-bottom: .5em; font: 400 calc(clamp(13px, calc(var(--pic) * .0170), 32px) * var(--nm, 1))/1.1 "Rozha One", var(--serif, Georgia), "Bodoni MT", Georgia, serif; color: #123c3a; }
+  html[lang=hi] & { --nm: 1.14; } html:not([lang=en]) & .pour span { font-size: clamp(12.5px, calc(var(--pic) * .0121), 20px); } html[lang=te] & { --nm: 1.1; } html[lang=ta] & { --nm: .94; } html[lang=ml] & { --nm: .96; }
+  .pour .more { font-size: .92em; background: #a63d1f; box-shadow: 0 .1em .28em #123c3a80; }
+  .pour span { position: absolute; inset-inline: -9.500%; bottom: calc(var(--pic) * .0088); height: calc(var(--pic) * .0421); display: grid; place-content: center; font-size: clamp(13px, calc(var(--pic) * .0128), 21px); font-weight: 500; line-height: 1.2; text-align: center; text-wrap: balance; color: #123c3a; }
+  /* the light: a lamp in the arch, so the whole arch glows */
+  .pour i { inset: var(--up) var(--in, -3.2%) 18%; }
+  .pour i::before, .pour i::after { border-radius: 50% 50% 0 0 / 34% 34% 0 0; mask: linear-gradient(#000 74%, transparent 97%); }
+  .pour i::before { mix-blend-mode: color-dodge; background: radial-gradient(62% 60% at 50% 56%, #453823 0, #382c18 55%, #1c160c 100%); }
+  .pour i::after { mix-blend-mode: soft-light; background: radial-gradient(70% 46% at 50% 0, #ffe2a699, #ffe2a600); }
+  @media (hover: hover) { .pour a:hover .more { background: #c94f2a; } } .pour a:focus-visible .more { background: #c94f2a; }
+  /* how much: from one packet to a full load, in one line under the crops */
+  .fromto { grid-template-columns: .9fr .9fr .9fr 1.25fr; align-items: center; }
+  .fromto a { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 16px; }
+  .fromto span { grid-row: 1 / 3; height: clamp(76px, calc(var(--fit) * .108), 112px); margin: 0; }
+  .fromto strong { align-self: end; font-size: 19px; } .fromto small { align-self: start; font-size: 16px; }
   @container page (max-width: 900px) {
-    .arcade { --rise: 266px; gap: 7px; }
-    .arcade span { padding-inline: 8px; font-size: 14.5px; line-height: 1.25; min-height: 3.75em; } .arcade strong { font-size: 18.5px; }
-    .arcade .more { display: none; }
-    .hero:not(.item) .words { align-items: end; }
-    html:not([lang=en]) & .hero:not(.item) .fromto { display: none; } html:not([lang=en]) & .hero:not(.item) .words > * { grid-column: 1 / -1; }
-    .hero:not(.item) .fromto { --tall: 128px; gap: 8px; } .fromto { grid-template-columns: .85fr 1.150fr .85fr 1.350fr; } .fromto strong { font-size: 15px; } .fromto small { display: none; }
+    .hero:not(.item) .words { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 12px; }
+    .hero:not(.item) h1 { grid-row: auto; font-size: calc(clamp(31px, 5cqi, 46px) * var(--sz, 1)); }
+    .pour .tap { position: relative; }
+    .scene { --pic: min(100cqi, calc(var(--fit) * .66)); margin-top: 10px; }
+    .room { aspect-ratio: 1368 / 1538; }
+    .pour li:nth-child(1) { --x: 19.82%; --w: 24.85%; --t: 15.80%; --b: 54.54%; --lt: 63.27%; --lh: 26.53%; --li: 7.53%; --up: -34%; }
+    .pour li:nth-child(2) { --x: 26.58%; --w: 31.76%; --t: 58.45%; --b: 4.80%; --lt: 63.16%; --lh: 25.26%; --li: 9.59%; --up: -16%; --in: -16.500%; }
+    .pour li:nth-child(3) { --x: 50.00%; --w: 25.10%; --t: 16.76%; --b: 54.50%; --lt: 61.70%; --lh: 27.66%; --li: 7.53%; --up: -43%; }
+    .pour li:nth-child(4) { --x: 73.42%; --w: 31.76%; --t: 58.06%; --b: 4.80%; --lt: 63.54%; --lh: 25.00%; --li: 9.59%; --up: -16%; --in: -16.500%; }
+    .pour li:nth-child(5) { --x: 80.18%; --w: 24.85%; --t: 15.80%; --b: 54.54%; --lt: 63.27%; --lh: 26.53%; --li: 7.53%; --up: -34%; }
+    .pour i { bottom: 4%; }
+    .pour strong { font-size: calc(clamp(11.8px, calc(var(--pic) * .0332), 30px) * var(--nm, 1)); } .pour li:is(:nth-child(2), :nth-child(4)) strong { font-size: calc(clamp(13px, calc(var(--pic) * .0352), 32px) * var(--nm, 1)); } .pour strong { padding-bottom: .3em; } .pour span { display: none; }
+    .fromto { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; } .fromto a { display: block; } .fromto span { height: 92px; margin-bottom: 8px; } .fromto strong { font-size: 16px; } .fromto small { font-size: 15px; white-space: normal; }
   }
-  .arcade .areca { --wall: #e3aa27; --on: #123c3a; } .arcade .pepper { --wall: #f0c9a0; --on: #123c3a; } .arcade .cardamom { --wall: #c9d873; --on: #123c3a; } .arcade .coffee { --wall: #a9c9bd; --on: #123c3a; } .arcade .cashew { --wall: #a63d1f; --on: #fbf3df; }
   .crop .split { padding-block: clamp(40px, 4.2cqi, 64px) clamp(56px, 5.6cqi, 84px); }
   .hero.item .split { padding-block: 32px clamp(64px, 6cqi, 88px); }
   .crop:not(.flip) .split { grid-template-columns: min(42cqi, 620px, calc(var(--fit) * .8)) minmax(0, 1fr); }
@@ -119,12 +140,6 @@ html[lang=ml] { --script: "Noto Sans Malayalam"; --serif: "Noto Serif Malayalam"
     .bar .wrap { gap: 10px; }
     .border { height: 60px; }
     .crop:not(.flip) .split, .split { grid-template-columns: minmax(0, 1fr); gap: 46px; }
-    .hero:not(.item) .words { grid-template-columns: minmax(0, 1fr); }
-    .hero:not(.item) .lead { font-size: 17px; }
-    .hero:not(.item) .fromto { display: none; } .arcade .more { display: inline-block; margin-left: .3em; }
-    .arcade { --rise: 186px; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .arcade .cardamom { grid-column: 1 / -1; order: -1; }
-    .arcade .cardamom a { height: 204px; border-radius: 50cqi 50cqi 8px 8px / 100% 100% 8px 8px; } .arcade img { max-width: 156px; } .arcade .cardamom img { max-width: 172px; }
-    .arcade strong { font-size: 20px; } .arcade span { display: none; min-height: 0; }
     .kinds li { justify-items: start; text-align: left; }
     .facts dt { font-size: 18px; }
     .stage { width: 100%; justify-self: center; padding: 8px; border-width: 3px; }

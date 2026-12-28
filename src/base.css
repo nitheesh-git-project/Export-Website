@@ -119,6 +119,25 @@ html { -webkit-text-size-adjust: 100%; }
   /* the tap line above the five crops, and the sizes that stand beside the headline */
   .tap { display: flex; align-items: center; gap: 8px; font-size: 18px; font-weight: 500; line-height: 1.3; }
   .tap svg { flex: none; width: 27px; height: 27px; color: var(--mark); }
+  /* first screen: a film of five sacks being filled. The picture of the full sacks fades in when it ends. Each sack is a link: --x --w --t --b say where it
+     stands in the picture, --lt --lh --li where its cotton label sits, and the name goes exactly on that label */
+  .room { position: relative; } .room > .tall { display: none; }
+  .room > div, .room video { position: absolute; inset: 0; } .room > div img, .room video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .room video { opacity: 0; transition: opacity .35s; }
+  .room .last { opacity: 0; transition: opacity .9s; }
+  .scene.on video { opacity: 1; } .scene.full .last { opacity: 1; }
+  .pour ul { position: absolute; inset: 0; }
+  .pour li { position: absolute; left: calc(var(--x) - var(--w) / 2); width: var(--w); top: var(--t); bottom: 0; }
+  .pour a { position: absolute; inset: 0; text-decoration: none; }
+  .pour strong { position: absolute; inset-inline: var(--li); top: var(--lt); height: var(--lh); display: grid; place-content: center; text-align: center; white-space: nowrap; }
+  .pour .more { position: absolute; left: 50%; top: 100%; translate: -50% -56%; width: 1.42em; height: 1.42em; margin: 0; padding: .27em; border: 0; color: #fff; stroke-width: 3; transition: background .2s, transform .25s; }
+  /* the sack under the pointer: a warm light comes on over it. Nothing happens to the others */
+  /* the fade sits on the two layers of light themselves: on their parent it would cut them off from the picture, and the light would turn into a dark patch */
+  .pour i { position: absolute; pointer-events: none; }
+  .pour i::before, .pour i::after { content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .45s cubic-bezier(.2, .7, .2, 1); }
+  .pour a:is(:focus-visible, :active) i::before, .pour a:is(:focus-visible, :active) i::after { opacity: 1; }
+  @media (hover: hover) { .pour a:hover i::before, .pour a:hover i::after { opacity: 1; } .pour a:hover .more { transform: scale(1.14); } }
+  @container page (max-width: 900px) { .room > .wide { display: none; } .room > .tall { display: block; } .pour li { bottom: var(--b); } }
   svg.more { display: inline-block; vertical-align: -.17em; width: 1.05em; height: 1.05em; margin-left: .4em; padding: .16em; border: 2px solid; border-radius: 50%; transition: transform .25s; }
   a:hover > strong .more { transform: translateX(4px); }
   .fromto { display: grid; grid-template-columns: .8fr .86fr .9fr 1.420fr; align-items: end; gap: clamp(8px, 1.400cqi, 22px); }
@@ -477,8 +496,8 @@ html:not([lang=en]) .site {
   --track: 0; --tight: 1.26; --sz: .84;
   line-height: 1.65; overflow-wrap: break-word;
   h1, h2, h3, .brandbig, .next strong, .packrow .big, .panel h3, .order .pay strong { letter-spacing: 0; }
-  h3, .crop dt, .packrow .big, .panel h3, .pour strong, .arcade strong, .btn { line-height: 1.35; }
-  .pour span, .arcade span, .fromto a, .tap { line-height: 1.4; }
+  h3, .crop dt, .packrow .big, .panel h3, .pour strong, .btn { line-height: 1.35; }
+  .fromto a, .tap { line-height: 1.4; }
   .brand, .brandbig { line-height: 1; }
   .stock td:nth-child(n+3), .stock .btn, .hero:not(.item) .acts .btn { white-space: normal; }
   .btn { font-size: 16.5px; padding-inline: 20px; }
