@@ -29,6 +29,28 @@
     load(v); v.dataset.held = on ? '' : '1'; setFilm(v, on);
   }));
 
+  // ---------- the first screen: five sacks fill up once, and the picture of the full sacks stays. It pours again when the visitor comes back up to it
+  const scene = $('.pour .scene');
+  if (scene) {
+    const v = $('video', scene); let wait, again = false;
+    const full = () => { clearTimeout(wait); scene.classList.add('full'); };
+    const run = () => {
+      const src = matchMedia('(prefers-reduced-data: reduce)').matches || navigator.connection?.saveData ? '' : getComputedStyle($('.wide', scene)).display === 'none' ? v.dataset.tall : v.dataset.wide;
+      if (still.matches || !src) return full();
+      if (v.getAttribute('src') !== src) { v.src = src; v.muted = true; }
+      // a slow line or a phone that will not play films: show the full sacks instead
+      clearTimeout(wait); wait = setTimeout(() => { if (!scene.classList.contains('on') || v.currentTime < .1) { v.pause(); full(); } }, 8000);
+      const p = v.play(); if (p) p.catch(() => { if (v.paused && !again) full(); });
+    };
+    v.addEventListener('playing', () => { clearTimeout(wait); scene.classList.add('on'); });
+    v.addEventListener('ended', full); v.addEventListener('error', full);
+    new IntersectionObserver((es) => es.forEach((e) => {
+      if (!e.isIntersecting) { again = scene.classList.contains('full') && !!v.src; if (v.src) v.pause(); clearTimeout(wait); return; }
+      if (e.intersectionRatio < .3) return;
+      if (again) { again = false; v.currentTime = 0; scene.classList.remove('full'); run(); } else if (!scene.classList.contains('full')) run();
+    }), { threshold: [0, .3] }).observe(scene);
+  }
+
   // ---------- look inside each one: the films play in turn and melt into each other, until someone picks a crop
   const inside = $('.inside');
   if (inside) {

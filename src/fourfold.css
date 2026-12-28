@@ -15,46 +15,60 @@ html[lang=hi] { --script: "Anek Devanagari"; } html[lang=ta] { --script: "Anek T
 
   .how { font-size: 24px; }
   .hero, .crop { background: #0f0b09; color: #f5eee7; overflow: clip; }
-  /* first screen: the words, then one picture of all five crops. The names stand under it in the same five columns; on a tablet and a phone the crops lie in rows with the names beside them */
+  /* first screen: the words, then a film of five open sacks being filled. The names are printed on the sacks */
   .hero:not(.item) .wrap { display: grid; gap: clamp(14px, 1.25cqi, 22px); padding-block: clamp(14px, 1.2cqi, 24px) clamp(24px, 2.4cqi, 38px); }
-  .hero:not(.item) .words { grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: clamp(14px, 1.5cqi, 22px) clamp(28px, 5cqi, 88px); }
-  .hero:not(.item) h1 { grid-column: 1 / -1; font-size: calc(clamp(34px, min(4.250cqi, calc(var(--fit) * .082)), 68px) * var(--sz, 1)); }
-  .hero:not(.item) .lead { font-size: 18px; max-width: 46em; text-wrap: balance; }
-  .tap { position: relative; z-index: 1; margin-bottom: 10px; }
-  .bed { position: relative; }
-  .bed .tall { display: none; }
-  .bed .wide img { width: 105.23%; max-width: none; margin: -20px 0 0 -2.615%; } /* the picture has a finger's width of table around the crops */
-  .bed ul { position: absolute; inset: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  .bed .wide { padding-bottom: 94px; }
-  .bed a { display: flex; flex-direction: column; height: 100%; padding-right: 14px; color: inherit; text-decoration: none; }
-  .bed i { flex: 1; margin: 0 -14px 3px 0; background: #0f0b09; opacity: 0; transition: opacity .3s; }
-  .bed strong { display: flex; align-items: center; gap: 9px; font: 600 clamp(19px, 1.72cqi, 27px)/1.15 var(--body); }
-  .bed .more { margin: 0; transition: background .2s, color .2s; }
-  .bed span { min-height: 54px; margin-top: 5px; font-size: 16px; line-height: 1.35; }
-  /* the Indian languages can need a third line here; every name keeps to one level */
-  @container page (min-width: 900.1px) { html:not([lang=en]) & .bed span { min-height: 68px; } html:not([lang=en]) & .bed .wide { padding-bottom: 116px; } }
-  @container page (900.1px <= width <= 1080px) { .bed span, html:not([lang=en]) & .bed span { min-height: 90px; } .bed .wide, html:not([lang=en]) & .bed .wide { padding-bottom: 134px; } }
-  @media (hover: hover) {
-    .bed ul:has(a:hover) a:not(:hover) i { opacity: .62; }
-    .bed li:first-child i { margin-left: -36px; } .bed li:last-child i { margin-right: -36px; }
-    .bed li:has(+ li a:hover) i { background: linear-gradient(270deg, transparent, #0f0b09 13%); } .bed li:has(a:hover) + li i { background: linear-gradient(90deg, transparent, #0f0b09 13%); }
-    .bed a:hover .more { background: #ef4b32; border-color: #ef4b32; color: #150a07; }
-  }
-  .bed a:focus-visible .more { background: #ef4b32; border-color: #ef4b32; color: #150a07; }
+  .hero:not(.item) .words { grid-template-columns: minmax(0, 1fr) minmax(0, 27em); grid-template-rows: auto auto; align-items: start; gap: clamp(12px, 1.2cqi, 18px) clamp(28px, 4cqi, 72px); }
+  .hero:not(.item) h1 { grid-row: 1 / 3; align-self: end; font-size: calc(clamp(32px, min(3.350cqi, calc(var(--fit) * .070)), 62px) * var(--sz, 1)); }
+  .hero:not(.item) .lead { font-size: 17.5px; max-width: 46em; margin-top: 5px; text-wrap: balance; }
+  .hero:not(.item) .words, .pour .tap { position: relative; z-index: 2; }
+  .pour { margin-top: -4px; }
+  .scene { --pic: min(100cqi, calc(var(--fit) * 1.62)); width: var(--pic); margin: calc(var(--pic) * -.052) 0 0 calc(50% - var(--pic) / 2); padding-bottom: 34px; }
+  .room { position: relative; aspect-ratio: 2400 / 974; transform-origin: 50% 80%; }
+  .room > .tall { display: none; }
+  .room > div, .room video { position: absolute; inset: 0; } .room > div img, .room video { display: block; width: 100%; height: 100%; object-fit: cover; }
+  .room video { opacity: 0; transition: opacity .35s; mask: linear-gradient(90deg, transparent, #000 5%, #000 95%, transparent); }
+  .room .last { opacity: 0; transition: opacity .9s; }
+  .scene.on video { opacity: 1; } .scene.full .last { opacity: 1; }
+  .scene.on .room { animation: closer 7s cubic-bezier(.22, .7, .25, 1) both; }
+  @keyframes closer { from { transform: scale(1.075); } }
+  /* dust in the lamp light, two layers at different speeds */
+  .room .dust { position: absolute; inset: 0 0 24%; overflow: hidden; pointer-events: none; mask: radial-gradient(58% 80% at 44% 42%, #000, transparent); }
+  .dust::before, .dust::after { content: ""; position: absolute; inset: -300px 0 0 -300px; background: radial-gradient(circle 1.6px at 40px 60px, #ffdfb0, transparent), radial-gradient(circle 1.1px at 190px 130px, #ffdfb0, transparent), radial-gradient(circle 2.1px at 120px 240px, #ffdfb066, transparent), radial-gradient(circle 1.2px at 260px 20px, #ffdfb0, transparent); background-size: 300px 300px; opacity: .42; animation: drift 34s linear infinite; }
+  .dust::after { background-size: 300px 300px; background-position: 130px 170px; opacity: .24; animation-duration: 58s; animation-direction: reverse; }
+  @keyframes drift { to { transform: translate(300px, 300px); } }
+  .pour ul { position: absolute; inset: 0; }
+  /* where each sack stands in the picture: middle, width, top of the heap, height of the name */
+  .pour li:nth-child(1) { --x: 13.60%; --w: 14.32%; --t: 39.79%; --n: 48.7%; }
+  .pour li:nth-child(2) { --x: 31.40%; --w: 14.94%; --t: 42.35%; --n: 53.0%; }
+  .pour li:nth-child(3) { --x: 50.00%; --w: 15.71%; --t: 42.78%; --n: 56.2%; }
+  .pour li:nth-child(4) { --x: 68.60%; --w: 14.94%; --t: 42.35%; --n: 53.0%; }
+  .pour li:nth-child(5) { --x: 86.40%; --w: 14.32%; --t: 39.79%; --n: 48.7%; }
+  .pour li { position: absolute; left: calc(var(--x) - var(--w) / 2); width: var(--w); top: var(--t); bottom: 0; }
+  .pour a { position: absolute; inset: 0; color: #f5eee7; text-decoration: none; }
+  .pour strong { position: absolute; inset-inline: 5%; top: var(--n); translate: 0 -50%; font: 700 clamp(17px, calc(var(--pic) * .0182), 30px)/1.12 var(--body); font-stretch: 108%; text-align: center; text-wrap: balance; color: #29160a; }
+  .pour span { position: absolute; inset-inline: -9%; top: 100%; font-size: 16px; line-height: 1.35; text-align: center; text-wrap: balance; margin-top: -10px; }
+  html:not([lang=en]) & .scene { padding-bottom: 60px; }
+  .pour i { position: absolute; inset: -8% -12% 4%; background: radial-gradient(closest-side, #0f0b09 62%, transparent); opacity: 0; transition: opacity .3s; }
+  .pour .more { display: block; width: 1.16em; height: 1.16em; margin: .28em auto 0; transition: background .2s, color .2s, transform .25s; }
+  @media (hover: hover) { .pour ul:has(a:hover) a:not(:hover) i { opacity: .58; } .pour a:hover .more { background: #29160a; border-color: #29160a; color: #f3dcb4; } }
+  .pour a:focus-visible .more { background: #29160a; border-color: #29160a; color: #f3dcb4; }
   /* how much: from one packet to a full load, in one line under the crops */
   .fromto { grid-template-columns: .9fr .9fr .9fr 1.25fr; align-items: center; margin-top: clamp(2px, .6cqi, 10px); }
   .fromto a { display: grid; grid-template-columns: auto minmax(0, 1fr); align-items: center; column-gap: 16px; }
   .fromto span { grid-row: 1 / 3; height: clamp(80px, calc(var(--fit) * .115), 116px); margin: 0; }
   .fromto strong { align-self: end; font-size: 19px; } .fromto small { align-self: start; font-size: 16px; }
   @container page (max-width: 900px) {
-    .hero:not(.item) .words { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+    .hero:not(.item) .words { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; gap: 14px; } .hero:not(.item) h1 { grid-row: auto; }
     .hero:not(.item) h1 { font-size: calc(clamp(34px, 5.1cqi, 48px) * var(--sz, 1)); }
-    .bed .wide { display: none; }
-    .bed .tall { display: block; position: absolute; inset: -1.8cqi calc(-1 * clamp(20px, 5cqi, 80px)) -1.8cqi 46%; }
-    .bed .tall img { width: 100%; height: 100%; object-fit: cover; object-position: 0 50%; }
-    .bed ul { position: relative; grid-template-columns: minmax(0, 1fr); grid-auto-rows: 16cqi; }
-    .bed a { justify-content: center; width: 46%; padding: 0; position: relative; } .bed a::after { content: ""; position: absolute; inset: 0 -160% 0 0; }
-    .bed i { display: none; } .bed strong { font-size: 24px; } .bed span { min-height: 0; }
+    .scene, html:not([lang=en]) & .scene { --pic: min(100cqi, calc(var(--fit) * .66)); margin-top: calc(var(--pic) * -.07); padding-bottom: 0; }
+    .room { aspect-ratio: 1272 / 1156; } .room > .wide { display: none; } .room > .tall { display: block; }
+    .pour li:nth-child(1) { --x: 17.36%; --w: 27.89%; --t: 23.57%; --b: 38.39%; --n: 67.0%; }
+    .pour li:nth-child(2) { --x: 31.70%; --w: 31.96%; --t: 50.73%; --b: 5.68%; --n: 67.0%; }
+    .pour li:nth-child(3) { --x: 50.00%; --w: 27.31%; --t: 22.18%; --b: 40.57%; --n: 67.0%; }
+    .pour li:nth-child(4) { --x: 68.30%; --w: 31.96%; --t: 50.73%; --b: 5.68%; --n: 67.0%; }
+    .pour li:nth-child(5) { --x: 82.64%; --w: 27.89%; --t: 23.57%; --b: 38.39%; --n: 67.0%; }
+    .pour li { bottom: var(--b); }
+    .pour strong { font-size: clamp(14.5px, calc(var(--pic) * .0345), 24px); inset-inline: 3%; } .pour span { display: none; }
     .fromto { grid-template-columns: repeat(4, minmax(0, 1fr)); align-items: end; } .fromto a { display: block; } .fromto span { height: 92px; margin-bottom: 8px; } .fromto strong { font-size: 16px; } .fromto small { font-size: 15px; white-space: normal; }
   }
   .split .stage { margin-right: calc(-1 * clamp(0px, 3cqi, 48px)); }
@@ -158,7 +172,6 @@ html[lang=hi] { --script: "Anek Devanagari"; } html[lang=ta] { --script: "Anek T
     .hero:not(.item) .wrap { gap: 18px; padding-block: 16px 30px; }
     .hero:not(.item) .lead { font-size: 17px; }
     .hero:not(.item) h1 { font-size: calc(clamp(31px, 8.9cqi, 44px) * var(--sz, 1)); }
-    .bed ul { grid-auto-rows: 20.5cqi; } .bed .tall { inset-inline-start: 40%; } .bed strong { font-size: 18.5px; gap: 6px; } html[lang=en] & .bed strong { white-space: nowrap; } .bed a { width: 42%; } .bed span { display: none; }
     .fromto { grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 6px; } .fromto span { height: 66px; } .fromto strong { font-size: 14.5px; } .fromto small { font-size: 13px; white-space: nowrap; }
     .place .photo img { aspect-ratio: 1.6; }
     .crop .words { margin-top: -30px; }
