@@ -477,8 +477,8 @@ html:not([lang=en]) .site {
   --track: 0; --tight: 1.26; --sz: .84;
   line-height: 1.65; overflow-wrap: break-word;
   h1, h2, h3, .brandbig, .next strong, .packrow .big, .panel h3, .order .pay strong { letter-spacing: 0; }
-  h3, .crop dt, .packrow .big, .panel h3, .leaves strong, .arcade strong, .btn { line-height: 1.35; }
-  .leaves span, .arcade span, .fromto a, .tap { line-height: 1.4; }
+  h3, .crop dt, .packrow .big, .panel h3, .bed strong, .arcade strong, .btn { line-height: 1.35; }
+  .bed span, .arcade span, .fromto a, .tap { line-height: 1.4; }
   .brand, .brandbig { line-height: 1; }
   .stock td:nth-child(n+3), .stock .btn, .hero:not(.item) .acts .btn { white-space: normal; }
   .btn { font-size: 16.5px; padding-inline: 20px; }
