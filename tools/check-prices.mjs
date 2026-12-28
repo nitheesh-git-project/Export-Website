@@ -5,6 +5,7 @@ import fs from 'node:fs';
 import { join } from 'node:path';
 const { chromium } = createRequire(import.meta.url)('playwright');
 const root = join(import.meta.dirname, '..', 'dist') + '/', sheet = JSON.parse(fs.readFileSync(join(import.meta.dirname, '..', 'src/prices.json')));
+const seeds = sheet.prices.cardamom.Seeds; // a type with no price is dropped from the basket
 const { small, kg } = sheet.delivery, cost = (halves) => Math.ceil((small + (halves - 1) * (kg - small) / 2) / 5) * 5;
 const rup = (n) => '₹' + n.toLocaleString('en-IN'), slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const bad = [], shots = process.argv[2]; let checks = 0;
@@ -30,10 +31,10 @@ const is = (ok, what) => { checks++; if (!ok) bad.push(what); };
       const text = await p.evaluate(() => document.body.innerText); is(text.includes(sheet.updated), at + 'no date'); is(!/₹60\b|999|Sample price/.test(text), at + 'old text');
       is(await p.evaluate(() => document.documentElement.scrollWidth <= innerWidth), at + 'shop too wide');
       if (shots && ['en', 'ml'].includes(l)) { await p.evaluate(() => { const f = document.querySelector('form[data-buy="cardamom"]'); f.querySelectorAll('[name=variant]')[1].checked = true; f.dispatchEvent(new Event('change', { bubbles: true })); const c = document.querySelector('[name=crop][value=cardamom], [name=crop][value=card]'); if (c) c.click(); f.scrollIntoView({ block: 'center' }); }); await p.waitForTimeout(500); await p.screenshot({ path: `${shots}/${d}-${w}-${l}-shop.png` }); }
-      for (const [b, want] of [[{ 'cashew-splits-100-g': 1 }, cost(1)], [{ 'cashew-splits-250-g': 2 }, cost(2)], [{ 'cashew-splits-1-kg': 1 }, cost(3)], [{ 'cashew-splits-1-kg': 2, 'cardamom-seeds-1-kg': 3 }, cost(5)]]) {
+      for (const [b, want] of [[{ 'cashew-splits-100-g': 1 }, cost(1)], [{ 'cashew-splits-250-g': 2 }, cost(2)], [{ 'cashew-splits-1-kg': 1 }, cost(3)], [{ 'cashew-splits-1-kg': 2, 'cardamom-seeds-1-kg': 3 }, cost(seeds ? 11 : 5)]]) {
         await p.evaluate(([k, v]) => localStorage.setItem(k, v), [d + '-basket', JSON.stringify(b)]); await open('basket');
         const [tot, del, pay] = await p.evaluate(() => ['total', 'delivery', 'pay'].map((x) => document.querySelector(`[data-${x}]`).textContent));
-        const goods = Object.entries(b).reduce((a, [k, n]) => a + (k.startsWith('cashew') ? n * sheet.prices.cashew.Splits[['100-g', '250-g', '1-kg'].findIndex((s) => k.endsWith(s))] : 0), 0);
+        const goods = Object.entries(b).reduce((a, [k, n]) => a + (k.startsWith('cashew') || seeds ? n * (k.startsWith('cashew') ? sheet.prices.cashew.Splits : seeds)[['100-g', '250-g', '1-kg'].findIndex((s) => k.endsWith(s))] : 0), 0);
         is(tot === rup(goods) && del === rup(want) && pay === rup(goods + want), at + [tot, del, pay, goods, want]); }
       if (shots && l === 'en') await p.screenshot({ path: `${shots}/${d}-${w}-basket.png` });
       await p.evaluate((k) => localStorage.removeItem(k), d + '-basket');

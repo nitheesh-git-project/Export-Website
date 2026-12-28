@@ -23,7 +23,7 @@ ON_SITE = {
     'Cardamom, green pods, 8 mm': ('cardamom', 'Whole green pods'),
     'Cardamom seeds': ('cardamom', 'Seeds'),
     'Coffee, roasted beans': ('coffee', 'Roasted beans'),
-    'Filter coffee powder': ('coffee', 'Filter powder'),
+    'Coffee, filter powder': ('coffee', 'Filter powder'),
     'Cashew, whole W320': ('cashew', 'Whole kernels, W320'),
     'Cashew, whole W240': ('cashew', 'Whole kernels, W240'),
     'Cashew, splits': ('cashew', 'Splits'),

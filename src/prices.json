@@ -23,7 +23,11 @@
         275,
         1055
       ],
-      "Whole white pepper": null
+      "Whole white pepper": [
+        160,
+        380,
+        1465
+      ]
     },
     "cardamom": {
       "Whole green pods": [
@@ -31,7 +35,11 @@
         1055,
         4165
       ],
-      "Seeds": null
+      "Seeds": [
+        535,
+        1320,
+        5240
+      ]
     },
     "coffee": {
       "Roasted beans": [
@@ -39,7 +47,11 @@
         255,
         945
       ],
-      "Filter powder": null
+      "Filter powder": [
+        110,
+        250,
+        925
+      ]
     },
     "cashew": {
       "Whole kernels, W320": [
