@@ -12,8 +12,10 @@
   const films = $$('video[data-film]');
   const setFilm = (v, on) => {
     const b = v.parentElement.querySelector('.playpause');
-    if (on) { const p = v.play(); if (p) p.catch(() => {}); } else v.pause();
-    if (b) { b.dataset.on = on ? '1' : ''; b.setAttribute('aria-label', t(on ? 'Pause film' : 'Play film')); }
+    const show = (o) => { if (b) { b.dataset.on = o ? '1' : ''; b.setAttribute('aria-label', t(o ? 'Pause film' : 'Play film')); } };
+    show(on);
+    // a phone may refuse to play on its own (low power mode): then the button offers it
+    if (on) { const p = v.play(); if (p) p.catch(() => { if (v.paused) show(false); }); } else v.pause();
   };
   // Skip the fade-in the first time, so a film never opens on black.
   const load = (v) => { if (!v.src) { v.addEventListener('loadedmetadata', () => { v.currentTime = .6; }, { once: true }); v.src = v.dataset.film + (small.matches ? '-s' : '') + '.mp4'; v.muted = true; } };
@@ -34,6 +36,13 @@
     let auto = !still.matches, seen = false;
     const at = () => Math.max(0, picks.findIndex((r) => r.checked));
     const ready = (v) => { if (still.matches) return; v.preload = 'auto'; load(v); };
+    // Phones load nothing until a film is told to play, so the next one is started unseen and paused again.
+    const warm = (v) => {
+      ready(v);
+      if (v.dataset.warm || v.readyState > 2) return;
+      v.dataset.warm = '1';
+      const p = v.play(); if (p) p.then(() => { if (reel[at()] !== v || !seen) v.pause(); }).catch(() => {});
+    };
     const bar = (v) => { if (v) inside.style.setProperty('--played', Math.min(1, v.currentTime / (v.duration - FADE / 1000)) || 0); };
     const mode = () => { inside.dataset.auto = auto ? '1' : ''; };
     const start = (v) => { ready(v); v.dataset.held = ''; if (seen && !still.matches) setFilm(v, true); };
@@ -43,13 +52,19 @@
       start(reel[to]);
     };
     let last = at(); mode();
+    // the next crop's turn; a film that has not started after 7 seconds is passed over
+    const turn = (from) => {
+      const to = (from + 1) % reel.length;
+      picks[to].checked = true; last = to; change(from, to);
+      setTimeout(() => { if (auto && seen && at() === to && reel[to].readyState < 3 && !reel[to].dataset.held) turn(to); }, 7000);
+    };
     reel.forEach((v, i) => v.addEventListener('timeupdate', () => {
       if (!auto || i !== at() || !v.duration) return;
       bar(v);
       const next = (i + 1) % reel.length;
-      if (v.currentTime > 1.5) ready(reel[next]);
-      // the next film must be ready to play, otherwise this one simply goes round again
-      if (!v.paused && v.currentTime > v.duration - FADE / 1000 && reel[next].readyState > 2) { picks[next].checked = true; last = next; change(i, next); }
+      if (v.currentTime > 1.5) warm(reel[next]);
+      // always move on: on a slow line the next film shows its still picture until it plays
+      if (!v.paused && v.currentTime > v.duration - FADE / 1000) turn(i);
     }));
     const stay = () => { auto = false; mode(); };
     picks.forEach((r, i) => { r.addEventListener('click', stay); r.addEventListener('change', () => { stay(); if (i !== last) { const from = last; last = i; change(from, i); } }); });
