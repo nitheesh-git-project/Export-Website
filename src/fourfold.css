@@ -31,6 +31,9 @@ html[lang=hi] { --script: "Anek Devanagari"; } html[lang=ta] { --script: "Anek T
   .bed strong { display: flex; align-items: center; gap: 9px; font: 600 clamp(19px, 1.72cqi, 27px)/1.15 var(--body); }
   .bed .more { margin: 0; transition: background .2s, color .2s; }
   .bed span { min-height: 54px; margin-top: 5px; font-size: 16px; line-height: 1.35; }
+  /* the Indian languages can need a third line here; every name keeps to one level */
+  @container page (min-width: 900.1px) { html:not([lang=en]) & .bed span { min-height: 68px; } html:not([lang=en]) & .bed .wide { padding-bottom: 116px; } }
+  @container page (900.1px <= width <= 1080px) { .bed span, html:not([lang=en]) & .bed span { min-height: 90px; } .bed .wide, html:not([lang=en]) & .bed .wide { padding-bottom: 134px; } }
   @media (hover: hover) {
     .bed ul:has(a:hover) a:not(:hover) i { opacity: .62; }
     .bed li:first-child i { margin-left: -36px; } .bed li:last-child i { margin-right: -36px; }
