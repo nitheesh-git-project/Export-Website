@@ -1,5 +1,5 @@
 {
-  "updated": "28/12/2026",
+  "updated": "29/12/2026",
   "delivery": {
     "small": 80,
     "kg": 220
@@ -20,8 +20,8 @@
     "black-pepper": {
       "Whole black peppercorns": [
         115,
-        275,
-        1055
+        270,
+        1040
       ],
       "Whole white pepper": [
         160,
@@ -31,43 +31,43 @@
     },
     "cardamom": {
       "Whole green pods": [
-        430,
-        1055,
-        4165
+        420,
+        1025,
+        4060
       ],
       "Seeds": [
-        535,
-        1320,
-        5240
+        550,
+        1350,
+        5360
       ]
     },
     "coffee": {
       "Roasted beans": [
         110,
-        255,
-        945
+        245,
+        910
       ],
       "Filter powder": [
-        110,
-        250,
-        925
+        115,
+        260,
+        970
       ]
     },
     "cashew": {
       "Whole kernels, W320": [
         125,
         295,
-        1130
+        1125
       ],
       "Whole kernels, W240": [
         130,
         305,
-        1180
+        1165
       ],
       "Splits": [
         100,
         235,
-        895
+        885
       ]
     }
   }
