@@ -12,14 +12,18 @@ const emblem = `<svg class="emblem" viewBox="0 0 100 120" width="38" height="45"
 const more = '<svg class="more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.400" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
 const hand = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.900" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 12.500V5.200a1.700 1.700 0 0 1 3.400 0v5.600l5 1c1.500.3 2.300 1.400 2.100 2.900l-.7 4.100A3 3 0 0 1 15.800 21h-3.300a3.500 3.500 0 0 1-2.700-1.300l-4-5c-1.300-1.700.7-3.400 2.200-2.100L9 13.500M5.800 7a5 5 0 0 1 9.800 0"/></svg>';
 // a film of the five crops being poured into open jute sacks. Each sack is a link, with its name on the cotton label sewn on it.
+// The film pours the crops in its own order, so the links follow it and not the order of the shop.
+const poured = ['arecanut', 'black-pepper', 'cardamom', 'coffee', 'cashew'];
 // wide and tall are the sizes of the two pictures: one for laptops, one for tablets and phones
 const pour = (film, wide, tall) => ({ products, pic, media }) => {
   const still = (at, cls = '') => [['wide', wide], ['tall', tall]].map(([k, [w, h]]) => `<div class="${k}${cls}">${pic(`${film}-${k}-${at}.webp`, '', w, h)}</div>`).join('');
-  return `<div class="pour"><p class="tap">${hand}Tap a product to see its details</p><div class="scene"><div class="room">${still('first')}<video muted playsinline preload="none" tabindex="-1" aria-hidden="true" data-wide="${media(`${film}-wide.mp4`)}" data-tall="${media(`${film}-tall.mp4`)}"></video>${still('last', ' last')}<b class="dust"></b><ul>${products.map((p) => `<li><a href="@${p.id}"><i></i><strong>${p.name}${more}</strong><span>${p.summary}</span></a></li>`).join('')}</ul></div></div></div>`;
+  return `<div class="pour"><p class="tap">${hand}Tap a product to see its details</p><div class="scene"><div class="room">${still('first')}<video muted playsinline preload="none" tabindex="-1" aria-hidden="true" data-wide="${media(`${film}-wide.mp4`)}" data-tall="${media(`${film}-tall.mp4`)}"></video>${still('last', ' last')}<b class="dust"></b><ul>${poured.map((id) => products.find((p) => p.id === id)).map((p) => `<li><a href="@${p.id}"><i></i><strong>${p.name}${more}</strong><span>${p.summary}</span></a></li>`).join('')}</ul></div></div></div>`;
 };
 
 export const brands = {
   fourfold: {
+    // the colour that stands behind each packet in the shop
+    behind: { cashew: '#8c2f16', cashewprem: '#eeb02b', cashew240: '#7a3512', cashewcut: '#f3d49a', cashewbit: '#b9551b', areca: '#f6b48c', redareca: '#e9a183', arecacut: '#8a2a15', arecadice: '#f0c3a2', pepper: '#c3d2c4', pepperbold: '#d5e0cc', pepperxb: '#d3b06a', wpepper: '#2c4642', cardamom: '#c6d25c', card7: '#e0e7a8', card6: '#3d6130', cardseed: '#b7c56a', coffee: '#ee9a55', ground: '#5a2119' },
     dir: 'fourfold', name: 'Pooja Traders', pack: 'fourfold', bar: '#0f0b09', counter: true, tag: 'Crops from South India',
     fonts: 'family=Archivo:wdth,wght@100..125,300..700',
     scripts: { hi: 'family=Anek+Devanagari:wdth,wght@100..125,300..700', ta: 'family=Anek+Tamil:wdth,wght@100..125,300..700', kn: 'family=Anek+Kannada:wdth,wght@100..125,300..700', ml: 'family=Anek+Malayalam:wdth,wght@100..125,300..700', te: 'family=Anek+Telugu:wdth,wght@100..125,300..700' },
@@ -31,8 +35,8 @@ export const brands = {
     paths: 'I want to',
     inside: ['Look inside each one', 'We crack every crop open, because the inside tells you the quality.'],
     proof: ['We are new, so check us first', 'We started in 2026 and have no long client list to show you. This is what you get before you pay.'],
-    packing: ['Every crop has its own shape', 'Four crops take a leaf of our mark. Cardamom takes the round space in the middle. Each one has its own colour too, so you can find yours from across the shop.'],
-    colours: ['Whole or cut, you can tell', 'The whole crop wears the deep colour. The split, ground or white version swaps the two colours around.'],
+    packing: ['See the crop before you buy it', 'Every packet has a clear window, cut like a leaf of our mark. The big name and the colour help you find yours from across the shop.'],
+    colours: ['A colour for every type', 'No two packets look the same, so you can pick the right one from the shelf without reading a word.'],
     shop: ['Take one home', 'Sealed packets, sold online. The same crop we sell by the sack.'],
     steps: 'You see your lot before you pay',
     quote: ['Ask for a price', 'Fill in what you know. We reply with a price and a video of the actual lot.'],
@@ -41,19 +45,20 @@ export const brands = {
     place: ({ places, pic }) => `<section class="place"><div class="photo wide-photo">${pic('ph-palm.webp', 'Areca fruit growing on the palm', 1400, 931)}</div><div class="wrap"><h2>Where it grows</h2><div class="three">${places.map(([a, c, t]) => `<div><h3>${a}</h3><p><strong>${c}</strong></p><p>${t}</p></div>`).join('')}</div></div></section>`,
   },
   malnad: {
+    behind: { cashew: '#b5432a', cashewprem: '#e3aa27', cashew240: '#f0d9a0', cashewcut: '#f0c9a0', cashewbit: '#f2dfa8', areca: '#e3aa27', redareca: '#f0c9a0', arecacut: '#5b2413', arecadice: '#eed7a8', pepper: '#f0c9a0', pepperbold: '#ebdcae', pepperxb: '#e3aa27', wpepper: '#123c3a', cardamom: '#dfe8a6', card7: '#f0ebc0', card6: '#2f5423', cardseed: '#c9d873', coffee: '#a9c9bd', ground: '#f0c9a0' },
     dir: 'malnad-coast', name: 'Pooja Traders', pack: 'malnad', bar: '#123c3a', tag: 'From Karnataka and Kerala',
     fonts: 'family=Mukta:wght@400;500;600;700&family=Rozha+One',
     scripts: { ta: 'family=Mukta+Malar:wght@400;500;600;700&family=Noto+Serif+Tamil:wght@700', kn: 'family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Kannada:wght@700', ml: 'family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Noto+Serif+Malayalam:wght@700', te: 'family=Noto+Sans+Telugu:wght@400;500;600;700&family=Noto+Serif+Telugu:wght@700' },
     logo: `${emblem}<span>Pooja <b>Traders</b><small>From Karnataka and Kerala</small></span>`,
     hero: ['Arecanut, pepper, cardamom, coffee and cashew from the hills and the coast', 'Sold wholesale, for export and by the packet, from 100&nbsp;g to full tonnes. Malnad is the hill country of Karnataka. The coast runs from there down to Kerala.'],
     crops: pour('arch', [2418, 1032], [1368, 1538]), under: true,
-    supply: ['What we sell', 'Coffee, cardamom and pepper from the hills, arecanut and cashew from the plains below.'],
+    supply: ['What we sell', 'Coffee, cardamom and pepper from the hills, arecanut from the plains below, and plain cashews.'],
     packs: ['How much you can order', 'For a kitchen shelf or a warehouse floor. The same crop goes into every size.'],
     paths: 'I want to',
     inside: ['Look inside each one', 'We crack every crop open, because the inside tells you the quality.'],
     proof: ['We are new, so check us first', 'We started in 2026 and have no long client list to show you. This is what you get before you pay.'],
-    packing: ['A label that shows where it grew', 'The arch holds the plant itself, with the hills behind it and the water in front. Every crop has its own scene, colour and pattern.'],
-    colours: ['One family, eleven labels', 'The frame stays the same and the scene changes, so the shelf reads as one brand and every crop stands out.'],
+    packing: ['See the crop before you buy it', 'The arch is a clear window, with the plant itself growing on both sides. The cream plate below gives the name, the type and the weight.'],
+    colours: ['One family, nineteen labels', 'The arch stays the same. The plant, the pattern and the colour change, so every type stands out on the shelf.'],
     shop: ['From our shelf to yours', 'Small packets, sold online. Choose a size and we pack it fresh for you.'],
     steps: 'See your lot before you agree a price',
     quote: ['Ask for a price', 'Tell us the crop, the pack and the place. We reply with a price and a video of the actual lot.'],

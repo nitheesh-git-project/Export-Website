@@ -1,6 +1,6 @@
 # Export website
 
-Two complete designs for **Pooja Traders**, selling arecanut, black pepper, cardamom, coffee and cashew, from 100 g packets to trade sacks. Both show the same name. Fourfold and Malnad & Coast are only the names of the two designs, so pick one before launch.
+Two complete designs for **Pooja Traders**, selling cashew, arecanut, black pepper, cardamom and coffee, from 100 g packets to trade sacks. Both show the same name. Fourfold and Malnad & Coast are only the names of the two designs, so pick one before launch.
 
 - **Fourfold**: dark and cinematic
 - **Malnad & Coast**: heritage colours, arches and block print borders
@@ -35,7 +35,7 @@ Open `src/content.mjs`:
 
 ### Prices and delivery
 
-They come from the "Sales" tab of the price sheet and are kept in `src/prices.json`. To bring in the latest ones, download the sheet as an Excel file and run:
+They come from the price sheet and are kept in `src/prices.json`: cashew from the table with an "Our selling price" column, everything else from the "Sales" tab. Each type has its own packet sizes there. To bring in the latest ones, download the sheet as an Excel file and run:
 
 ```
 python3 -I tools/site-prices.py sheet.xlsx
@@ -43,7 +43,7 @@ npm run build
 node tools/check-prices.mjs
 ```
 
-Only the selling prices and delivery charges are copied, never the buying prices, the profit or the sellers. A price that jumps by more than half is held back and listed as KEPT, so a slip in the sheet cannot reach the site. A type without a price shows "Price on request". Delivery is worked out from the weight in the basket (`delivery` in `src/app.js`).
+Only the selling prices and delivery charges are copied, never the buying prices, the profit or the sellers. Types and sizes are matched by name in the `ON_SITE` list at the top of `tools/site-prices.py`. A price that jumps by more than half is held back and listed as KEPT, so a slip in the sheet cannot reach the site. A type without a price shows "Price on request". Delivery is worked out from the weight in the basket (`delivery` in `src/app.js`).
 
 Ask a lawyer or your accountant to read the privacy, delivery and terms pages before launch.
 
@@ -90,6 +90,6 @@ The films, pack labels and close-ups are built from these photos. Swap in photos
 | Areca palm in "Where it grows" | Pexels photo 35536889 (taken in Bangladesh, not your own farm) | Pexels licence |
 | Ripe areca fruit | Pexels photo 37636717 | Pexels licence |
 
-The pictures of red boiled arecanut and green coffee are the same heaps with the colour changed.
+The pictures of red boiled arecanut and green coffee are the same nuts and beans with the colour changed. Diamond cut arecanut and cashew pieces are the same 3D nuts, cut smaller. The four black pepper and three cardamom size pictures show the same crop at different sizes, so swap in photos of your own grades when you have them.
 
 The films are 3D scenes made from these photos, not footage of your own lots.

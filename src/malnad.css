@@ -103,9 +103,7 @@ html[lang=ml] { --script: "Noto Sans Malayalam"; --serif: "Noto Serif Malayalam"
 
   .packs { background: #e3aa27; color: #123c3a; --act: #123c3a; --act-2: #1d5a57; --on-act: #f2f0dc; --focus: #123c3a; }
   .shelf { background: #f2f0dc; color: #123c3a; --act: #a63d1f; --act-2: #8a2f15; --on-act: #fff; --pick: #123c3a; --on-pick: #f2f0dc; --focus: #a63d1f; }
-  .shot { aspect-ratio: 1 / 1.22; border: 5px solid #123c3a; border-bottom-width: 16px; border-radius: 50cqi 50cqi 4px 4px; background: #e3aa27; }
-  .pepper-card .shot { background: #f0c9a0; } .cardamom-card .shot { background: #dfe8a6; } .coffee-card .shot { background: #a9c9bd; } .cashew-card .shot { background: #b5432a; }
-  .areca-card.cut .shot { background: #5b2413; } .pepper-card.cut .shot { background: #123c3a; } .cardamom-card.cut .shot { background: #2f5423; } .coffee-card.cut .shot { background: #f0c9a0; } .cashew-card.cut .shot { background: #e3aa27; }
+  .shot { aspect-ratio: 1 / 1.22; border: 5px solid #123c3a; border-bottom-width: 16px; border-radius: 50cqi 50cqi 4px 4px; background: var(--leaf, #e3aa27); }
   .brand { display: inline-flex; align-items: center; gap: 12px; }
   .emblem { flex: none; color: #e3aa27; }
   .brand b { font-weight: inherit; white-space: nowrap; }
@@ -124,7 +122,7 @@ html[lang=ml] { --script: "Noto Sans Malayalam"; --serif: "Noto Serif Malayalam"
   .open { background: #123c3a; }
   .forms { background: #f2f0dc; color: #123c3a; --act: #a63d1f; --act-2: #8a2f15; --on-act: #fff; --focus: #a63d1f; }
   .kinds li { justify-items: center; text-align: center; }
-  .kinds li:nth-child(2) { --tray: #f0c9a0; } .kinds li:nth-child(3) { --tray: #a9c9bd; } .kinds li:nth-child(4) { --tray: #a63d1f; } .kinds .five li:nth-child(3) { --tray: #c9d873; } .kinds .five li:nth-child(4) { --tray: #a9c9bd; } .kinds .five li:nth-child(5) { --tray: #a63d1f; }
+  .kinds li:nth-child(2) { --tray: #f0c9a0; } .kinds li:nth-child(3) { --tray: #a9c9bd; } .kinds li:nth-child(4) { --tray: #a63d1f; } .kinds .five li:nth-child(1) { --tray: #a63d1f; } .kinds .five li:nth-child(2) { --tray: #e2a928; } .kinds .five li:nth-child(3) { --tray: #f0c9a0; } .kinds .five li:nth-child(4) { --tray: #c9d873; } .kinds .five li:nth-child(5) { --tray: #a9c9bd; }
   .specs, .about-crop { background: #fbfaf0; }
   .photo img { border-radius: 50cqi 50cqi 10px 10px; aspect-ratio: 1 / 1; }
   .basket .fields + .btn { --r: 27px 27px 5px 5px; }

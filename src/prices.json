@@ -1,74 +1,117 @@
 {
-  "updated": "29/12/2026",
+  "updated": "30/12/2026",
   "delivery": {
     "small": 80,
     "kg": 220
   },
   "prices": {
+    "cashew": {
+      "Cashew nuts": {
+        "100 g": 143,
+        "250 g": 344,
+        "500 g": 671,
+        "1 kg": 1326
+      },
+      "Premium cashew nuts": {
+        "100 g": 159,
+        "250 g": 385,
+        "1 kg": 1503
+      },
+      "Jumbo cashew nuts": {
+        "100 g": 188,
+        "200 g": 366,
+        "500 g": 877,
+        "1 kg": 1740
+      },
+      "Splits": {
+        "100 g": 145,
+        "250 g": 350,
+        "1 kg": 1362
+      },
+      "Pieces": {
+        "100 g": 139,
+        "250 g": 332,
+        "500 g": 641,
+        "1 kg": 1266
+      }
+    },
     "arecanut": {
-      "Whole, white chali": [
-        75,
-        170,
-        635
-      ],
-      "Split nuts": [
-        75,
-        165,
-        605
-      ]
+      "Whole, white chali": {
+        "100 g": 75,
+        "250 g": 170,
+        "1 kg": 635
+      },
+      "Split nuts": {
+        "100 g": 75,
+        "250 g": 165,
+        "1 kg": 605
+      },
+      "Red Rashi and Api": {
+        "100 g": 85,
+        "250 g": 200,
+        "1 kg": 745
+      },
+      "Diamond cut chips": {
+        "100 g": 75,
+        "250 g": 165,
+        "1 kg": 620
+      }
     },
     "black-pepper": {
-      "Whole black peppercorns": [
-        115,
-        270,
-        1040
-      ],
-      "Whole white pepper": [
-        160,
-        380,
-        1465
-      ]
+      "Whole black peppercorns": {
+        "100 g": 110,
+        "250 g": 260,
+        "1 kg": 1000
+      },
+      "Black pepper, bold": {
+        "100 g": 115,
+        "250 g": 270,
+        "1 kg": 1040
+      },
+      "Black pepper, extra bold": {
+        "100 g": 120,
+        "250 g": 275,
+        "1 kg": 1060
+      },
+      "Whole white pepper": {
+        "100 g": 160,
+        "250 g": 380,
+        "1 kg": 1465
+      }
     },
     "cardamom": {
-      "Whole green pods": [
-        420,
-        1025,
-        4060
-      ],
-      "Seeds": [
-        550,
-        1350,
-        5360
-      ]
+      "Green pods, 8 mm bold": {
+        "100 g": 420,
+        "250 g": 1025,
+        "1 kg": 4060
+      },
+      "Green pods, 7 mm": {
+        "100 g": 380,
+        "250 g": 935,
+        "1 kg": 3695
+      },
+      "Green pods, 6 mm": {
+        "100 g": 360,
+        "250 g": 880,
+        "1 kg": 3475
+      },
+      "Seeds": {
+        "100 g": 550,
+        "250 g": 1350,
+        "1 kg": 5360
+      }
     },
     "coffee": {
-      "Roasted beans": [
-        110,
-        245,
-        910
-      ],
-      "Filter powder": [
-        115,
-        260,
-        970
-      ]
-    },
-    "cashew": {
-      "Whole kernels, W320": [
-        125,
-        295,
-        1125
-      ],
-      "Whole kernels, W240": [
-        130,
-        305,
-        1165
-      ],
-      "Splits": [
-        100,
-        235,
-        885
-      ]
+      "Roasted beans": {
+        "100 g": 110,
+        "250 g": 245,
+        "1 kg": 910
+      },
+      "Filter powder": {
+        "100 g": 115,
+        "250 g": 260,
+        "1 kg": 970
+      }
     }
   }
 }

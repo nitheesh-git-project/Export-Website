@@ -41,8 +41,8 @@ export const terms = {
   ports: 'New Mangalore and Kochi are the closest ports. We can quote for another one.',
 };
 
-// Prices for 100 g, 250 g and 1 kg, with GST included, come from src/prices.json. tools/site-prices.py fills it from the "Sales" tab of the price sheet.
-// A type with no price there shows "Price on request".
+// Prices, with GST included, come from src/prices.json. tools/site-prices.py fills it from the price sheet. Each type lists its own packet sizes there.
+// A type with no price there shows "Price on request", in these sizes.
 export const sizes = ['100 g', '250 g', '1 kg'];
 
 // name, sizes, smallest order, who it suits, picture
@@ -55,22 +55,72 @@ export const packs = [
 
 export const products = [
   {
+    id: 'cashew', key: 'cashew', name: 'Cashew', origin: '', // no single place: each lot carries its own origin
+    also: 'Plain kernels, whole and split',
+    line: 'A whole kernel has to survive shelling, drying and peeling in one piece. The best ones stay ivory throughout.',
+    summary: 'Whole nuts, splits and pieces', sizing: 'Regular, premium and jumbo', sack: '22.68 kg carton',
+    points: [
+      ['Ivory all the way through', 'No scorching and no dark spots.', 'macro2'],
+      ['Splits with a crisp snap', 'A sign of a properly dried kernel.', 'crack'],
+      ['Whole, unbroken curve', 'Not chipped, and full from end to end.', 'whole'],
+    ],
+    buy: [['Cashew nuts', null, 'cashew'], ['Premium cashew nuts', null, 'cashewprem'], ['Jumbo cashew nuts', null, 'cashew240'], ['Splits', null, 'cashewcut'], ['Pieces', null, 'cashewbit']],
+    types: [
+      ['Cashew nuts and premium nuts', 'Whole kernels, for snacking, sweets and gravies.', 'Packets, bulk packs, cartons', 'cashew'],
+      ['Jumbo cashew nuts', 'The biggest whole kernels we sell, for gifts and snacking.', 'Packets, bulk packs, cartons', 'cashew240'],
+      ['Splits', 'Kernels opened into two halves. The same taste, for cooking and sweets.', 'Packets, bulk packs, cartons', 'cashewcut'],
+      ['Pieces', 'Broken kernels, ready for gravies, baking and sweets.', 'Packets, bulk packs, cartons', 'cashewbit'],
+    ],
+    gradeTitle: 'Which one to choose', gradeHead: ['Type', 'Good for'],
+    grades: [['Cashew nuts', 'Every day: a snack, a payasam, a pulao'], ['Premium cashew nuts', 'Serving to guests'], ['Jumbo cashew nuts', 'Gift boxes and dry fruit trays'], ['Splits', 'Sweets, and frying in ghee'], ['Pieces', 'Gravies, baking and grinding to a paste']],
+    gradeNote: 'Not sure which one you need? Ask for a sample first.',
+    spec: [
+      ['Moisture', '5% or less', 'FSSAI'],
+      ['Broken kernels in whole grades', '5% or less', 'Trade grade'],
+      ['Total defects', '5% or less', 'FSSAI'],
+      ['Surface damage', '2% or less', 'FSSAI'],
+      ['Skin left on', '2% or less', 'FSSAI'],
+      ['Black or brown spots', '0.5% or less', 'FSSAI'],
+      ['Insect damage', '0.5% or less', 'FSSAI'],
+      ['Foreign matter', '0.05% or less', 'FSSAI'],
+      ['Free fatty acid (freshness of the oil)', '1.25% or less in whole kernels, 2% in pieces', 'FSSAI'],
+    ],
+    facts: [
+      ['Plant', 'Anacardium occidentale, a tree'],
+      ['Harvest', 'About February to May'],
+      ['How it is processed', 'Steamed or roasted in the shell, shelled, dried, peeled and graded'],
+      ['Tastes like', 'Mild, sweet and buttery'],
+      ['Used for', 'Snacking, sweets, gravies and bakery'],
+      ['Allergy', 'Cashew is a tree nut. Do not eat it if you have a nut allergy'],
+      ['Best before', '6 months from packing, 12 months in vacuum packs'],
+      ['HS code', '0801 32 (shelled)'],
+      ['GST in India', '5%'],
+      ['Country of origin', 'Written on every lot and pack'],
+    ],
+    check: 'Break one kernel along its natural line. It should snap, not bend, and the two faces should be the same ivory as the outside.',
+    keep: 'Keep it airtight and cool. Once a pack is open, a jar in the fridge keeps the kernels crisp.',
+    grown: 'Cashew trees like the warm, sandy slopes near the sea. Each nut hangs below its fruit and is shelled, dried and peeled before it is graded.',
+    photo: ['cashewr', 'Pale cashew kernels, close up'],
+    farm: 'Raw cashew nuts in the shell, sun-dried, from this season.',
+  },
+  {
     id: 'arecanut', key: 'areca', heap: 'arecamix', name: 'Arecanut', origin: 'Coastal Karnataka and Malnad',
     also: 'Also called betel nut, supari or adike',
     line: 'Cut a good nut and you will see it straight away: white flesh, brown marbling and a sound centre.',
-    summary: 'White chali, red boiled and split nuts', sizing: 'Moti, Shrivardhan, Jamnagar, Jeeni', sack: '65 kg sack',
+    summary: 'White chali, Red Rashi and Api, split nuts and diamond cut chips', sizing: 'Moti, Shrivardhan, Jamnagar, Jeeni', sack: '65 kg sack',
     points: [
       ['White core, clean marbling', 'Pale flesh with sharp brown veins when you cut it.', 'macro2'],
       ['Solid to the centre', 'No hollow middle and no black patches.', 'inside'],
       ['Dehusked and sun-dried', 'A hard, dry nut that keeps in the sack.', 'macro1'],
     ],
-    // sold online: name, prices for each size, pack picture
-    buy: [['Whole, white chali', null, 'areca'], ['Split nuts', null, 'arecacut']],
+    // sold online: name, prices (filled in below), pack picture
+    buy: [['Whole, white chali', null, 'areca'], ['Red Rashi and Api', null, 'redareca'], ['Split nuts', null, 'arecacut'], ['Diamond cut chips', null, 'arecadice']],
     // everything we supply: name, what it is, how it is packed, picture
     types: [
       ['White chali, whole', 'Ripe nuts, dried in the husk and then shelled.', 'Packets, bulk packs, 65 kg sacks', 'areca'],
-      ['Red boiled', 'Tender nuts, husked, boiled and dried until deep red.', 'Bulk packs, 65 kg sacks', 'redareca'],
+      ['Red Rashi and Api', 'Tender nuts, husked, boiled and dried until deep red.', 'Packets, bulk packs, 65 kg sacks', 'redareca'],
       ['Split nuts', 'White chali cut in half, ready to use.', 'Packets, bulk packs', 'arecacut'],
+      ['Diamond cut chips', 'Dried nuts cut into small, even chips.', 'Packets, bulk packs', 'arecadice'],
     ],
     gradeTitle: 'Size grades', gradeHead: ['Grade', 'Width of the nut'],
     grades: [['Moti', '25 mm and over'], ['Shrivardhan', '23 mm to under 25 mm'], ['Jamnagar', '20 mm to under 23 mm'], ['Jeeni', 'Under 20 mm']],
@@ -98,25 +148,26 @@ export const products = [
     keep: 'Keep it dry and off the floor, with air around the sack. Damp is what turns the centre dark.',
     grown: 'Areca palms grow in shaded, watered gardens on the coast and in the Malnad foothills. For white chali the ripe nuts dry in their husk under the sun, then the husk comes off.',
     photo: ['areca', 'Ripe areca fruit gathered on the grass'],
-    farm: 'White chali, red boiled, or ripe fruit in the husk. Dry, and free of mould.',
+    farm: 'White chali, Red Rashi and Api, or ripe fruit in the husk. Dry, and free of mould.',
   },
   {
     id: 'black-pepper', key: 'pepper', name: 'Black pepper', origin: 'Kerala and Coorg',
     also: 'Black and white peppercorns',
     line: 'A peppercorn keeps its aroma in the skin and its heat in the core. Both need slow, thorough drying.',
-    summary: 'Black and white peppercorns', sizing: '500 g/l, 550 g/l and extra bold', sack: '50 kg sack',
+    summary: 'Black, bold, extra bold and white peppercorns', sizing: '500 g/l, 550 g/l and extra bold', sack: '50 kg sack',
     points: [
       ['Aroma under the skin', 'The oils sit in the thin, dark outer layer.', 'heap'],
       ['White pepper inside', 'A ripe berry with its skin taken off.', 'white'],
       ['Dark, even wrinkles', 'A sign the berry was dried slowly and fully.', 'many'],
     ],
-    buy: [['Whole black peppercorns', null, 'pepper'], ['Whole white pepper', null, 'wpepper']],
+    buy: [['Whole black peppercorns', null, 'pepper'], ['Black pepper, bold', null, 'pepperbold'], ['Black pepper, extra bold', null, 'pepperxb'], ['Whole white pepper', null, 'wpepper']],
     types: [
       ['Black, whole', 'Green berries dried in the sun until the skin wrinkles.', 'Packets, bulk packs, 50 kg sacks', 'pepper'],
+      ['Black, bold and extra bold', 'The larger berries, sieved out and packed on their own.', 'Packets, bulk packs, 50 kg sacks', 'pepperxb'],
       ['White, whole', 'Ripe berries with the skin taken off, then dried.', 'Packets, bulk packs, 50 kg sacks', 'wpepper'],
     ],
     gradeTitle: 'Grades', gradeHead: ['Grade', 'What it means'],
-    grades: [['500 g/l, garbled', 'One litre weighs 500 g or more. Cleaned and sieved'], ['550 g/l, garbled', 'Heavier, fuller berries from the same crop'], ['Extra bold', 'The largest berries, above 4.75 mm'], ['White pepper', 'One litre weighs 550 g or more']],
+    grades: [['500 g/l, garbled', 'One litre weighs 500 g or more. Cleaned and sieved'], ['550 g/l, garbled', 'Heavier, fuller berries from the same crop'], ['Bold', 'Large, full berries'], ['Extra bold', 'The largest berries, above 4.75 mm'], ['White pepper', 'One litre weighs 550 g or more']],
     gradeNote: 'Garbled is the trade word for cleaned and sorted. A heavier litre means fuller berries.',
     spec: [
       ['Moisture', '12% or less', 'IS 1798'],
@@ -159,15 +210,15 @@ export const products = [
     id: 'cardamom', key: 'cardamom', name: 'Cardamom', origin: 'Idukki, Wayanad and Coorg',
     also: 'Small green cardamom, also called elaichi',
     line: 'All the smell sits in the seeds. A good pod is green, closed and full, so nothing has escaped.',
-    summary: 'Whole green pods and seeds', sizing: '5 mm, 6 mm and 7 mm sizes', sack: '50 kg lined sack',
+    summary: 'Whole green pods and seeds', sizing: '6 mm, 7 mm and 8 mm sizes', sack: '50 kg lined sack',
     points: [
       ['Green and closed', 'A pod that has not split keeps its smell inside.', 'macro1'],
       ['Dark seeds, packed tight', 'Pale or shrunken seeds were picked too early.', 'crack'],
       ['Full to the tip', 'A heavy, rounded pod. Not flat and not hollow.', 'whole'],
     ],
-    buy: [['Whole green pods', null, 'cardamom'], ['Seeds', null, 'cardseed']],
+    buy: [['Green pods, 8 mm bold', null, 'cardamom'], ['Green pods, 7 mm', null, 'card7'], ['Green pods, 6 mm', null, 'card6'], ['Seeds', null, 'cardseed']],
     types: [
-      ['Whole green pods', 'Picked just before they ripen, then dried slowly to keep the colour.', 'Packets, bulk packs, 50 kg lined sacks', 'cardamom'],
+      ['Whole green pods', 'Picked just before they ripen, then dried slowly to keep the colour. Sorted into 8 mm, 7 mm and 6 mm.', 'Packets, bulk packs, 50 kg lined sacks', 'cardamom'],
       ['Seeds', 'The dark seeds alone, taken out of the pod. For grinding, tea and sweets.', 'Packets, bulk packs', 'cardseed'],
     ],
     gradeTitle: 'Size grades', gradeHead: ['Grade', 'Width of the pod and weight'],
@@ -261,59 +312,11 @@ export const products = [
     photo: ['coffee', 'Roasted coffee beans, close up'],
     farm: 'Arabica or robusta, as parchment, dry cherry or hulled green beans.',
   },
-  {
-    id: 'cashew', key: 'cashew', name: 'Cashew', origin: 'Coastal Karnataka and Kerala',
-    also: 'Plain kernels, whole and split',
-    line: 'A whole kernel has to survive shelling, drying and peeling in one piece. The best ones stay ivory throughout.',
-    summary: 'Whole kernels, splits and pieces', sizing: 'W180, W210, W240, W320, W450', sack: '22.68 kg carton',
-    points: [
-      ['Ivory all the way through', 'No scorching and no dark spots.', 'macro2'],
-      ['Splits with a crisp snap', 'A sign of a properly dried kernel.', 'crack'],
-      ['Whole, unbroken curve', 'Graded by size, from W180 to W450.', 'whole'],
-    ],
-    buy: [['Whole kernels, W320', null, 'cashew'], ['Whole kernels, W240', null, 'cashew240'], ['Splits', null, 'cashewcut']],
-    types: [
-      ['Large whole, W180 to W240', 'The biggest kernels, for gifts and snacking.', 'Packets, bulk packs, cartons', 'cashew240'],
-      ['Everyday whole, W320 and W450', 'The most traded size. Good for everything.', 'Packets, bulk packs, cartons', 'cashew'],
-      ['Splits and pieces', 'The same kernel, broken in shelling. For cooking and sweets.', 'Packets, bulk packs, cartons', 'cashewcut'],
-    ],
-    gradeTitle: 'Size grades', gradeHead: ['Grade', 'Kernels in one pound (454 g)'],
-    grades: [['W180', '170 to 180, the largest'], ['W210', '200 to 210'], ['W240', '220 to 240'], ['W320', '300 to 320'], ['W450', '400 to 450']],
-    gradeNote: 'W stands for white whole. The smaller the number, the bigger the kernel.',
-    spec: [
-      ['Moisture', '5% or less', 'FSSAI'],
-      ['Broken kernels in whole grades', '5% or less', 'Trade grade'],
-      ['Total defects', '5% or less', 'FSSAI'],
-      ['Surface damage', '2% or less', 'FSSAI'],
-      ['Skin left on', '2% or less', 'FSSAI'],
-      ['Black or brown spots', '0.5% or less', 'FSSAI'],
-      ['Insect damage', '0.5% or less', 'FSSAI'],
-      ['Foreign matter', '0.05% or less', 'FSSAI'],
-      ['Free fatty acid (freshness of the oil)', '1.25% or less in whole kernels, 2% in pieces', 'FSSAI'],
-    ],
-    facts: [
-      ['Plant', 'Anacardium occidentale, a tree'],
-      ['Harvest', 'About February to May'],
-      ['How it is processed', 'Steamed or roasted in the shell, shelled, dried, peeled and graded'],
-      ['Tastes like', 'Mild, sweet and buttery'],
-      ['Used for', 'Snacking, sweets, gravies and bakery'],
-      ['Allergy', 'Cashew is a tree nut. Do not eat it if you have a nut allergy'],
-      ['Best before', '6 months from packing, 12 months in vacuum packs'],
-      ['HS code', '0801 32 (shelled)'],
-      ['GST in India', '5%'],
-      ['Country of origin', 'India'],
-    ],
-    check: 'Break one kernel along its natural line. It should snap, not bend, and the two faces should be the same ivory as the outside.',
-    keep: 'Keep it airtight and cool. Once a pack is open, a jar in the fridge keeps the kernels crisp.',
-    grown: 'Cashew trees like the warm, sandy slopes near the sea. Each nut hangs below its fruit and is shelled, dried and peeled before it is graded.',
-    photo: ['cashewr', 'Pale cashew kernels, close up'],
-    farm: 'Raw cashew nuts in the shell, sun-dried, from this season.',
-  },
 ];
 
 // What a buyer can read on every packet, front and back.
 export const onPack = [
-  ['Grade and place on the front', 'You know what is inside and where it grew before you turn it over.'],
+  ['A clear window on the front', 'You see the crop itself, next to its name, type and weight.'],
   ['A test you can do at home', 'The back tells you how to check the crop yourself, in one line.'],
   ['Batch, dates and price', 'A clear panel for the batch number, packing date, best before and MRP.'],
   ['A film of your lot', 'Space for a QR code that opens the closeup film of that batch.'],
@@ -331,7 +334,7 @@ export const steps = [
 
 // who is visiting: what they want, what they get, page
 export const paths = [
-  ['Buy packets for my home', '100 g, 250 g and 1 kg. Order online.', 'shop'],
+  ['Buy packets for my home', '100 g to 1 kg. Order online.', 'shop'],
   ['Stock my shop, cafe or kitchen', 'Bulk packs and sacks at wholesale prices.', 'wholesale'],
   ['Import to my country', 'Grades, papers, ports and HS codes.', 'export'],
   ['Sell under my own brand', 'Our crop in pouches with your label.', 'own-label'],
@@ -353,7 +356,7 @@ export const places = [
 
 export const papers = [
   ['Commercial invoice and packing list', 'For every shipment'],
-  ['Certificate of origin', 'Shows the goods are from India'],
+  ['Certificate of origin', 'Shows which country the goods come from'],
   ['Phytosanitary certificate', 'Plant health check, issued by the Indian government'],
   ['Lab test report', 'For your lot, against the limits you agree'],
   ['Fumigation certificate', 'If your country asks for it'],
@@ -418,5 +421,5 @@ export const policies = {
 // puts the sheet's prices into the products
 for (const p of products) for (const v of p.buy) {
   if (!(v[0] in (sheet.prices[p.id] || {}))) throw Error(`No line in src/prices.json for ${p.id}, ${v[0]}`);
-  v[1] = sheet.prices[p.id][v[0]] || [null, null, null];
+  v[1] = sheet.prices[p.id][v[0]] || Object.fromEntries(sizes.map((s) => [s, null]));
 }

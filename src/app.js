@@ -113,7 +113,7 @@
   const count = () => Object.values(basket).reduce((a, b) => a + b, 0);
   const total = () => Object.entries(basket).reduce((a, [id, n]) => a + n * shop.items[id].price, 0);
   // Couriers charge by the half kilo, box included (about a tenth more). One half kilo costs "small". Three, which is a 1 kg packet in its box, cost "kg".
-  const grams = { '100 g': 100, '250 g': 250, '1 kg': 1000 };
+  const grams = { '100 g': 100, '200 g': 200, '250 g': 250, '500 g': 500, '1 kg': 1000 };
   const delivery = () => {
     const halves = Math.ceil(Object.entries(basket).reduce((a, [id, n]) => a + n * grams[shop.items[id].size], 0) * 11 / 5000);
     return halves && Math.ceil((shop.delivery.small + (halves - 1) * (shop.delivery.kg - shop.delivery.small) / 2) / 5) * 5;
@@ -125,14 +125,21 @@
   const say = (text) => { $('p', toast).textContent = text; toast.hidden = false; clearTimeout(timer); timer = setTimeout(() => { toast.hidden = true; }, 5000); };
 
   $$('form[data-buy]').forEach((f) => {
+    const item = (size) => shop.items[[f.dataset.buy, f.elements.variant.value, size].join('-')];
     const id = () => [f.dataset.buy, f.elements.variant.value, f.elements.size.value].join('-');
+    const weigh = (s) => grams[s.value.replace('-', ' ')];
     const shot = $('.shot img, img.pack', f.closest('article, section'));
     const show = () => {
+      // some types do not come in every size: hide those, and move to the nearest one
+      const all = $$('[name=size]', f), now = all.find((s) => s.checked);
+      all.forEach((s) => { s.closest('label').hidden = !item(s.value); });
+      if (!item(now.value)) all.filter((s) => item(s.value)).sort((a, b) => Math.abs(weigh(a) - weigh(now)) - Math.abs(weigh(b) - weigh(now)))[0].checked = true;
       const { price } = shop.items[id()], out = $('[data-price]', f);
       out.textContent = price ? rupees(price) : t('Price on request'); out.classList.toggle('noprice', !price);
       $('[type=submit]', f).hidden = !price; $('[data-ask]', f).hidden = !!price;
-      $$('[data-for]', f).forEach((n) => { const p = shop.items[[f.dataset.buy, f.elements.variant.value, n.dataset.for].join('-')].price; n.textContent = p ? rupees(p) : ''; });
-      const src = $('[name=variant]:checked', f).dataset.pack; if (shot && shot.getAttribute('src') !== src) shot.src = src; };
+      $$('[data-for]', f).forEach((n) => { const p = item(n.dataset.for)?.price; n.textContent = p ? rupees(p) : ''; });
+      const { pack, leaf } = $('[name=variant]:checked', f).dataset; if (shot && shot.getAttribute('src') !== pack) shot.src = pack;
+      shot?.closest('.shot')?.style.setProperty('--leaf', leaf); };
     f.addEventListener('change', show); show();
     f.addEventListener('submit', (e) => {
       e.preventDefault(); const it = shop.items[id()]; if (!it.price) return;

@@ -95,13 +95,11 @@ html[lang=hi] { --script: "Anek Devanagari"; } html[lang=ta] { --script: "Anek T
   .ask { background: #ef4b32; color: #150a07; --act: #150a07; --act-2: #3a1c14; --on-act: #f5eee7; --pick: #150a07; --on-pick: #f5eee7; --focus: #150a07; }
   .shelf { background: #f5eee7; color: #150a07; --act: #150a07; --act-2: #3a1c14; --on-act: #f5eee7; --pick: #150a07; --on-pick: #f5eee7; --focus: #c02d16; }
   /* each crop stands on its own leaf of the mark */
-  .shot { position: relative; aspect-ratio: 1 / 1.16; padding: 0 0 5%; --leaf: #f6b48c; }
+  .shot { position: relative; aspect-ratio: 1 / 1.16; padding: 0 0 5%; --leaf: #f6b48c; } /* build.mjs sets the colour that suits each packet */
   .shot::before { content: ""; position: absolute; inset: auto 0 0; height: 80%; background: var(--leaf); border-top-left-radius: 100% 100%; }
   .shot img { position: relative; }
-  .pepper-card .shot { --leaf: #c3d2c4; } .pepper-card .shot::before, .coffee-card .shot::before { border-radius: 0 100% 0 0 / 0 100% 0 0; }
-  .cardamom-card .shot { --leaf: #2d4a22; } .cardamom-card .shot::before { inset: auto 4% 0; border-radius: 50%; }
-  .coffee-card .shot { --leaf: #ee9a55; } .cashew-card .shot { --leaf: #8c2f16; }
-  .areca-card.cut .shot { --leaf: #b93a1a; } .pepper-card.cut .shot { --leaf: #20302e; } .cardamom-card.cut .shot { --leaf: #c6d25c; } .coffee-card.cut .shot { --leaf: #5a2119; } .cashew-card.cut .shot { --leaf: #eeb02b; }
+  .pepper-card .shot::before, .coffee-card .shot::before { border-radius: 0 100% 0 0 / 0 100% 0 0; }
+  .cardamom-card .shot::before { inset: auto 4% 0; border-radius: 50%; }
   .family, .turn { background: #f5eee7; color: #150a07; }
   .turn { border-top: 1px solid #150a07; }
   .own { background: #20302e; color: #f7efe4; --act: #c3d2c4; --act-2: #dce7dc; --on-act: #14211f; }
@@ -119,19 +117,13 @@ html[lang=hi] { --script: "Anek Devanagari"; } html[lang=ta] { --script: "Anek T
   .counter .crops input:hover + span { box-shadow: inset 0 -2px #150a07; }
   .counter .crops input:checked + span { box-shadow: inset 0 -5px #150a07; }
   .counter article { display: none; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); margin-top: 28px; }
-  .counter:has([value=areca]:checked) .areca-card, .counter:has([value=pepper]:checked) .pepper-card, .counter:has([value=cardamom]:checked) .cardamom-card, .counter:has([value=coffee]:checked) .coffee-card, .counter:has([value=cashew]:checked) .cashew-card, .counter:not(:has([name=crop]:checked)) .areca-card { display: grid; }
+  .counter:has([value=areca]:checked) .areca-card, .counter:has([value=pepper]:checked) .pepper-card, .counter:has([value=cardamom]:checked) .cardamom-card, .counter:has([value=coffee]:checked) .coffee-card, .counter:has([value=cashew]:checked) .cashew-card, .counter:not(:has([name=crop]:checked)) .cashew-card { display: grid; }
   .counter .shot { aspect-ratio: auto; min-height: clamp(520px, 42cqi, 600px); background: color-mix(in srgb, var(--leaf) 52%, #f5eee7); overflow: clip; }
   .counter .shot::before { inset: auto 0 0 14%; height: 86%; }
   .counter .pepper-card .shot::before, .counter .coffee-card .shot::before { inset: auto 14% 0 0; }
   .counter .shot img { width: clamp(260px, 27cqi, 380px); }
   /* light packs stand on the deep colour of the pair, dark packs on the light one */
-  .counter .cashew-card .shot { --leaf: #a23c1d; background: #8c2f16; }
-  .counter .cardamom-card .shot { --leaf: #3d6130; background: #2d4a22; } .counter .cardamom-card .shot::before { inset: auto 7% -14%; height: 104%; }
-  .counter .cardamom-card:has([data-cut]:checked) .shot { --leaf: #c6d25c; background: #dfe69d; }
-  .counter .areca-card:has([data-cut]:checked) .shot { --leaf: #cc4a26; background: #b93a1a; }
-  .counter .pepper-card:has([data-cut]:checked) .shot { --leaf: #304845; background: #20302e; }
-  .counter .coffee-card:has([data-cut]:checked) .shot { --leaf: #733022; background: #5a2119; }
-  .counter .cashew-card:has([data-cut]:checked) .shot { --leaf: #eeb02b; background: #f6d078; }
+  .counter .cardamom-card .shot::before { inset: auto 7% -14%; height: 104%; }
   .panel { display: flex; flex-direction: column; padding-left: clamp(24px, 5cqi, 76px); }
   .panel h3 { font: 300 calc(clamp(34px, 3.6cqi, 56px) * var(--sz, 1))/1.05 var(--body); font-stretch: 116%; letter-spacing: -.03em; }
   .panel > p { margin-top: 10px; font-size: 18px; }
@@ -142,9 +134,9 @@ html[lang=hi] { --script: "Anek Devanagari"; } html[lang=ta] { --script: "Anek T
   .types input:hover + span::before { background: #d8cabd; }
   .types input:checked + span { font-weight: 600; }
   .types input:checked + span::before { background: #150a07; box-shadow: inset 0 0 0 3px #f5eee7; }
-  .sizes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 2px solid #150a07; }
-  .sizes label + label { border-left: 2px solid #150a07; }
-  .sizes span { display: grid; gap: 2px; padding: 13px 16px 14px; font: 600 19px/1.25 var(--body); transition: background .15s, color .15s; }
+  .sizes { display: flex; flex-wrap: wrap; gap: 2px; border: 2px solid #150a07; background: #150a07; }
+  .sizes label { flex: 1 1 0; min-width: 0; background: #f5eee7; }
+  .sizes span { display: grid; gap: 2px; height: 100%; padding: 13px 16px 14px; font: 600 19px/1.25 var(--body); transition: background .15s, color .15s; }
   .sizes small { font: 400 17px/1.3 var(--body); }
   .sizes input:hover + span { background: #e6dacd; }
   .sizes input:checked + span { background: #150a07; color: #f5eee7; }
