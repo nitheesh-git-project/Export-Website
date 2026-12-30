@@ -1,0 +1,203 @@
+diff --git a/README.md b/README.md
+index 9291ab6..8db7f96 100644
+--- a/README.md
++++ b/README.md
+@@ -74,7 +74,7 @@ The brand names, headlines and colours are in `src/brands.mjs`, `src/fourfold.cs
+ 
+ ## Photo sources
+ 
+-The films, close-ups and heaps are built from these photos. Swap in photos of your own goods when you have them.
++The product pictures, packs, films and close-ups are built from these photos. Swap in photos of your own goods when you have them.
+ 
+ **On the packs**
+ 
+@@ -91,7 +91,24 @@ The films, close-ups and heaps are built from these photos. Swap in photos of yo
+ | The pouches and the 10 kg bag | Pexels photos 12024976, 12039675 and 12024938 | Pexels licence |
+ | The plants behind the crop | Köhler's Medizinal-Pflanzen (1887), http://www.biolib.de/koehler/index.html, and Wellcome Collection works zrx57cbu, acwt9ee4, hj7uq7xq and ttc8nwhe | Out of copyright |
+ 
+-**In the films, close-ups and heaps**
++**In the pictures of each type** (`media/heap-*.webp`, used on the product pages, the home page table, the farmers page and the product list)
++
++| Used for | Source | Terms |
++| --- | --- | --- |
++| Cashew nuts, premium and jumbo | Pexels photo 36631827 | Pexels licence |
++| Cashew splits | Pexels photo 4663476 | Pexels licence |
++| Cashew pieces | The nuts from Pexels photo 36631827, broken up by computer | Pexels licence |
++| Arecanut, all types | The same arecanut photos as on the packs | See the table above. Keep the credit on the "Terms of sale" page |
++| Black pepper, whole | Pexels photo 5442775 | Pexels licence |
++| Black pepper, bold and extra bold | Pexels photo 8559086 | Pexels licence |
++| White pepper | Pexels photo 5442775 | Pexels licence |
++| Cardamom pods | WordPress Photo Directory 8669274741 | CC0 |
++| Cardamom seeds | Pexels photo 19986442 | Pexels licence |
++| Green coffee | Pexels photo 4815900 | Pexels licence |
++| Roasted coffee | WordPress Photo Directory 766958710a | CC0 |
++| Filter powder | Pexels photo 4302269 | Pexels licence |
++
++**In the films and close-ups**
+ 
+ | Used for | Source | Terms |
+ | --- | --- | --- |
+@@ -107,6 +124,6 @@ The films, close-ups and heaps are built from these photos. Swap in photos of yo
+ | Areca palm in "Where it grows" | Pexels photo 35536889 (taken in Bangladesh, not your own farm) | Pexels licence |
+ | Ripe areca fruit | Pexels photo 37636717 | Pexels licence |
+ 
+-The pictures of red boiled arecanut and green coffee are the same nuts and beans with the colour changed. Diamond cut arecanut and cashew pieces are the same 3D nuts, cut smaller. The four black pepper and three cardamom size pictures show the same crop at different sizes, so swap in photos of your own grades when you have them.
++The arecanut, cardamom seed and cashew piece pictures are real nuts and seeds cut out of these photos and arranged in a new pile by computer. Red Rashi is the same nuts with a deeper colour. The others are each one part of one photo, with the colour and light adjusted. The bold and extra bold pepper picture shows a closer view, not a measured grade. Swap in photos of your own grades when you have them.
+ 
+ The films are 3D scenes made from these photos, not footage of your own lots.
+diff --git a/src/base.css b/src/base.css
+index 8719385..0b2f0da 100644
+--- a/src/base.css
++++ b/src/base.css
+@@ -172,7 +172,7 @@ html { -webkit-text-size-adjust: 100%; }
+   .stock td:last-child { padding-right: 0; text-align: right; }
+   .stock tbody a:not(.btn) { display: flex; align-items: center; gap: 20px; text-decoration: none; }
+   .stock tbody a:not(.btn):hover strong { text-decoration: underline; text-underline-offset: 4px; }
+-  .stock img { flex: none; width: 116px; height: 86px; object-fit: contain; }
++  .stock img { flex: none; width: 116px; height: 86px; object-fit: cover; border-radius: var(--pic-r, 0); }
+   .stock strong { font: var(--sub); font-size: 24px; }
+   .stock td:nth-child(n+3) { white-space: nowrap; }
+   .stock td:nth-child(2) { min-width: 200px; }
+@@ -245,9 +245,9 @@ html { -webkit-text-size-adjust: 100%; }
+   /* product pages: types, grades, specification */
+   .kinds ul { margin-top: clamp(24px, 3cqi, 44px); }
+   .kinds li { display: grid; align-content: start; gap: 6px; }
+-  .kinds li img { width: 100%; aspect-ratio: 1.36; object-fit: contain; object-position: 50% 100%; padding: 9% 8% 6%; margin-bottom: 12px; background: var(--tray); border-radius: var(--tray-r, 0); }
++  .kinds li img { width: 100%; aspect-ratio: 1.36; object-fit: cover; margin-bottom: 12px; background: var(--tray); border-radius: var(--tray-r, 0); }
+   .kinds .three:has(li:last-child:nth-child(2)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+-  .kinds .three li:last-child:nth-child(2) img, .kinds .three li:first-child:nth-last-child(2) img { aspect-ratio: 2; padding-block: 4% 3%; }
++  .kinds .three li:last-child:nth-child(2) img, .kinds .three li:first-child:nth-last-child(2) img { aspect-ratio: 1.75; }
+   .kinds .how-packed { font-weight: 600; }
+   .specs .two { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 44px clamp(28px, 6cqi, 96px); }
+   .specs h3 { margin-top: 26px; }
+diff --git a/src/content.mjs b/src/content.mjs
+index 68c0372..edcbacb 100644
+--- a/src/content.mjs
++++ b/src/content.mjs
+@@ -412,7 +412,7 @@ export const policies = {
+     ['Prices', 'Packet prices are in Indian rupees and include GST. Bulk prices are given in a written quote and hold until the date on it.'],
+     ['When an order counts', 'Your order is accepted when we confirm it. Until then nobody owes anything.'],
+     ['Pictures and films', 'The films are computer-made. The packs are our designs, shown with photos of the crops. Crops are natural and vary, so each bulk lot is filmed for you.'],
+-    ['Photo credits', 'Arecanut on the packs: <a href="https://data.mendeley.com/datasets/4643p2z67z/2" target="_blank" rel="noopener">Grade-Areca</a> by Praveen Naik and Bhawana Rudra (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>) and <a href="https://commons.wikimedia.org/wiki/File:Betel_nuts3.jpg" target="_blank" rel="noopener">Betel nuts</a> by Henryk Kotowski (<a href="https://creativecommons.org/licenses/by/2.5/" target="_blank" rel="noopener">CC BY 2.5</a>), and a cut nut by K.E. Clancy, USDA. We cut the nuts out and arranged them again. The other photos are free to use, and the plant drawings are from old botany books.'],
++    ['Photo credits', 'Arecanut pictures: <a href="https://data.mendeley.com/datasets/4643p2z67z/2" target="_blank" rel="noopener">Grade-Areca</a> by Praveen Naik and Bhawana Rudra (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>) and <a href="https://commons.wikimedia.org/wiki/File:Betel_nuts3.jpg" target="_blank" rel="noopener">Betel nuts</a> by Henryk Kotowski (<a href="https://creativecommons.org/licenses/by/2.5/" target="_blank" rel="noopener">CC BY 2.5</a>), and a cut nut by K.E. Clancy, USDA. We cut the nuts out and arranged them again. The other photos are free to use, and the plant drawings are from old botany books.'],
+     ['Weight', 'The net weight is printed on every pack.'],
+     ['Arecanut', 'Sold to adults only. Chewing it is harmful to health. The buyer must check that it is allowed in their country.'],
+     ['Problems', 'Write to us first and we will try to put it right. Indian law applies to every sale.'],
+diff --git a/src/lang/hi.json b/src/lang/hi.json
+index 32c5af6..1814ec4 100644
+--- a/src/lang/hi.json
++++ b/src/lang/hi.json
+@@ -920,5 +920,5 @@
+  "The packs are shown as designs, before printing. <0>Photo credits</0>": "ये पैक छपाई से पहले के डिज़ाइन हैं। <0>तस्वीरों का श्रेय</0>",
+  "Photo credits": "तस्वीरों का श्रेय",
+  "The films are computer-made. The packs are our designs, shown with photos of the crops. Crops are natural and vary, so each bulk lot is filmed for you.": "वीडियो कंप्यूटर से बनाए गए हैं। पैक हमारे अपने डिज़ाइन हैं, जिन पर फ़सलों की तस्वीरें हैं। फ़सल कुदरती है और थोड़ी अलग हो सकती है, इसलिए हर थोक लॉट आपके लिए फ़िल्माया जाता है।",
+- "Arecanut on the packs: <0>Grade-Areca</0> by Praveen Naik and Bhawana Rudra (<1>CC BY 4.0</1>) and <2>Betel nuts</2> by Henryk Kotowski (<3>CC BY 2.5</3>), and a cut nut by K.E. Clancy, USDA. We cut the nuts out and arranged them again. The other photos are free to use, and the plant drawings are from old botany books.": "पैक पर सुपारी की तस्वीरें: <0>Grade-Areca</0>, Praveen Naik और Bhawana Rudra (<1>CC BY 4.0</1>), और <2>Betel nuts</2>, Henryk Kotowski (<3>CC BY 2.5</3>), और एक कटी सुपारी, K.E. Clancy, USDA। हमने सुपारियों को काटकर अलग किया और फिर से सजाया। बाकी तस्वीरें मुफ़्त इस्तेमाल के लिए हैं, और पौधों के चित्र पुरानी वनस्पति किताबों से हैं।"
++ "Arecanut pictures: <0>Grade-Areca</0> by Praveen Naik and Bhawana Rudra (<1>CC BY 4.0</1>) and <2>Betel nuts</2> by Henryk Kotowski (<3>CC BY 2.5</3>), and a cut nut by K.E. Clancy, USDA. We cut the nuts out and arranged them again. The other photos are free to use, and the plant drawings are from old botany books.": "सुपारी की तस्वीरें: <0>Grade-Areca</0>, Praveen Naik और Bhawana Rudra (<1>CC BY 4.0</1>), और <2>Betel nuts</2>, Henryk Kotowski (<3>CC BY 2.5</3>), और एक कटी सुपारी, K.E. Clancy, USDA। हमने सुपारियों को काटकर अलग किया और फिर से सजाया। बाकी तस्वीरें मुफ़्त इस्तेमाल के लिए हैं, और पौधों के चित्र पुरानी वनस्पति किताबों से हैं।"
+ }
+diff --git a/src/lang/kn.json b/src/lang/kn.json
+index 433df3d..c654475 100644
+--- a/src/lang/kn.json
++++ b/src/lang/kn.json
+@@ -920,5 +920,5 @@
+  "The packs are shown as designs, before printing. <0>Photo credits</0>": "ಇವು ಮುದ್ರಣಕ್ಕೂ ಮೊದಲಿನ ಪ್ಯಾಕ್ ವಿನ್ಯಾಸಗಳು. <0>ಚಿತ್ರಗಳ ಕೃಪೆ</0>",
+  "Photo credits": "ಚಿತ್ರಗಳ ಕೃಪೆ",
+  "The films are computer-made. The packs are our designs, shown with photos of the crops. Crops are natural and vary, so each bulk lot is filmed for you.": "ವಿಡಿಯೋಗಳನ್ನು ಕಂಪ್ಯೂಟರ್‌ನಲ್ಲಿ ಮಾಡಲಾಗಿದೆ. ಪ್ಯಾಕ್‌ಗಳು ನಮ್ಮದೇ ವಿನ್ಯಾಸಗಳು, ಬೆಳೆಗಳ ಚಿತ್ರಗಳೊಂದಿಗೆ ತೋರಿಸಲಾಗಿದೆ. ಬೆಳೆಗಳು ನೈಸರ್ಗಿಕ, ಸ್ವಲ್ಪ ಬದಲಾಗುತ್ತವೆ, ಆದ್ದರಿಂದ ಪ್ರತಿ ಸಗಟು ಲಾಟ್ ಅನ್ನು ನಿಮಗಾಗಿ ಚಿತ್ರೀಕರಿಸುತ್ತೇವೆ.",
+- "Arecanut on the packs: <0>Grade-Areca</0> by Praveen Naik and Bhawana Rudra (<1>CC BY 4.0</1>) and <2>Betel nuts</2> by Henryk Kotowski (<3>CC BY 2.5</3>), and a cut nut by K.E. Clancy, USDA. We cut the nuts out and arranged them again. The other photos are free to use, and the plant drawings are from old botany books.": "ಪ್ಯಾಕ್‌ಗಳ ಮೇಲಿನ ಅಡಿಕೆ ಚಿತ್ರಗಳು: <0>Grade-Areca</0>, Praveen Naik ಮತ್ತು Bhawana Rudra (<1>CC BY 4.0</1>), ಹಾಗೂ <2>Betel nuts</2>, Henryk Kotowski (<3>CC BY 2.5</3>), ಒಂದು ಕತ್ತರಿಸಿದ ಅಡಿಕೆ, K.E. Clancy, USDA. ಚಿತ್ರಗಳಿಂದ ಅಡಿಕೆಗಳನ್ನು ಕತ್ತರಿಸಿ ಮತ್ತೆ ಜೋಡಿಸಿದ್ದೇವೆ. ಉಳಿದ ಚಿತ್ರಗಳು ಉಚಿತವಾಗಿ ಬಳಸಬಹುದಾದವು, ಗಿಡಗಳ ಚಿತ್ರಗಳು ಹಳೆಯ ಸಸ್ಯಶಾಸ್ತ್ರ ಪುಸ್ತಕಗಳಿಂದ ಬಂದಿವೆ."
++ "Arecanut pictures: <0>Grade-Areca</0> by Praveen Naik and Bhawana Rudra (<1>CC BY 4.0</1>) and <2>Betel nuts</2> by Henryk Kotowski (<3>CC BY 2.5</3>), and a cut nut by K.E. Clancy, USDA. We cut the nuts out and arranged them again. The other photos are free to use, and the plant drawings are from old botany books.": "ಅಡಿಕೆ ಚಿತ್ರಗಳು: <0>Grade-Areca</0>, Praveen Naik ಮತ್ತು Bhawana Rudra (<1>CC BY 4.0</1>), ಹಾಗೂ <2>Betel nuts</2>, Henryk Kotowski (<3>CC BY 2.5</3>), ಒಂದು ಕತ್ತರಿಸಿದ ಅಡಿಕೆ, K.E. Clancy, USDA. ಚಿತ್ರಗಳಿಂದ ಅಡಿಕೆಗಳನ್ನು ಕತ್ತರಿಸಿ ಮತ್ತೆ ಜೋಡಿಸಿದ್ದೇವೆ. ಉಳಿದ ಚಿತ್ರಗಳು ಉಚಿತವಾಗಿ ಬಳಸಬಹುದಾದವು, ಗಿಡಗಳ ಚಿತ್ರಗಳು ಹಳೆಯ ಸಸ್ಯಶಾಸ್ತ್ರ ಪುಸ್ತಕಗಳಿಂದ ಬಂದಿವೆ."
+ }
+diff --git a/src/lang/ml.json b/src/lang/ml.json
+index 2a76a4a..db0b34d 100644
+--- a/src/lang/ml.json
++++ b/src/lang/ml.json
+@@ -920,5 +920,5 @@
+  "The packs are shown as designs, before printing. <0>Photo credits</0>": "ഇവ അച്ചടിക്കുന്നതിന് മുമ്പുള്ള പായ്ക്ക് ഡിസൈനുകളാണ്. <0>ചിത്രങ്ങൾക്ക് കടപ്പാട്</0>",
+  "Photo credits": "ചിത്രങ്ങൾക്ക് കടപ്പാട്",
+  "The films are computer-made. The packs are our designs, shown with photos of the crops. Crops are natural and vary, so each bulk lot is filmed for you.": "വീഡിയോകൾ കമ്പ്യൂട്ടറിൽ നിർമ്മിച്ചവയാണ്. പായ്ക്കുകൾ ഞങ്ങളുടെ ഡിസൈനുകളാണ്, വിളകളുടെ ചിത്രങ്ങളോടെ കാണിച്ചിരിക്കുന്നു. വിളകൾ പ്രകൃതിദത്തമാണ്, അൽപ്പം വ്യത്യാസമുണ്ടാകും, അതിനാൽ ഓരോ മൊത്ത ലോട്ടും നിങ്ങൾക്കായി ചിത്രീകരിക്കും.",
+- "Arecanut on the packs: <0>Grade-Areca</0> by Praveen Naik and Bhawana Rudra (<1>CC BY 4.0</1>) and <2>Betel nuts</2> by Henryk Kotowski (<3>CC BY 2.5</3>), and a cut nut by K.E. Clancy, USDA. We cut the nuts out and arranged them again. The other photos are free to use, and the plant drawings are from old botany books.": "പായ്ക്കുകളിലെ അടയ്ക്കയുടെ ചിത്രങ്ങൾ: <0>Grade-Areca</0>, Praveen Naik, Bhawana Rudra (<1>CC BY 4.0</1>), <2>Betel nuts</2>, Henryk Kotowski (<3>CC BY 2.5</3>), മുറിച്ച ഒരു അടയ്ക്ക, K.E. Clancy, USDA. ചിത്രങ്ങളിൽ നിന്ന് അടയ്ക്കകൾ മുറിച്ചെടുത്ത് വീണ്ടും അടുക്കിയതാണ്. മറ്റ് ചിത്രങ്ങൾ സൗജന്യമായി ഉപയോഗിക്കാവുന്നവയാണ്, ചെടികളുടെ ചിത്രങ്ങൾ പഴയ സസ്യശാസ്ത്ര പുസ്തകങ്ങളിൽ നിന്നുള്ളതാണ്."
++ "Arecanut pictures: <0>Grade-Areca</0> by Praveen Naik and Bhawana Rudra (<1>CC BY 4.0</1>) and <2>Betel nuts</2> by Henryk Kotowski (<3>CC BY 2.5</3>), and a cut nut by K.E. Clancy, USDA. We cut the nuts out and arranged them again. The other photos are free to use, and the plant drawings are from old botany books.": "അടയ്ക്കയുടെ ചിത്രങ്ങൾ: <0>Grade-Areca</0>, Praveen Naik, Bhawana Rudra (<1>CC BY 4.0</1>), <2>Betel nuts</2>, Henryk Kotowski (<3>CC BY 2.5</3>), മുറിച്ച ഒരു അടയ്ക്ക, K.E. Clancy, USDA. ചിത്രങ്ങളിൽ നിന്ന് അടയ്ക്കകൾ മുറിച്ചെടുത്ത് വീണ്ടും അടുക്കിയതാണ്. മറ്റ് ചിത്രങ്ങൾ സൗജന്യമായി ഉപയോഗിക്കാവുന്നവയാണ്, ചെടികളുടെ ചിത്രങ്ങൾ പഴയ സസ്യശാസ്ത്ര പുസ്തകങ്ങളിൽ നിന്നുള്ളതാണ്."
+ }
+diff --git a/src/lang/ta.json b/src/lang/ta.json
+index 805dfbc..ebfd196 100644
+--- a/src/lang/ta.json
++++ b/src/lang/ta.json
+@@ -920,5 +920,5 @@
+  "The packs are shown as designs, before printing. <0>Photo credits</0>": "இவை அச்சிடும் முன் உள்ள பேக் வடிவமைப்புகள். <0>படங்களுக்கான நன்றி</0>",
+  "Photo credits": "படங்களுக்கான நன்றி",
+  "The films are computer-made. The packs are our designs, shown with photos of the crops. Crops are natural and vary, so each bulk lot is filmed for you.": "வீடியோக்கள் கணினியில் உருவாக்கப்பட்டவை. பேக்குகள் எங்கள் வடிவமைப்புகள், அவற்றில் பொருள்களின் படங்கள் உள்ளன. விளைபொருள்கள் இயற்கையானவை, சற்று மாறுபடும், எனவே ஒவ்வொரு மொத்த லாட்டும் உங்களுக்காகப் படமெடுக்கப்படும்.",
+- "Arecanut on the packs: <0>Grade-Areca</0> by Praveen Naik and Bhawana Rudra (<1>CC BY 4.0</1>) and <2>Betel nuts</2> by Henryk Kotowski (<3>CC BY 2.5</3>), and a cut nut by K.E. Clancy, USDA. We cut the nuts out and arranged them again. The other photos are free to use, and the plant drawings are from old botany books.": "பேக்குகளில் உள்ள பாக்குப் படங்கள்: <0>Grade-Areca</0>, Praveen Naik, Bhawana Rudra (<1>CC BY 4.0</1>), மற்றும் <2>Betel nuts</2>, Henryk Kotowski (<3>CC BY 2.5</3>), ஒரு வெட்டிய பாக்கு, K.E. Clancy, USDA. படங்களிலிருந்து பாக்குகளை வெட்டி எடுத்து மீண்டும் அடுக்கினோம். மற்ற படங்கள் இலவசமாகப் பயன்படுத்தக்கூடியவை, தாவர ஓவியங்கள் பழைய தாவரவியல் புத்தகங்களிலிருந்து எடுத்தவை."
++ "Arecanut pictures: <0>Grade-Areca</0> by Praveen Naik and Bhawana Rudra (<1>CC BY 4.0</1>) and <2>Betel nuts</2> by Henryk Kotowski (<3>CC BY 2.5</3>), and a cut nut by K.E. Clancy, USDA. We cut the nuts out and arranged them again. The other photos are free to use, and the plant drawings are from old botany books.": "பாக்குப் படங்கள்: <0>Grade-Areca</0>, Praveen Naik, Bhawana Rudra (<1>CC BY 4.0</1>), மற்றும் <2>Betel nuts</2>, Henryk Kotowski (<3>CC BY 2.5</3>), ஒரு வெட்டிய பாக்கு, K.E. Clancy, USDA. படங்களிலிருந்து பாக்குகளை வெட்டி எடுத்து மீண்டும் அடுக்கினோம். மற்ற படங்கள் இலவசமாகப் பயன்படுத்தக்கூடியவை, தாவர ஓவியங்கள் பழைய தாவரவியல் புத்தகங்களிலிருந்து எடுத்தவை."
+ }
+diff --git a/src/lang/te.json b/src/lang/te.json
+index 8cc2d4c..9c890a1 100644
+--- a/src/lang/te.json
++++ b/src/lang/te.json
+@@ -920,5 +920,5 @@
+  "The packs are shown as designs, before printing. <0>Photo credits</0>": "ఇవి ముద్రణకు ముందు ఉన్న ప్యాక్ డిజైన్‌లు. <0>చిత్రాల సౌజన్యం</0>",
+  "Photo credits": "చిత్రాల సౌజన్యం",
+  "The films are computer-made. The packs are our designs, shown with photos of the crops. Crops are natural and vary, so each bulk lot is filmed for you.": "వీడియోలను కంప్యూటర్‌తో తయారు చేశాం. ప్యాక్‌లు మా సొంత డిజైన్‌లు, పంటల చిత్రాలతో చూపించాం. పంటలు సహజమైనవి, కొద్దిగా తేడా ఉంటుంది, కాబట్టి ప్రతి హోల్‌సేల్ లాట్‌ను మీ కోసం వీడియో తీస్తాం.",
+- "Arecanut on the packs: <0>Grade-Areca</0> by Praveen Naik and Bhawana Rudra (<1>CC BY 4.0</1>) and <2>Betel nuts</2> by Henryk Kotowski (<3>CC BY 2.5</3>), and a cut nut by K.E. Clancy, USDA. We cut the nuts out and arranged them again. The other photos are free to use, and the plant drawings are from old botany books.": "ప్యాక్‌లపై వక్క చిత్రాలు: <0>Grade-Areca</0>, Praveen Naik, Bhawana Rudra (<1>CC BY 4.0</1>), <2>Betel nuts</2>, Henryk Kotowski (<3>CC BY 2.5</3>), ఒక కోసిన వక్క, K.E. Clancy, USDA. చిత్రాల నుండి వక్కలను కత్తిరించి మళ్లీ అమర్చాం. మిగతా చిత్రాలు ఉచితంగా వాడుకోదగినవి, మొక్కల బొమ్మలు పాత వృక్షశాస్త్ర పుస్తకాల నుండి తీసుకున్నవి."
++ "Arecanut pictures: <0>Grade-Areca</0> by Praveen Naik and Bhawana Rudra (<1>CC BY 4.0</1>) and <2>Betel nuts</2> by Henryk Kotowski (<3>CC BY 2.5</3>), and a cut nut by K.E. Clancy, USDA. We cut the nuts out and arranged them again. The other photos are free to use, and the plant drawings are from old botany books.": "వక్క చిత్రాలు: <0>Grade-Areca</0>, Praveen Naik, Bhawana Rudra (<1>CC BY 4.0</1>), <2>Betel nuts</2>, Henryk Kotowski (<3>CC BY 2.5</3>), ఒక కోసిన వక్క, K.E. Clancy, USDA. చిత్రాల నుండి వక్కలను కత్తిరించి మళ్లీ అమర్చాం. మిగతా చిత్రాలు ఉచితంగా వాడుకోదగినవి, మొక్కల బొమ్మలు పాత వృక్షశాస్త్ర పుస్తకాల నుండి తీసుకున్నవి."
+ }
+diff --git a/src/malnad.css b/src/malnad.css
+index 9481f64..c9b7e13 100644
+--- a/src/malnad.css
++++ b/src/malnad.css
+@@ -9,7 +9,7 @@ html[lang=ml] { --script: "Noto Sans Malayalam"; --serif: "Noto Serif Malayalam"
+   --h1: clamp(36px, 4.7cqi, 78px); --h2: clamp(42px, 5.6cqi, 90px); --pad: clamp(42px, 4.800cqi, 74px); --hair: 2px;
+   --r: 27px 27px 5px 5px; --chip: 8px; --bar: #123c3a; --on-bar: #f2f0dc; --mark: #e3aa27; --focus: #e3aa27;
+   --act: #e3aa27; --act-2: #f2c04a; --on-act: #123c3a; --pick: #f2f0dc; --on-pick: #123c3a;
+-  --tray: #e3aa27; --tray-r: 50cqi 50cqi 8px 8px; --field: #f2f0dc; --on-field: #123c3a; --toast: #f2f0dc; --on-toast: #123c3a;
++  --tray: #e3aa27; --tray-r: 50cqi 50cqi 8px 8px; --pic-r: 43px 43px 5px 5px; --field: #f2f0dc; --on-field: #123c3a; --toast: #f2f0dc; --on-toast: #123c3a;
+   font-size: 18px;
+ 
+   .border { height: 76px; }
+@@ -122,7 +122,6 @@ html[lang=ml] { --script: "Noto Sans Malayalam"; --serif: "Noto Serif Malayalam"
+   .open { background: #123c3a; }
+   .forms { background: #f2f0dc; color: #123c3a; --act: #a63d1f; --act-2: #8a2f15; --on-act: #fff; --focus: #a63d1f; }
+   .kinds li { justify-items: center; text-align: center; }
+-  .kinds li:nth-child(2) { --tray: #f0c9a0; } .kinds li:nth-child(3) { --tray: #a9c9bd; } .kinds li:nth-child(4) { --tray: #a63d1f; } .kinds .five li:nth-child(1) { --tray: #a63d1f; } .kinds .five li:nth-child(2) { --tray: #e2a928; } .kinds .five li:nth-child(3) { --tray: #f0c9a0; } .kinds .five li:nth-child(4) { --tray: #c9d873; } .kinds .five li:nth-child(5) { --tray: #a9c9bd; }
+   .specs, .about-crop { background: #fbfaf0; }
+   .photo img { border-radius: 50cqi 50cqi 10px 10px; aspect-ratio: 1 / 1; }
+   .basket .fields + .btn { --r: 27px 27px 5px 5px; }
+diff --git a/tools/product-list.mjs b/tools/product-list.mjs
+index 7e97d01..f33467a 100644
+--- a/tools/product-list.mjs
++++ b/tools/product-list.mjs
+@@ -12,8 +12,8 @@ const { chromium } = createRequire(import.meta.url)('playwright');
+ 
+ const root = join(dirname(fileURLToPath(import.meta.url)), '..');
+ const look = {
+-  fourfold: { dark: '#0f0b09', light: '#f5eee7', mark: '#ef4b32', tray: '#e8ddd1', head: '300 1em/1 Archivo', stretch: '116%', sub: '600 1em/1.2 Archivo', body: 'Archivo' },
+-  malnad: { dark: '#123c3a', light: '#f2f0dc', mark: '#e3aa27', tray: '#e3aa27', head: '400 1em/1 "Rozha One"', stretch: '100%', sub: '400 1em/1.2 "Rozha One"', body: 'Mukta', size: '10pt/1.3' },
++  fourfold: { dark: '#0f0b09', light: '#f5eee7', mark: '#ef4b32', head: '300 1em/1 Archivo', stretch: '116%', sub: '600 1em/1.2 Archivo', body: 'Archivo' },
++  malnad: { dark: '#123c3a', light: '#f2f0dc', mark: '#e3aa27', head: '400 1em/1 "Rozha One"', stretch: '100%', sub: '400 1em/1.2 "Rozha One"', body: 'Mukta', size: '10pt/1.3' },
+ };
+ const type = { '.webp': 'image/webp', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml' };
+ const table = (head, rows) => `<table><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+@@ -62,7 +62,7 @@ for (const [lang, words] of Object.entries(langs)) for (const b of Object.values
+   await page.setContent(`${base}
+     @page { size: A4; margin: 0; } .page { position: relative; width: 210mm; height: 296.8mm; padding: 14mm 15mm 20mm; overflow: hidden; break-after: page; } .page:last-child { break-after: auto; }
+     .cover { margin: -14mm -15mm 0; padding: 14mm 15mm 0; background: ${k.dark}; color: ${k.light}; } .cover svg { color: ${k.mark}; } .cover h1 { font-size: ${38 * z}pt; margin-top: ${k.size ? 10 : 17}mm; } .cover p { max-width: 118mm; margin-top: 5mm; font-size: 12pt; }
+-    .heaps { display: grid; grid-template-columns: repeat(5, 1fr); align-items: end; gap: 4mm; padding: 6mm 0 5mm; } .heaps img, .crop img { width: 100%; }
++    .heaps { display: grid; grid-template-columns: repeat(5, 1fr); align-items: end; gap: 4mm; padding: 6mm 0 5mm; } .heaps img, .crop img { width: 100%; aspect-ratio: 1.36; object-fit: cover; border-radius: ${b.pack === 'malnad' ? '26mm 26mm 1.2mm 1.2mm' : '0'}; }
+     h2 { font-size: ${21 * z}pt; margin: ${k.size ? 4.5 : 7}mm 0 1mm; } h3 { font-size: ${lang === 'en' ? 13 : 11.5}pt; margin: ${lang === 'en' ? 7 : 5}mm 0 0; } table { width: 100%; border-collapse: collapse; margin-top: 2.5mm; } th { text-align: left; font-weight: 500; font-size: 9pt; } th, td { padding: ${k.size ? .85 : 1.4}mm 3mm ${k.size ? .85 : 1.4}mm 0; border-bottom: .6pt solid ${k.dark}; vertical-align: top; } th:last-child, td:last-child { padding-right: 0; } thead tr:has(th:empty) { display: none; }
+     .crop { display: grid; grid-template-columns: 1fr 52mm; align-items: center; margin: -14mm -15mm 4mm; padding: 9mm 15mm 7mm; background: ${k.dark}; color: ${k.light}; } .crop h1 { font-size: ${34 * z}pt; } .crop p { margin-top: 3mm; font-size: 12pt; }
+     .cols { display: grid; grid-template-columns: 1fr 1.12fr; gap: 9mm; } .cols td, .cols th { font-size: ${lang === 'en' ? '9.6pt' : 'inherit'}; } .fine { margin-top: 2mm; font-size: 9pt; } .warn { margin-top: 7mm; padding: 4mm 5mm; background: #ffd84a; color: #1b1300; font-weight: 500; }
+@@ -71,7 +71,7 @@ for (const [lang, words] of Object.entries(langs)) for (const b of Object.values
+     <h2>${t('What we sell')}</h2>${table(['Crop', 'Types and grades', 'Bulk packs', 'Sack or carton'].map(t), products.map((p) => [`<strong>${t(p.name)}</strong>`, t(`${p.summary}. ${p.sizing}`), t('5, 10 and 25 kg'), t(p.sack)]))}
+     <div class="two"><div><h2>${t('Smallest order')}</h2>${table(['', ''], packs.map(([n, s, m]) => [`<strong>${t(n)}</strong><br>${t(s)}`, t(m)]))}</div><div><h2>${t('Talk to us')}</h2>${table(['', ''], reach)}<p class="fine">${t(`Ask for a price with the crop, grade, quantity and place. We reply ${terms.reply}.`)}</p></div></div><footer><span>${b.name}</span><span>${t(draft ? 'Draft. Terms to be confirmed' : 'Prices by quote')}</span></footer></section>${products.map(sheet).join('')}`, { waitUntil: 'networkidle' });
+   await page.evaluate(() => document.fonts.ready);
+-  // flatten the cut-out pictures on the page colour, so the file stays small enough to send
++  // draw the pictures at the size they print, so the file stays small enough to send
+   await page.evaluate((bg) => Promise.all([...document.images].map((i) => {
+     const c = Object.assign(document.createElement('canvas'), { width: 560, height: Math.round(560 * i.naturalHeight / i.naturalWidth) }), x = c.getContext('2d');
+     x.fillStyle = bg; x.fillRect(0, 0, c.width, c.height); x.drawImage(i, 0, 0, c.width, c.height); i.src = c.toDataURL('image/jpeg', .86); return i.decode();
+@@ -90,7 +90,7 @@ for (const [lang, words] of Object.entries(langs)) for (const b of Object.values
+   await page.setViewportSize({ width: 1200, height: 630 });
+   await page.setContent(`${base}
+     body { width: 1200px; height: 630px; padding: 54px 60px 0; background: ${k.dark}; color: ${k.light}; overflow: hidden; } .logo { font-size: 40px; gap: 18px; } .logo svg { color: ${k.mark}; } .logo small { font-size: 21px; margin-top: 8px; } h1 { font-size: 60px; line-height: 1.08; margin-top: 34px; max-width: 1060px; }
+-    ul { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 34px; } li { display: grid; align-items: center; padding: 14px 14px 30px; height: 300px; background: ${k.tray}; border-radius: ${b.pack === 'malnad' ? '140px 140px 0 0' : '0'}; } li:first-child { border-radius: ${b.pack === 'malnad' ? '140px 140px 0 0' : '120px 0 0 0'}; } li img { width: 100%; }${b.pack === 'malnad' ? '' : ' li:nth-child(1) { background: #a23c1d; } li:nth-child(2) { background: #f6b48c; border-radius: 0 120px 0 0; } li:nth-child(3) { background: #c3d2c4; border-radius: 0 0 120px 0; } li:nth-child(4) { background: #c6d25c; border-radius: 120px; } li:nth-child(5) { background: #ee9a55; border-radius: 0 0 0 120px; }'}${b.pack === 'malnad' ? ' li:nth-child(1) { background: #a63d1f; } li:nth-child(3) { background: #f0c9a0; } li:nth-child(4) { background: #c9d873; } li:nth-child(5) { background: #a9c9bd; }' : ''}
++    ul { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 34px; } li { display: grid; align-items: center; overflow: hidden; height: 300px; border-radius: ${b.pack === 'malnad' ? '140px 140px 0 0' : '0'}; } li:first-child { border-radius: ${b.pack === 'malnad' ? '140px 140px 0 0' : '120px 0 0 0'}; } li img { width: 100%; height: 100%; object-fit: cover; }${b.pack === 'malnad' ? '' : ' li:nth-child(2) { border-radius: 0 120px 0 0; } li:nth-child(3) { border-radius: 0 0 120px 0; } li:nth-child(4) { border-radius: 120px; } li:nth-child(5) { border-radius: 0 0 0 120px; }'}
+   </style><div class="logo">${b.logo}</div><h1>Cashew, arecanut, pepper, cardamom and coffee from South India</h1><ul>${products.map((p) => `<li><img src="/heap-${p.heap || p.key}.webp"></li>`).join('')}</ul>`, { waitUntil: 'networkidle' });
+   await page.evaluate(() => document.fonts.ready);
+   await page.screenshot({ path: join(root, 'media', b.pack + '-share.jpg'), type: 'jpeg', quality: 86 });
