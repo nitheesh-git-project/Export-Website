@@ -1,5 +1,5 @@
 diff --git a/README.md b/README.md
-index 9291ab6..8db7f96 100644
+index 9291ab6..204c952 100644
 --- a/README.md
 +++ b/README.md
 @@ -74,7 +74,7 @@ The brand names, headlines and colours are in `src/brands.mjs`, `src/fourfold.cs
@@ -22,7 +22,7 @@ index 9291ab6..8db7f96 100644
 +| --- | --- | --- |
 +| Cashew nuts, premium and jumbo | Pexels photo 36631827 | Pexels licence |
 +| Cashew splits | Pexels photo 4663476 | Pexels licence |
-+| Cashew pieces | The nuts from Pexels photo 36631827, broken up by computer | Pexels licence |
++| Cashew pieces | The broken nuts from Pexels photo 4663476 | Pexels licence |
 +| Arecanut, all types | The same arecanut photos as on the packs | See the table above. Keep the credit on the "Terms of sale" page |
 +| Black pepper, whole | Pexels photo 5442775 | Pexels licence |
 +| Black pepper, bold and extra bold | Pexels photo 8559086 | Pexels licence |
