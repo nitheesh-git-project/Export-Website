@@ -12,8 +12,8 @@ const { chromium } = createRequire(import.meta.url)('playwright');
 
 const root = join(dirname(fileURLToPath(import.meta.url)), '..');
 const look = {
-  fourfold: { dark: '#0f0b09', light: '#f5eee7', mark: '#ef4b32', tray: '#e8ddd1', head: '300 1em/1 Archivo', stretch: '116%', sub: '600 1em/1.2 Archivo', body: 'Archivo' },
-  malnad: { dark: '#123c3a', light: '#f2f0dc', mark: '#e3aa27', tray: '#e3aa27', head: '400 1em/1 "Rozha One"', stretch: '100%', sub: '400 1em/1.2 "Rozha One"', body: 'Mukta', size: '10pt/1.3' },
+  fourfold: { dark: '#0f0b09', light: '#f5eee7', mark: '#ef4b32', head: '300 1em/1 Archivo', stretch: '116%', sub: '600 1em/1.2 Archivo', body: 'Archivo' },
+  malnad: { dark: '#123c3a', light: '#f2f0dc', mark: '#e3aa27', head: '400 1em/1 "Rozha One"', stretch: '100%', sub: '400 1em/1.2 "Rozha One"', body: 'Mukta', size: '10pt/1.3' },
 };
 const type = { '.webp': 'image/webp', '.jpg': 'image/jpeg', '.svg': 'image/svg+xml' };
 const table = (head, rows) => `<table><thead><tr>${head.map((h) => `<th>${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c) => `<td>${c}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
@@ -62,7 +62,7 @@ for (const [lang, words] of Object.entries(langs)) for (const b of Object.values
   await page.setContent(`${base}
     @page { size: A4; margin: 0; } .page { position: relative; width: 210mm; height: 296.8mm; padding: 14mm 15mm 20mm; overflow: hidden; break-after: page; } .page:last-child { break-after: auto; }
     .cover { margin: -14mm -15mm 0; padding: 14mm 15mm 0; background: ${k.dark}; color: ${k.light}; } .cover svg { color: ${k.mark}; } .cover h1 { font-size: ${38 * z}pt; margin-top: ${k.size ? 10 : 17}mm; } .cover p { max-width: 118mm; margin-top: 5mm; font-size: 12pt; }
-    .heaps { display: grid; grid-template-columns: repeat(5, 1fr); align-items: end; gap: 4mm; padding: 6mm 0 5mm; } .heaps img, .crop img { width: 100%; }
+    .heaps { display: grid; grid-template-columns: repeat(5, 1fr); align-items: end; gap: 4mm; padding: 6mm 0 5mm; } .heaps img, .crop img { width: 100%; aspect-ratio: 1.36; object-fit: cover; border-radius: ${b.pack === 'malnad' ? '26mm 26mm 1.2mm 1.2mm' : '0'}; }
     h2 { font-size: ${21 * z}pt; margin: ${k.size ? 4.5 : 7}mm 0 1mm; } h3 { font-size: ${lang === 'en' ? 13 : 11.5}pt; margin: ${lang === 'en' ? 7 : 5}mm 0 0; } table { width: 100%; border-collapse: collapse; margin-top: 2.5mm; } th { text-align: left; font-weight: 500; font-size: 9pt; } th, td { padding: ${k.size ? .85 : 1.4}mm 3mm ${k.size ? .85 : 1.4}mm 0; border-bottom: .6pt solid ${k.dark}; vertical-align: top; } th:last-child, td:last-child { padding-right: 0; } thead tr:has(th:empty) { display: none; }
     .crop { display: grid; grid-template-columns: 1fr 52mm; align-items: center; margin: -14mm -15mm 4mm; padding: 9mm 15mm 7mm; background: ${k.dark}; color: ${k.light}; } .crop h1 { font-size: ${34 * z}pt; } .crop p { margin-top: 3mm; font-size: 12pt; }
     .cols { display: grid; grid-template-columns: 1fr 1.12fr; gap: 9mm; } .cols td, .cols th { font-size: ${lang === 'en' ? '9.6pt' : 'inherit'}; } .fine { margin-top: 2mm; font-size: 9pt; } .warn { margin-top: 7mm; padding: 4mm 5mm; background: #ffd84a; color: #1b1300; font-weight: 500; }
@@ -71,7 +71,7 @@ for (const [lang, words] of Object.entries(langs)) for (const b of Object.values
     <h2>${t('What we sell')}</h2>${table(['Crop', 'Types and grades', 'Bulk packs', 'Sack or carton'].map(t), products.map((p) => [`<strong>${t(p.name)}</strong>`, t(`${p.summary}. ${p.sizing}`), t('5, 10 and 25 kg'), t(p.sack)]))}
     <div class="two"><div><h2>${t('Smallest order')}</h2>${table(['', ''], packs.map(([n, s, m]) => [`<strong>${t(n)}</strong><br>${t(s)}`, t(m)]))}</div><div><h2>${t('Talk to us')}</h2>${table(['', ''], reach)}<p class="fine">${t(`Ask for a price with the crop, grade, quantity and place. We reply ${terms.reply}.`)}</p></div></div><footer><span>${b.name}</span><span>${t(draft ? 'Draft. Terms to be confirmed' : 'Prices by quote')}</span></footer></section>${products.map(sheet).join('')}`, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
-  // flatten the cut-out pictures on the page colour, so the file stays small enough to send
+  // draw the pictures at the size they print, so the file stays small enough to send
   await page.evaluate((bg) => Promise.all([...document.images].map((i) => {
     const c = Object.assign(document.createElement('canvas'), { width: 560, height: Math.round(560 * i.naturalHeight / i.naturalWidth) }), x = c.getContext('2d');
     x.fillStyle = bg; x.fillRect(0, 0, c.width, c.height); x.drawImage(i, 0, 0, c.width, c.height); i.src = c.toDataURL('image/jpeg', .86); return i.decode();
@@ -90,7 +90,7 @@ for (const [lang, words] of Object.entries(langs)) for (const b of Object.values
   await page.setViewportSize({ width: 1200, height: 630 });
   await page.setContent(`${base}
     body { width: 1200px; height: 630px; padding: 54px 60px 0; background: ${k.dark}; color: ${k.light}; overflow: hidden; } .logo { font-size: 40px; gap: 18px; } .logo svg { color: ${k.mark}; } .logo small { font-size: 21px; margin-top: 8px; } h1 { font-size: 60px; line-height: 1.08; margin-top: 34px; max-width: 1060px; }
-    ul { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 34px; } li { display: grid; align-items: center; padding: 14px 14px 30px; height: 300px; background: ${k.tray}; border-radius: ${b.pack === 'malnad' ? '140px 140px 0 0' : '0'}; } li:first-child { border-radius: ${b.pack === 'malnad' ? '140px 140px 0 0' : '120px 0 0 0'}; } li img { width: 100%; }${b.pack === 'malnad' ? '' : ' li:nth-child(1) { background: #a23c1d; } li:nth-child(2) { background: #f6b48c; border-radius: 0 120px 0 0; } li:nth-child(3) { background: #c3d2c4; border-radius: 0 0 120px 0; } li:nth-child(4) { background: #c6d25c; border-radius: 120px; } li:nth-child(5) { background: #ee9a55; border-radius: 0 0 0 120px; }'}${b.pack === 'malnad' ? ' li:nth-child(1) { background: #a63d1f; } li:nth-child(3) { background: #f0c9a0; } li:nth-child(4) { background: #c9d873; } li:nth-child(5) { background: #a9c9bd; }' : ''}
+    ul { display: grid; grid-template-columns: repeat(5, 1fr); gap: 16px; margin-top: 34px; } li { display: grid; align-items: center; overflow: hidden; height: 300px; border-radius: ${b.pack === 'malnad' ? '140px 140px 0 0' : '0'}; } li:first-child { border-radius: ${b.pack === 'malnad' ? '140px 140px 0 0' : '120px 0 0 0'}; } li img { width: 100%; height: 100%; object-fit: cover; }${b.pack === 'malnad' ? '' : ' li:nth-child(2) { border-radius: 0 120px 0 0; } li:nth-child(3) { border-radius: 0 0 120px 0; } li:nth-child(4) { border-radius: 120px; } li:nth-child(5) { border-radius: 0 0 0 120px; }'}
   </style><div class="logo">${b.logo}</div><h1>Cashew, arecanut, pepper, cardamom and coffee from South India</h1><ul>${products.map((p) => `<li><img src="/heap-${p.heap || p.key}.webp"></li>`).join('')}</ul>`, { waitUntil: 'networkidle' });
   await page.evaluate(() => document.fonts.ready);
   await page.screenshot({ path: join(root, 'media', b.pack + '-share.jpg'), type: 'jpeg', quality: 86 });

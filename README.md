@@ -74,7 +74,7 @@ The brand names, headlines and colours are in `src/brands.mjs`, `src/fourfold.cs
 
 ## Photo sources
 
-The films, close-ups and heaps are built from these photos. Swap in photos of your own goods when you have them.
+The product pictures, packs, films and close-ups are built from these photos. Swap in photos of your own goods when you have them.
 
 **On the packs**
 
@@ -91,7 +91,28 @@ The films, close-ups and heaps are built from these photos. Swap in photos of yo
 | The pouches and the 10 kg bag | Pexels photos 12024976, 12039675 and 12024938 | Pexels licence |
 | The plants behind the crop | Köhler's Medizinal-Pflanzen (1887), http://www.biolib.de/koehler/index.html, and Wellcome Collection works zrx57cbu, acwt9ee4, hj7uq7xq and ttc8nwhe | Out of copyright |
 
-**In the films, close-ups and heaps**
+**In the pictures of each type** (`media/heap-*.webp`, used on the product pages, the home page table, the farmers page and the product list)
+
+| Used for | Source | Terms |
+| --- | --- | --- |
+| Cashew nuts, premium and jumbo | Pexels photo 36631827 | Pexels licence |
+| Cashew splits | Pexels photo 4663476 | Pexels licence |
+| Cashew pieces | The broken nuts from Pexels photo 4663476 | Pexels licence |
+| White chali, whole | "Grade-Areca", as on the packs | CC BY 4.0. Keep the credit on the "Terms of sale" page |
+| Red Rashi and Api | "close up of areca nut" by Thamizhpparithi Maari, https://commons.wikimedia.org/wiki/File:%22close_up_of_areca_nut%22.jpg | CC BY-SA 3.0. Keep the credit. The picture stays under the same licence |
+| Arecanut, split nuts | "Grade-Areca", "Betel nuts" by Henryk Kotowski, Pixabay photo 5396845 and the USDA cut nut, as on the packs, and two photos by Tom Incrocci and Claire Cohen, Missouri Botanical Garden, https://www.tropicos.org/ImageFullView.aspx?imageid=100529272 and https://www.tropicos.org/ImageFullView.aspx?imageid=100529271 | See the table above for the first four. Missouri photos: CC BY-SA 3.0. Keep the credit. The picture stays under the same licence |
+| Arecanut, diamond cut chips | Photo of cut arecanut by Tom Incrocci and Claire Cohen, Missouri Botanical Garden, https://www.tropicos.org/ImageFullView.aspx?imageid=100527232 | CC BY-SA 3.0. Keep the credit. The picture stays under the same licence |
+| Arecanut, mixed | Nuts from the white, red and split pictures above | CC BY-SA 3.0. Keep the credit. The picture stays under the same licence |
+| Black pepper, whole | Pexels photo 5442775 | Pexels licence |
+| Black pepper, bold and extra bold | Pexels photo 8559086 | Pexels licence |
+| White pepper | Pexels photo 5442775 | Pexels licence |
+| Cardamom pods | WordPress Photo Directory 8669274741 | CC0 |
+| Cardamom seeds | PxHere photo 898496, https://pxhere.com/en/photo/898496 | CC0 |
+| Green coffee | Pexels photo 4815900 | Pexels licence |
+| Roasted coffee | WordPress Photo Directory 766958710a | CC0 |
+| Filter powder | Pexels photo 4302269 | Pexels licence |
+
+**In the films and close-ups**
 
 | Used for | Source | Terms |
 | --- | --- | --- |
@@ -107,6 +128,6 @@ The films, close-ups and heaps are built from these photos. Swap in photos of yo
 | Areca palm in "Where it grows" | Pexels photo 35536889 (taken in Bangladesh, not your own farm) | Pexels licence |
 | Ripe areca fruit | Pexels photo 37636717 | Pexels licence |
 
-The pictures of red boiled arecanut and green coffee are the same nuts and beans with the colour changed. Diamond cut arecanut and cashew pieces are the same 3D nuts, cut smaller. The four black pepper and three cardamom size pictures show the same crop at different sizes, so swap in photos of your own grades when you have them.
+The white chali, split nut, chip, mixed arecanut and cashew piece pictures are real nuts cut out of these photos and arranged in a new pile by computer. The others, with Red Rashi and the cardamom seeds, are each one part of one photo. The colour and light are adjusted, and the small photos (chips, seeds, some split nuts) are enlarged by computer. The bold and extra bold pepper picture shows a closer view, not a measured grade. Swap in photos of your own grades when you have them.
 
 The films are 3D scenes made from these photos, not footage of your own lots.

@@ -172,7 +172,7 @@ html { -webkit-text-size-adjust: 100%; }
   .stock td:last-child { padding-right: 0; text-align: right; }
   .stock tbody a:not(.btn) { display: flex; align-items: center; gap: 20px; text-decoration: none; }
   .stock tbody a:not(.btn):hover strong { text-decoration: underline; text-underline-offset: 4px; }
-  .stock img { flex: none; width: 116px; height: 86px; object-fit: contain; }
+  .stock img { flex: none; width: 116px; height: 86px; object-fit: cover; border-radius: var(--pic-r, 0); }
   .stock strong { font: var(--sub); font-size: 24px; }
   .stock td:nth-child(n+3) { white-space: nowrap; }
   .stock td:nth-child(2) { min-width: 200px; }
@@ -245,9 +245,9 @@ html { -webkit-text-size-adjust: 100%; }
   /* product pages: types, grades, specification */
   .kinds ul { margin-top: clamp(24px, 3cqi, 44px); }
   .kinds li { display: grid; align-content: start; gap: 6px; }
-  .kinds li img { width: 100%; aspect-ratio: 1.36; object-fit: contain; object-position: 50% 100%; padding: 9% 8% 6%; margin-bottom: 12px; background: var(--tray); border-radius: var(--tray-r, 0); }
+  .kinds li img { width: 100%; aspect-ratio: 1.36; object-fit: cover; margin-bottom: 12px; background: var(--tray); border-radius: var(--tray-r, 0); }
   .kinds .three:has(li:last-child:nth-child(2)) { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .kinds .three li:last-child:nth-child(2) img, .kinds .three li:first-child:nth-last-child(2) img { aspect-ratio: 2; padding-block: 4% 3%; }
+  .kinds .three li:last-child:nth-child(2) img, .kinds .three li:first-child:nth-last-child(2) img { aspect-ratio: 1.75; }
   .kinds .how-packed { font-weight: 600; }
   .specs .two { grid-template-columns: minmax(0, 1fr) minmax(0, 1.35fr); gap: 44px clamp(28px, 6cqi, 96px); }
   .specs h3 { margin-top: 26px; }
