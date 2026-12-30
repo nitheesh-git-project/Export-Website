@@ -47,7 +47,7 @@ export const sizes = ['100 g', '250 g', '1 kg'];
 
 // name, sizes, smallest order, who it suits, picture
 export const packs = [
-  ['Packets', '100 g to 1 kg', '1 packet', 'For homes and shop shelves', 'cashew'],
+  ['Packets', '50 g to 1 kg', '1 packet', 'For homes and shop shelves', 'cashew'],
   ['Bulk packs', '5, 10 and 25 kg', '1 bag', 'For kitchens, cafes and shops', 'bulk'],
   ['Trade sacks', '50 to 65 kg', '1 sack', 'For wholesalers and importers. Cashew comes in 22.68 kg cartons', 'sack'],
   ['Tonnes', '1 tonne and up', 'By quote', 'We confirm in writing how much we can load, and when', 'pile'],
@@ -151,7 +151,7 @@ export const products = [
     farm: 'White chali, Red Rashi and Api, or ripe fruit in the husk. Dry, and free of mould.',
   },
   {
-    id: 'black-pepper', key: 'pepper', name: 'Black pepper', origin: 'Kerala and Coorg',
+    id: 'black-pepper', key: 'pepper', first: '100 g', name: 'Black pepper', origin: 'Kerala and Coorg',
     also: 'Black and white peppercorns',
     line: 'A peppercorn keeps its aroma in the skin and its heat in the core. Both need slow, thorough drying.',
     summary: 'Black, bold, extra bold and white peppercorns', sizing: '500 g/l, 550 g/l and extra bold', sack: '50 kg sack',
@@ -207,7 +207,7 @@ export const products = [
     farm: 'Black pepper, dried until the berries are hard. Garbled or straight from the yard.',
   },
   {
-    id: 'cardamom', key: 'cardamom', name: 'Cardamom', origin: 'Idukki, Wayanad and Coorg',
+    id: 'cardamom', key: 'cardamom', first: '50 g', name: 'Cardamom', origin: 'Idukki, Wayanad and Coorg',
     also: 'Small green cardamom, also called elaichi',
     line: 'All the smell sits in the seeds. A good pod is green, closed and full, so nothing has escaped.',
     summary: 'Whole green pods and seeds', sizing: '6 mm, 7 mm and 8 mm sizes', sack: '50 kg lined sack',
@@ -316,12 +316,12 @@ export const products = [
 
 // What a buyer can read on every packet, front and back.
 export const onPack = [
-  ['A clear window on the front', 'You see the crop itself, next to its name, type and weight.'],
+  ['The crop on the front', 'A big photo of the crop, with its name, type and weight.'],
   ['A test you can do at home', 'The back tells you how to check the crop yourself, in one line.'],
   ['Batch, dates and price', 'A clear panel for the batch number, packing date, best before and MRP.'],
   ['A film of your lot', 'Space for a QR code that opens the closeup film of that batch.'],
-  ['Tear, then zip', 'Notches for a clean first opening and a zip that closes it again.'],
-  ['Stands or hangs', 'A flat base for the shelf and a round hole for the hook.'],
+  ['Open and close again', 'A zip at the top closes the pack again after every use.'],
+  ['Stands on its own', 'A wide base, so it stands up on the shelf.'],
 ];
 
 export const ownLabel = ['Your label, our crop', 'Selling under your own name? We can fill the same pouches, bulk bags and sacks with your design on them. Tell us the crop, the pack size and how many you need.'];
@@ -334,7 +334,7 @@ export const steps = [
 
 // who is visiting: what they want, what they get, page
 export const paths = [
-  ['Buy packets for my home', '100 g to 1 kg. Order online.', 'shop'],
+  ['Buy packets for my home', '50 g to 1 kg. Order online.', 'shop'],
   ['Stock my shop, cafe or kitchen', 'Bulk packs and sacks at wholesale prices.', 'wholesale'],
   ['Import to my country', 'Grades, papers, ports and HS codes.', 'export'],
   ['Sell under my own brand', 'Our crop in pouches with your label.', 'own-label'],
@@ -373,7 +373,7 @@ export const farmSteps = [
 
 // Questions people ask. The first five show on the home page.
 export const faq = [
-  ['Can I order just one packet?', 'Yes. Packets start at 100 g and you can order one. Bulk packs start at one bag and sacks at one sack.', 'Ordering'],
+  ['Can I order just one packet?', 'Yes. Packets start at 50 g and you can order one. Bulk packs start at one bag and sacks at one sack.', 'Ordering'],
   ['How much can you supply?', 'From a single packet to tonnes. We are a new company, so we do not print a monthly figure we cannot back up. Your quote tells you how much we can load and by when.', 'Ordering'],
   ['How do I know the quality is good?', 'You see a closeup video of your own lot, you can order a sample of it, and the limits we pack to are on every product page.', 'Quality'],
   ['Do you export?', 'We are set up to supply buyers abroad once our export registrations are in place. Tell us the crop, the quantity and the port, and we will quote.', 'Export'],
@@ -411,7 +411,8 @@ export const policies = {
   terms: ['Terms of sale', 'The simple rules for buying from us.', [
     ['Prices', 'Packet prices are in Indian rupees and include GST. Bulk prices are given in a written quote and hold until the date on it.'],
     ['When an order counts', 'Your order is accepted when we confirm it. Until then nobody owes anything.'],
-    ['Pictures and films', 'The films and packs on this site are computer-made to show what to look for. Crops are natural and vary, so each bulk lot is filmed for you.'],
+    ['Pictures and films', 'The films are computer-made. The packs are our designs, shown with photos of the crops. Crops are natural and vary, so each bulk lot is filmed for you.'],
+    ['Photo credits', 'Arecanut on the packs: <a href="https://data.mendeley.com/datasets/4643p2z67z/2" target="_blank" rel="noopener">Grade-Areca</a> by Praveen Naik and Bhawana Rudra (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>) and <a href="https://commons.wikimedia.org/wiki/File:Betel_nuts3.jpg" target="_blank" rel="noopener">Betel nuts</a> by Henryk Kotowski (<a href="https://creativecommons.org/licenses/by/2.5/" target="_blank" rel="noopener">CC BY 2.5</a>), and a cut nut by K.E. Clancy, USDA. We cut the nuts out and arranged them again. The other photos are free to use, and the plant drawings are from old botany books.'],
     ['Weight', 'The net weight is printed on every pack.'],
     ['Arecanut', 'Sold to adults only. Chewing it is harmful to health. The buyer must check that it is allowed in their country.'],
     ['Problems', 'Write to us first and we will try to put it right. Indian law applies to every sale.'],

@@ -1,6 +1,6 @@
 # Export website
 
-Two complete designs for **Pooja Traders**, selling cashew, arecanut, black pepper, cardamom and coffee, from 100 g packets to trade sacks. Both show the same name. Fourfold and Malnad & Coast are only the names of the two designs, so pick one before launch.
+Two complete designs for **Pooja Traders**, selling cashew, arecanut, black pepper, cardamom and coffee, from 50 g packets to trade sacks. Both show the same name. Fourfold and Malnad & Coast are only the names of the two designs, so pick one before launch.
 
 - **Fourfold**: dark and cinematic
 - **Malnad & Coast**: heritage colours, arches and block print borders
@@ -66,7 +66,7 @@ The brand names, headlines and colours are in `src/brands.mjs`, `src/fourfold.cs
 
 ## Good to know
 
-- The films and packs are 3D renders and the photos are stock. Swap in your own by replacing the files in `media/` with the same names.
+- The films are 3D renders. The packs are our label designs, printed on photos of real pouches by computer, so they show how a pack will look, not packs you have in stock. The crop photos are stock. Swap in your own by replacing the files in `media/` with the same names.
 - Orders, price requests and farmers' offers open as a ready written WhatsApp message or email. Online payment is not connected yet.
 - The basket is kept in the visitor's own browser.
 - The limits on the product pages come from Indian standards (FSSAI, IS 1798, Agmark, Coffee Board). They are the limits you promise to pack to, so check that your lots meet them.
@@ -74,13 +74,30 @@ The brand names, headlines and colours are in `src/brands.mjs`, `src/fourfold.cs
 
 ## Photo sources
 
-The films, pack labels and close-ups are built from these photos. Swap in photos of your own goods when you have them.
+The films, close-ups and heaps are built from these photos. Swap in photos of your own goods when you have them.
+
+**On the packs**
+
+| Used for | Source | Terms |
+| --- | --- | --- |
+| Arecanut: whole, red and split nuts | "Grade-Areca" by Praveen Naik and Bhawana Rudra, Mendeley Data, version 2, https://data.mendeley.com/datasets/4643p2z67z/2 | CC BY 4.0. The nuts were cut out and arranged again. Keep the credit on the "Terms of sale" page |
+| Arecanut: cut halves | "Betel nuts" by Henryk Kotowski, https://commons.wikimedia.org/wiki/File:Betel_nuts3.jpg | CC BY 2.5. Cut out and arranged again. Keep the credit on the "Terms of sale" page |
+| Arecanut: cut faces | K.E. Clancy, USDA APHIS PPQ, from idtools.org | No terms stated on the page. Credited on the "Terms of sale" page. Confirm before printing or replace |
+| Arecanut: more cut halves | Pixabay photo 5396845 | Pixabay licence |
+| Cashew: whole and jumbo nuts | Pexels photo 36631827 | Pexels licence |
+| Cashew: premium nuts in a bowl | Pexels photo 4499222 | Pexels licence |
+| Cardamom pods | WordPress Photo Directory 8669274741 | CC0 |
+| Other cashew, pepper, cardamom and coffee pictures | Pexels photos 8093533, 13612369, 5442775, 4663476, 6179310, 4301516, 8559086, 10487732, 19986442, 4589124 and 10992757 | Pexels licence |
+| The pouches and the 10 kg bag | Pexels photos 12024976, 12039675 and 12024938 | Pexels licence |
+| The plants behind the crop | Köhler's Medizinal-Pflanzen (1887), http://www.biolib.de/koehler/index.html, and Wellcome Collection works zrx57cbu, acwt9ee4, hj7uq7xq and ttc8nwhe | Out of copyright |
+
+**In the films, close-ups and heaps**
 
 | Used for | Source | Terms |
 | --- | --- | --- |
 | Black and white pepper | Pexels photo 33948998 | Pexels licence |
 | Pepper close-up | Pexels photo 5001423 | Pexels licence |
-| Cardamom pods (film, packs, close-up and page photo) | Pexels photo 10487768 | Pexels licence |
+| Cardamom pods (film, close-up and page photo) | Pexels photo 10487768 | Pexels licence |
 | Cardamom seeds inside the pod | Pexels photo 19986442 | Pexels licence |
 | Coffee bean | Pexels photo 33788268 | Pexels licence |
 | Ground coffee | Pexels photo 5908468 | Pexels licence |

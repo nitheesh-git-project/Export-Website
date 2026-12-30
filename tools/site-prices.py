@@ -15,6 +15,7 @@ import openpyxl
 
 OUT = pathlib.Path(__file__).resolve().parent.parent / 'src' / 'prices.json'
 SIZES = ['100 g', '250 g', '1 kg']
+CARDAMOM = ['50 g', *SIZES]
 # name in the sheet -> crop, type on the site, packet sizes
 ON_SITE = {
     'Cashew Nuts': ('cashew', 'Cashew nuts', ['100 g', '250 g', '500 g', '1 kg']),
@@ -30,10 +31,10 @@ ON_SITE = {
     'Black pepper, bold': ('black-pepper', 'Black pepper, bold', SIZES),
     'Black pepper, extra bold': ('black-pepper', 'Black pepper, extra bold', SIZES),
     'White pepper': ('black-pepper', 'Whole white pepper', SIZES),
-    'Cardamom, green pods, 8 mm': ('cardamom', 'Green pods, 8 mm bold', SIZES),
-    'Cardamom, green pods, 7 mm': ('cardamom', 'Green pods, 7 mm', SIZES),
-    'Cardamom, green pods, 6 mm': ('cardamom', 'Green pods, 6 mm', SIZES),
-    'Cardamom seeds': ('cardamom', 'Seeds', SIZES),
+    'Cardamom, green pods, 8 mm': ('cardamom', 'Green pods, 8 mm bold', CARDAMOM),
+    'Cardamom, green pods, 7 mm': ('cardamom', 'Green pods, 7 mm', CARDAMOM),
+    'Cardamom, green pods, 6 mm': ('cardamom', 'Green pods, 6 mm', CARDAMOM),
+    'Cardamom seeds': ('cardamom', 'Seeds', CARDAMOM),
     'Coffee, roasted beans': ('coffee', 'Roasted beans', SIZES),
     'Coffee, filter powder': ('coffee', 'Filter powder', SIZES),
 }

@@ -12,13 +12,15 @@ const langs = { en: ['English', 'English'], hi: ['हिन्दी', 'Hindi'],
 const words = (c) => { const f = join(root, 'src', 'lang', c + '.json'); return existsSync(f) ? JSON.parse(readFileSync(f, 'utf8')) : {}; };
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
 const PILE = [1240, 755]; // size of the stacked-sacks picture
+const PACK = { packet: [736, 1244], bulk: [650, 1046], sack: [751, 924] }; // sizes of the pack pictures
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const rupees = (n) => '₹' + n.toLocaleString('en-IN');
 const least = (p) => Math.min(...p.buy.flatMap((v) => Object.values(v[1])).filter(Boolean)); // types with no price yet are left out
 // every packet size of a crop, smallest first; a type that does not come in one of them has it hidden
 const grams = (s) => parseFloat(s) * (s.endsWith('kg') ? 1000 : 1);
 const sizesOf = (p) => [...new Set(p.buy.flatMap((v) => Object.keys(v[1])))].sort((a, b) => grams(a) - grams(b));
-const usual = (p) => ('250 g' in p.buy[0][1] ? '250 g' : Object.keys(p.buy[0][1])[1]); // the size that is picked at first
+const usual = (p) => (p.first in p.buy[0][1] ? p.first : '250 g'); // the size that is picked at first: the one printed on the packet
+const packets = (p) => `${sizesOf(p)[0]} to 1 kg`;
 const soft = (s) => (/^\w+ [A-Z]/.test(s) ? s : s[0].toLowerCase() + s.slice(1)); // inside a sentence. Red Rashi keeps its capitals
 const from = (p) => (p.origin ? `From ${p.origin}.` : 'Origin written on each lot.');
 // a note for the owner, shown only while draft is true
@@ -29,7 +31,7 @@ function site(b) {
   const used = new Set();
   const media = (f) => { used.add(f); return 'media/' + f; };
   const pic = (f, alt, w, h, x = '') => `<img src="${media(f)}" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy" decoding="async"${x}>`;
-  const packPic = (k, alt, x) => pic(`${b.pack}-${k}.webp`, alt, 748, 1003, x);
+  const packPic = (k, alt, x) => pic(`${b.pack}-${k}.webp`, alt, ...(PACK[k] || PACK.packet), x);
   const pile = (alt, x) => pic(`${b.pack}-pile.webp`, alt, PILE[0], PILE[1], x);
   const heap = (k, alt = '', x) => pic(`heap-${k}.webp`, alt, 760, 560, x);
   const film = (k, label) => {
@@ -76,7 +78,7 @@ ${sendRow}</form>`;
   // ---------- pieces used on several pages
   const stock = table('stock', ['Crop', 'Types and grades', 'Packets', 'Bulk packs', 'Sacks', 'Next step'], products.map((p) => [
     `<a href="@${p.id}">${heap(p.heap || p.key)}<span><strong>${p.name}</strong><small>${p.origin || 'Origin written on each lot'}</small></span></a>`,
-    `${p.summary}<small>${p.sizing}</small>`, `100 g to 1 kg<small>From ${rupees(least(p))}</small>`, `5, 10 and 25 kg<small>Price by quote</small>`, `${p.sack}<small>Price by quote</small>`,
+    `${p.summary}<small>${p.sizing}</small>`, `${packets(p)}<small>From ${rupees(least(p))}</small>`, `5, 10 and 25 kg<small>Price by quote</small>`, `${p.sack}<small>Price by quote</small>`,
     `<a class="btn line" href="@${p.id}">Full details<span class="sr"> for ${p.name.toLowerCase()}</span></a>`]));
   const packRow = `<div class="packrow">${packs.map(([n, s, min, t, k], i) => `<figure><span class="shelfpic p${i + 1}">${k === 'pile' ? pile('Full jute sacks stacked on a pallet, with one standing in front') : packPic(k, `${b.name} ${n.toLowerCase()}`)}</span><figcaption><h3>${n}</h3><p class="big">${s}</p><p class="min">Smallest order: <strong>${min}</strong></p><p>${t}</p></figcaption></figure>`).join('')}</div>`;
   const wide = (k, alt, w, h) => `<div class="wide">${pic(`${b.pack}-${k}.webp`, alt, w, h)}</div>`;
@@ -109,7 +111,7 @@ ${products.map((p) => `<article class="${p.key}-card"><a class="shot"${shade(p.b
   const view = (p) => `<article class="crop ${p.key}"><div class="split"><div class="words"><h3>${p.name}</h3><p class="lead">${p.line}</p><dl>${p.points.map(([a, t]) => `<div><dt>${a}</dt><dd>${t}</dd></div>`).join('')}</dl><div class="acts">${go(p.id, 'See ' + p.name.toLowerCase())}</div></div><div class="stage">${film(p.key, `${p.name} cracking open, closeup film`)}${packPic(p.key, `${b.name} ${p.name.toLowerCase()} packet`, ' class="pack"')}</div></div></article>`;
   const inside = `<section class="inside"><div class="wrap"><div class="two head"><h2>${b.inside[0]}</h2><p class="lead">${b.inside[1]}</p></div>${cropPicks('look', (p) => `<b>${p.name}</b>`)}<div class="views">${products.map(view).join('')}</div></div></section>`;
   // from one packet to a full load, standing next to the headline
-  const shelfLine = `<ul class="fromto">${[['shop', packPic('cardamom', ''), 'Packets', '100 g to 1 kg'], ['wholesale', packPic('bulk', ''), 'Bulk packs', '5 to 25 kg'], ['wholesale', packPic('sack', ''), 'Sacks', '50 to 65 kg'], ['wholesale', pile(''), 'Full loads', 'By the tonne']].map(([id, img, n, s]) => `<li><a href="@${id}"><span>${img.replace('loading="lazy" ', '')}</span><strong>${n}</strong><small>${s}</small></a></li>`).join('')}</ul>`;
+  const shelfLine = `<ul class="fromto">${[['shop', packPic('cardamom', ''), 'Packets', '50 g to 1 kg'], ['wholesale', packPic('bulk', ''), 'Bulk packs', '5 to 25 kg'], ['wholesale', packPic('sack', ''), 'Sacks', '50 to 65 kg'], ['wholesale', pile(''), 'Full loads', 'By the tonne']].map(([id, img, n, s]) => `<li><a href="@${id}"><span>${img.replace('loading="lazy" ', '')}</span><strong>${n}</strong><small>${s}</small></a></li>`).join('')}</ul>`;
   const doors = `<section class="paths"><div class="wrap two"><h2>${b.paths}</h2><ul>${paths.map(([a, t, id]) => `<li><a href="@${id}"><strong>${a}</strong><span>${t}</span><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2.200" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a></li>`).join('')}</ul></div></section>`;
   const checks = `<section class="proof"><div class="wrap"><div class="two head"><h2>${b.proof[0]}</h2><p class="lead">${b.proof[1]}</p></div><dl class="four">${proof.map(([a, t]) => `<div><dt>${a}</dt><dd>${t}</dd></div>`).join('')}</dl><div class="acts">${go('about', 'Who we are', 'line')}</div></div></section>`;
   const questions = `<section class="asked"><div class="wrap two"><div><h2>Quick answers</h2><div class="acts">${go('help', 'All questions', 'line')}</div></div>${ask5(faq.slice(0, 5))}</div></section>`;
@@ -125,7 +127,7 @@ ${doors}${inside}${checks}${b.place({ places, pic })}${questions}${quoteBand()}`
     const say = { whole: 'whole, close up', crack: 'at the moment it splits', inside: 'cut open', macro1: 'surface, very close up', macro2: 'cut face, very close up' };
     return `<section class="hero item crop ${p.key}"><div class="wrap split"><div class="words"><h1>${p.name}</h1><p class="from">${p.also}. ${from(p)}</p><p class="lead">${p.line}</p>${buy(p)}<div class="acts">${go('wholesale', 'Need more? Get a wholesale price', 'line')}</div>${asOf}</div><div class="stage">${film(p.key, `${p.name} cracking open, closeup film`)}${packPic(p.key, `${b.name} ${low} packet`, ' class="pack"')}</div></div></section>
 ${p.warn ? warn(p) : ''}
-<section class="forms kinds"><div class="wrap"><div class="two head"><h2>What you can order</h2><p class="lead">Packets of 100 g to 1 kg, bulk packs of 5, 10 and 25 kg, and a ${p.sack} for trade. Tonnes by quote.</p></div><ul class="${p.types.length > 3 ? 'four' : 'three'}">${p.types.map(([n, t, k, h]) => `<li>${heap(h, `A heap of ${low}: ${soft(n)}`)}<h3>${n}</h3><p>${t}</p><p class="how-packed">${k}</p></li>`).join('')}</ul></div></section>
+<section class="forms kinds"><div class="wrap"><div class="two head"><h2>What you can order</h2><p class="lead">Packets of ${packets(p)}, bulk packs of 5, 10 and 25 kg, and a ${p.sack} for trade. Tonnes by quote.</p></div><ul class="${p.types.length > 3 ? 'four' : 'three'}">${p.types.map(([n, t, k, h]) => `<li>${heap(h, `A heap of ${low}: ${soft(n)}`)}<h3>${n}</h3><p>${t}</p><p class="how-packed">${k}</p></li>`).join('')}</ul></div></section>
 <section class="forms specs"><div class="wrap two"><div><h2>${p.id === 'cashew' ? p.gradeTitle : 'Grades'}</h2>${p.id === 'cashew' || p.gradeTitle === 'Grades' ? '' : `<h3>${p.gradeTitle}</h3>`}${table('spec', p.gradeHead, p.grades)}<p class="fine">${p.gradeNote}</p></div><div><h2>Specification</h2><h3>${p.specTitle || (p.id === 'black-pepper' ? 'Black pepper' : p.name)}</h3>${limits(p.spec)}${p.spec2 ? `<h3>${p.spec2[0]}</h3>${limits(p.spec2[1])}` : ''}<p class="fine">These are the limits we pack to. FSSAI is the food safety authority of India${p.id === 'black-pepper' ? ', and IS 1798 is the Indian Standard for black pepper' : ''}. You get the lab result for your own lot before it leaves.</p></div></div></section>
 <section class="look"><div class="wrap"><h2>Look closer</h2><div class="three">${p.points.map(([a, t, s]) => `<figure>${pic(`${p.key}-${s}.jpg`, `${p.name}, ${(p.alt?.[s] || say[s])}`, 1200, 1200)}<figcaption><h3>${a}</h3><p>${t}</p></figcaption></figure>`).join('')}</div></div></section>
 <section class="open"><div class="wrap split" data-scrub><div class="words"><h2>Crack it open yourself</h2><p class="lead">Drag the slider, slowly or fast. Stop anywhere and take a good look.</p><label class="slide"><span>Whole</span><input type="range" min="0" max="1000" value="0" aria-label="Crack the ${low} open"><span>Open</span></label></div><div class="stage"><div class="film"><video data-src="${media(p.key + '-scrub.mp4')}" poster="${media(p.key + '-whole.jpg')}" muted playsinline preload="none" width="960" height="960" aria-label="${p.name}, controlled by the slider"></video></div></div></div></section>
@@ -137,7 +139,7 @@ ${quoteBand(p.name, '', `Ask for ${/^[aeiou]/.test(low) ? 'an' : 'a'} ${low} pri
   const kinds = products.flatMap((p) => p.buy.map(([v, , pack]) => [p, v, pack]));
   const packing = `${head(b.packing[0], b.packing[1])}${range}
 <section class="family"><div class="wrap"><div class="two head"><h2>${b.colours[0]}</h2><p class="lead">${b.colours[1]}</p></div><ul>${kinds.map(([p, v, k]) => `<li class="${p.key}-card"><a class="shot"${shade(k)} href="@${p.id}">${packPic(k, `${b.name} ${p.name.toLowerCase()} pouch, ${soft(v)}`)}</a><strong>${k === 'wpepper' ? 'White pepper' : p.name}</strong><span>${{ pepper: 'Whole peppercorns', wpepper: 'Whole peppercorns', pepperbold: 'Bold', pepperxb: 'Extra bold' }[k] || v}</span></li>`).join('')}<li class="more">${go('shop', 'Buy a packet')}</li></ul></div></section>
-<section class="turn"><div class="wrap"><h2>Turn it over</h2><p class="lead">The front helps you choose. The back helps you check.</p></div>${wide('fb', `Front and back of a ${b.name} pouch`, 1800, 1200)}<div class="wrap"><dl class="three">${onPack.map(([a, t]) => `<div><dt>${a}</dt><dd>${t}</dd></div>`).join('')}</dl></div></section>
+<section class="turn"><div class="wrap"><h2>Turn it over</h2><p class="lead">The front helps you choose. The back helps you check.</p></div>${wide('fb', `Front and back of a ${b.name} pouch`, 1800, 1200)}<div class="wrap"><dl class="three">${onPack.map(([a, t]) => `<div><dt>${a}</dt><dd>${t}</dd></div>`).join('')}</dl><p class="fine">The packs are shown as designs, before printing. <a href="@terms">Photo credits</a></p></div></section>
 ${band()}
 <section class="own"><div class="wrap two"><h2>${ownLabel[0]}</h2><div><p class="lead">${ownLabel[1]}</p><div class="acts">${go('own-label', 'Pack under your own label')}</div></div></div></section>`;
 
@@ -153,7 +155,7 @@ ${warn(areca)}
 <section class="forms rules"><div class="wrap two"><h2>Papers that come with the goods</h2><div>${list(papers)}</div></div></section>
 <section class="forms rules"><div class="wrap two"><h2>How we work with importers</h2><div>${list([['Price', 'In US dollars or Indian rupees, for the port and terms you ask for (FOB, CFR or CIF).'], ['Port', terms.ports], ['Payment', terms.payExport], ['Samples', terms.sample], ['Before loading', 'You get a video of the lot, the lab report and photos of the packed goods.'], ['Quantity', 'We confirm how much we can load, and when, in your quote.']])}${confirm}${todo('An Import Export Code is needed before the first shipment. Pepper and cardamom also need Spices Board registration, and coffee needs Coffee Board registration.')}</div></div></section>${quoteBand('', 'Export')}`;
   const own = `${head(ownLabel[0], 'You bring the brand. We fill, seal and pack the crop.')}${range}
-<section class="forms rules"><div class="wrap two"><h2>How it works</h2><div>${list([['Pick the crop and grade', 'Any type on this site, from jumbo cashew to filter coffee.'], ['Pick the pack', 'Pouches of 100 g to 1 kg, bulk packs of 5, 10 and 25 kg, or sacks.'], ['Send your design', 'Send your artwork, or tell us your idea and we will quote for the design too.'], ['Approve a sample', 'You see a packed sample before we fill the rest.'], ['Smallest order', 'It depends on the pack and the printing. We tell you in the quote.'], ['What the label must show', 'Your company name and address, FSSAI licence number, batch, dates, net weight and MRP.']])}${confirm}</div></div></section>${quoteBand('', 'Own label')}`;
+<section class="forms rules"><div class="wrap two"><h2>How it works</h2><div>${list([['Pick the crop and grade', 'Any type on this site, from jumbo cashew to filter coffee.'], ['Pick the pack', 'Pouches of 50 g to 1 kg, bulk packs of 5, 10 and 25 kg, or sacks.'], ['Send your design', 'Send your artwork, or tell us your idea and we will quote for the design too.'], ['Approve a sample', 'You see a packed sample before we fill the rest.'], ['Smallest order', 'It depends on the pack and the printing. We tell you in the quote.'], ['What the label must show', 'Your company name and address, FSSAI licence number, batch, dates, net weight and MRP.']])}${confirm}</div></div></section>${quoteBand('', 'Own label')}`;
 
   // ---------- farmers, about, help, policies
   const farmers = `${head('Sell your crop to us', 'We buy cashew, arecanut, pepper, cardamom and coffee from growers in Karnataka and Kerala. One bag or a full load, tell us what you have.')}
@@ -181,10 +183,10 @@ ${contactRows.length ? `<section class="forms rules"><div class="wrap two"><div>
 
   const crops5 = 'cashew, arecanut, black pepper, cardamom and coffee';
   const pages = [
-    ['home', `${b.name} | Cashew, arecanut, pepper, cardamom and coffee, wholesale and export`, `${b.name} sells ${crops5} from Karnataka and Kerala. Packets from 100 g, bulk packs, trade sacks and tonnes.`, home],
+    ['home', `${b.name} | Cashew, arecanut, pepper, cardamom and coffee, wholesale and export`, `${b.name} sells ${crops5} from Karnataka and Kerala. Packets from 50 g, bulk packs, trade sacks and tonnes.`, home],
     ...products.map((p, i) => [p.id, `${p.name}: ${p.id === 'cashew' ? 'types' : 'grades'}, specification and price | ${b.name}`, `${p.summary}${p.origin ? ` from ${p.origin}` : ''}. ${p.id === 'cashew' ? 'Types' : 'Grades'}, moisture and defect limits, HS code, pack sizes and prices.`, product(p, i)]),
     ['packs', `Packaging | ${b.name}`, b.packing[1], packing],
-    ['shop', `Buy packets online | ${b.name}`, `Buy ${crops5} in packets of 100 g to 1 kg.`, shop],
+    ['shop', `Buy packets online | ${b.name}`, `Buy ${crops5} in packets of 50 g to 1 kg.`, shop],
     ['wholesale', `Wholesale ${crops5} | ${b.name}`, `Bulk packs, sacks and tonnes of ${crops5}. Grades, smallest order, samples and payment.`, wholesale],
     ['export', `Export from India | ${b.name}`, `HS codes, export packs, papers and ports for ${crops5} from India.`, exporting],
     ['own-label', `Your own label | ${b.name}`, ownLabel[1], own],

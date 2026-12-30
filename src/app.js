@@ -113,7 +113,7 @@
   const count = () => Object.values(basket).reduce((a, b) => a + b, 0);
   const total = () => Object.entries(basket).reduce((a, [id, n]) => a + n * shop.items[id].price, 0);
   // Couriers charge by the half kilo, box included (about a tenth more). One half kilo costs "small". Three, which is a 1 kg packet in its box, cost "kg".
-  const grams = { '100 g': 100, '200 g': 200, '250 g': 250, '500 g': 500, '1 kg': 1000 };
+  const grams = { '50 g': 50, '100 g': 100, '200 g': 200, '250 g': 250, '500 g': 500, '1 kg': 1000 };
   const delivery = () => {
     const halves = Math.ceil(Object.entries(basket).reduce((a, [id, n]) => a + n * grams[shop.items[id].size], 0) * 11 / 5000);
     return halves && Math.ceil((shop.delivery.small + (halves - 1) * (shop.delivery.kg - shop.delivery.small) / 2) / 5) * 5;

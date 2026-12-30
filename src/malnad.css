@@ -76,7 +76,7 @@ html[lang=ml] { --script: "Noto Sans Malayalam"; --serif: "Noto Serif Malayalam"
   .hero.item .split { padding-block: 32px clamp(64px, 6cqi, 88px); }
   .crop:not(.flip) .split { grid-template-columns: min(42cqi, 620px, calc(var(--fit) * .8)) minmax(0, 1fr); }
   .crop:not(.flip) .stage { order: -1; }
-  .stage .pack { width: 41%; bottom: -8%; right: -8%; }
+  .stage .pack { width: 34.5%; bottom: -8%; right: -8%; }
   .flip .stage .pack { right: auto; left: -8%; }
   .crop .film video { translate: 0 -9%; } /* lifts the crop so the pack has its corner to itself */
   .crop.coffee .film video { scale: .9; translate: -3% -11%; }
@@ -111,7 +111,7 @@ html[lang=ml] { --script: "Noto Sans Malayalam"; --serif: "Noto Serif Malayalam"
   .turn { background: #e3aa27; color: #123c3a; }
   .turn .wide img { border-radius: 27px; }
   .own { background: #54202c; color: #f6efd9; --on-act: #54202c; }
-  .shot img { width: 74%; }
+  .shot img { width: 61%; }
   .cards h3 { font-size: 30px; }
   .how { font-size: 29px; }
   .ask { background: #1d5a4a; color: #f2f0dc; --act: #e3aa27; --act-2: #f2c04a; --on-act: #123c3a; --pick: #f2f0dc; --on-pick: #123c3a; --focus: #e3aa27; }
@@ -131,7 +131,7 @@ html[lang=ml] { --script: "Noto Sans Malayalam"; --serif: "Noto Serif Malayalam"
   footer { background: #a63d1f; }
 
   @container page (max-width: 900px) {
-    .stage .pack { width: 43%; }
+    .stage .pack { width: 36%; }
   }
   @container page (max-width: 640px) {
     .brand { font-size: 19px; line-height: 1.05; } .brand b { display: block; } .emblem { width: 38px; height: auto; }
@@ -141,7 +141,7 @@ html[lang=ml] { --script: "Noto Sans Malayalam"; --serif: "Noto Serif Malayalam"
     .kinds li { justify-items: start; text-align: left; }
     .facts dt { font-size: 18px; }
     .stage { width: 100%; justify-self: center; padding: 8px; border-width: 3px; }
-    .stage .pack { width: 40%; right: -2%; bottom: -8%; }
+    .stage .pack { width: 34%; right: -2%; bottom: -8%; }
     .flip .stage .pack { left: -2%; }
     .ground .three { gap: 14px; }
     .land { width: 170%; max-width: none; margin-left: -34%; }
@@ -149,5 +149,6 @@ html[lang=ml] { --script: "Noto Sans Malayalam"; --serif: "Noto Serif Malayalam"
     .look img { aspect-ratio: 1; border-radius: 50cqi 50cqi 8px 8px; }
     .cards h3 { font-size: 26px; }
     .shot { border-width: 4px; border-bottom-width: 10px; }
+    .fromto { grid-template-columns: repeat(4, auto); justify-content: space-between; gap: 6px; } .fromto strong { font-size: 14.5px; } .fromto small { font-size: 13px; white-space: nowrap; }
   }
 }

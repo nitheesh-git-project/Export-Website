@@ -72,7 +72,7 @@ html[lang=hi] { --script: "Anek Devanagari"; } html[lang=ta] { --script: "Anek T
   .split .stage { margin-right: calc(-1 * clamp(0px, 3cqi, 48px)); }
   .flip .split { grid-template-columns: min(54cqi, 860px, var(--fit)) minmax(0, 1fr); }
   .flip .stage { order: -1; margin: 0 0 0 calc(-1 * clamp(0px, 3cqi, 48px)); }
-  .stage .pack { width: 28%; right: 5%; bottom: 1.5%; filter: brightness(1.1) drop-shadow(0 0 26px rgb(245 238 231 / .16)); }
+  .stage .pack { width: 24.5%; right: 5%; bottom: 1.5%; filter: brightness(1.1) drop-shadow(0 0 26px rgb(245 238 231 / .16)); }
   .flip .stage .pack { right: auto; left: 5%; }
   .crop .film video { translate: 0 -7%; } /* lifts the crop so the pack has its corner to itself */
   .crop.coffee .film video { scale: .9; translate: -3% -9%; }
@@ -90,7 +90,7 @@ html[lang=hi] { --script: "Anek Devanagari"; } html[lang=ta] { --script: "Anek T
   .place .three { margin-top: 26px; }
   .place h3 { font-size: 26px; margin-bottom: 6px; }
   .asked { border-top: 1px solid #150a07; }
-  .inside { background: #0f0b09; color: #f5eee7; }
+  .inside { background: #0f0b09; color: #f5eee7; overflow: clip; } .inside .crop { overflow: visible; } /* the pack may stand past the text margin, uncut */
   .inside .split { padding-top: 12px; }
   .ask { background: #ef4b32; color: #150a07; --act: #150a07; --act-2: #3a1c14; --on-act: #f5eee7; --pick: #150a07; --on-pick: #f5eee7; --focus: #150a07; }
   .shelf { background: #f5eee7; color: #150a07; --act: #150a07; --act-2: #3a1c14; --on-act: #f5eee7; --pick: #150a07; --on-pick: #f5eee7; --focus: #c02d16; }
@@ -103,7 +103,7 @@ html[lang=hi] { --script: "Anek Devanagari"; } html[lang=ta] { --script: "Anek T
   .family, .turn { background: #f5eee7; color: #150a07; }
   .turn { border-top: 1px solid #150a07; }
   .own { background: #20302e; color: #f7efe4; --act: #c3d2c4; --act-2: #dce7dc; --on-act: #14211f; }
-  .shot img { width: 72%; }
+  .shot img { width: 61%; }
 
   /* the shop: pick a crop, see one pack, use one order panel */
   .counter { margin-top: clamp(28px, 4cqi, 56px); }
@@ -121,7 +121,7 @@ html[lang=hi] { --script: "Anek Devanagari"; } html[lang=ta] { --script: "Anek T
   .counter .shot { aspect-ratio: auto; min-height: clamp(520px, 42cqi, 600px); background: color-mix(in srgb, var(--leaf) 52%, #f5eee7); overflow: clip; }
   .counter .shot::before { inset: auto 0 0 14%; height: 86%; }
   .counter .pepper-card .shot::before, .counter .coffee-card .shot::before { inset: auto 14% 0 0; }
-  .counter .shot img { width: clamp(260px, 27cqi, 380px); }
+  .counter .shot img { width: clamp(224px, 23cqi, 318px); }
   /* light packs stand on the deep colour of the pair, dark packs on the light one */
   .counter .cardamom-card .shot::before { inset: auto 7% -14%; height: 104%; }
   .panel { display: flex; flex-direction: column; padding-left: clamp(24px, 5cqi, 76px); }
@@ -167,19 +167,19 @@ html[lang=hi] { --script: "Anek Devanagari"; } html[lang=ta] { --script: "Anek T
     .crop .words { margin-top: -30px; }
     .hero.item .split, .crop .split { gap: 0; padding-block: 0 32px; }
     .inside .split { padding-bottom: 0; }
-    .stage .pack, .flip .stage .pack { width: 31%; right: 5%; left: auto; bottom: 7%; }
+    .stage .pack, .flip .stage .pack { width: 26.5%; right: 5%; left: auto; bottom: 7%; }
     .crop .film video { translate: 0 -9%; }
     .crop.cashew .film video, .crop.cashew.flip .film video { scale: .76; translate: -9% -13%; }
     .playpause { left: auto; right: 12px; top: 10px; bottom: auto; translate: none; }
     .open .split { gap: 8px; }
-    .shot img { width: 84%; }
+    .shot img { width: 63%; }
     .counter .crops span { flex-direction: column; align-items: flex-start; gap: 10px; padding: 0 6px 14px 0; }
     .counter .crops img { width: 44px; } .counter .crops fieldset { row-gap: 16px; }
     .counter .crops b { display: flex; flex: 1; flex-direction: column; justify-content: space-between; font-size: 16px; }
     .counter .crops small { font-size: 15px; }
     .counter article { grid-template-columns: minmax(0, 1fr); margin-top: 20px; }
     .counter .shot { min-height: 0; aspect-ratio: 1 / 1.02; }
-    .counter .shot img { width: 58%; }
+    .counter .shot img { width: 49%; }
     .panel { padding: 24px 0 0; }
     .order { gap: 24px; margin-top: 24px; }
     .sizes span { padding: 11px 12px 12px; }
