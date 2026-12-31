@@ -34,9 +34,10 @@ function site(b) {
   const packPic = (k, alt, x) => pic(`${b.pack}-${k}.webp`, alt, ...(PACK[k] || PACK.packet), x);
   const pile = (alt, x) => pic(`${b.pack}-pile.webp`, alt, PILE[0], PILE[1], x);
   const heap = (k, alt = '', x) => pic(`heap-${k}.webp`, alt, 760, 560, x);
-  const film = (k, label) => {
+  // a crop with p.films has one short film per type: picking a type changes the film
+  const film = (k, label, kinds) => {
     media(k + '.mp4'); media(k + '-s.mp4');
-    return `<div class="film"><video data-film="media/${k}" poster="${media(k + '-poster.webp')}" muted loop playsinline preload="none" width="1440" height="1440" aria-label="${esc(label)}"></video><button type="button" class="playpause" aria-label="Play film"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path class="i-play" d="M7 4v16l13-8Z"/><path class="i-pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button></div>`;
+    return `<div class="film"${kinds ? ' data-kinds' : ''}><video data-film="media/${k}" poster="${media(k + '-poster.webp')}" muted loop playsinline preload="none" width="1440" height="1440" aria-label="${esc(label)}"></video><button type="button" class="playpause" aria-label="Play film"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor" aria-hidden="true"><path class="i-play" d="M7 4v16l13-8Z"/><path class="i-pause" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button></div>`;
   };
   const go = (href, text, kind = 'main') => `<a class="btn ${kind}" href="@${href}">${text}</a>`;
   const table = (cls, headRow, rows) => `<table class="${cls}"><thead><tr>${headRow.map((h) => `<th scope="col">${h}</th>`).join('')}</tr></thead><tbody>${rows.map((r) => `<tr>${r.map((c, i) => (i ? `<td data-l="${esc(headRow[i])}">${c}</td>` : `<th scope="row">${c}</th>`)).join('')}</tr>`).join('')}</tbody></table>`;
@@ -48,8 +49,9 @@ function site(b) {
   const asOf = `<p class="fine">Prices follow the market and can change from day to day. Last updated: <span translate="no">${pricesUpdated}</span></p>`;
   // the colour behind a packet, chosen to set off that packet's own colour
   const shade = (pack, kind = 'style') => (kind === 'style' ? ` style="--leaf: ${b.behind[pack]}"` : ` data-leaf="${b.behind[pack]}"`);
+  const reel = (p, pack) => { if (!p.films) return ''; const k = 'film-' + pack; ['.mp4', '-s.mp4', '-poster.webp'].forEach((x) => media(k + x)); return ` data-reel="media/${k}" data-end="${media(k + (['cashewprem', 'cashew240', 'cashewcut', 'cashewbit'].includes(pack) ? '-end.webp' : '-poster.webp'))}" data-l="${esc(p.films[pack])}"`; };
   const buy = (p) => `<form class="buy" data-buy="${p.id}">
-<fieldset><legend>Type</legend><div class="chips">${p.buy.map(([v, , pack], i) => `<label><input type="radio" name="variant" value="${slug(v)}" data-pack="${media(`${b.pack}-${pack}.webp`)}"${shade(pack, 'data-')}${i ? '' : ' checked'}><span>${v}</span></label>`).join('')}</div></fieldset>
+<fieldset><legend>Type</legend><div class="chips">${p.buy.map(([v, , pack], i) => `<label><input type="radio" name="variant" value="${slug(v)}" data-pack="${media(`${b.pack}-${pack}.webp`)}"${shade(pack, 'data-')}${reel(p, pack)}${i ? '' : ' checked'}><span>${v}</span></label>`).join('')}</div></fieldset>
 <fieldset><legend>Packet</legend><div class="chips">${sizesOf(p).map((s) => `<label${s in p.buy[0][1] ? '' : ' hidden'}><input type="radio" name="size" value="${slug(s)}"${s === usual(p) ? ' checked' : ''}><span>${s}</span></label>`).join('')}</div></fieldset>
 <div class="pay"><strong data-price>${rupees(p.buy[0][1][usual(p)])}</strong><button class="btn main" type="submit" aria-label="Add ${esc(p.name.toLowerCase())} to basket">Add to basket</button><a class="btn main" data-ask href="@wholesale" hidden>Ask for a price</a></div></form>`;
 
@@ -96,7 +98,7 @@ ${sendRow}</form>`;
 
   // ---------- shop
   const order = (p) => `<form class="buy order" data-buy="${p.id}">
-<fieldset><legend>Type</legend><div class="types">${p.buy.map(([v, , pack], i) => `<label><input type="radio" name="variant" value="${slug(v)}" data-pack="${media(`${b.pack}-${pack}.webp`)}"${shade(pack, 'data-')}${i ? '' : ' checked'}><span>${v}</span></label>`).join('')}</div></fieldset>
+<fieldset><legend>Type</legend><div class="types">${p.buy.map(([v, , pack], i) => `<label><input type="radio" name="variant" value="${slug(v)}" data-pack="${media(`${b.pack}-${pack}.webp`)}"${shade(pack, 'data-')}${reel(p, pack)}${i ? '' : ' checked'}><span>${v}</span></label>`).join('')}</div></fieldset>
 <fieldset><legend>Packet</legend><div class="sizes">${sizesOf(p).map((s) => `<label${s in p.buy[0][1] ? '' : ' hidden'}><input type="radio" name="size" value="${slug(s)}"${s === usual(p) ? ' checked' : ''}><span>${s}<small data-for="${slug(s)}">${p.buy[0][1][s] ? rupees(p.buy[0][1][s]) : ''}</small></span></label>`).join('')}</div></fieldset>
 <div class="pay"><strong data-price>${rupees(p.buy[0][1][usual(p)])}</strong><button class="btn main" type="submit" aria-label="Add ${esc(p.name.toLowerCase())} to basket">Add to basket</button><a class="btn main" data-ask href="@wholesale" hidden>Ask for a price</a></div></form>`;
   const cropPicks = (name, sub) => `<form class="crops"><fieldset><legend>Choose a crop</legend>${products.map((p, i) => `<label><input type="radio" name="${name}" value="${p.key}"${i ? '' : ' checked'}><span>${sub(p)}</span></label>`).join('')}</fieldset></form>`;
@@ -125,7 +127,7 @@ ${doors}${inside}${checks}${b.place({ places, pic })}${questions}${quoteBand()}`
   const product = (p, i) => {
     const next = products[(i + 1) % products.length], low = p.name.toLowerCase();
     const say = { whole: 'whole, close up', crack: 'at the moment it splits', inside: 'cut open', macro1: 'surface, very close up', macro2: 'cut face, very close up' };
-    return `<section class="hero item crop ${p.key}"><div class="wrap split"><div class="words"><h1>${p.name}</h1><p class="from">${p.also}. ${from(p)}</p><p class="lead">${p.line}</p>${buy(p)}<div class="acts">${go('wholesale', 'Need more? Get a wholesale price', 'line')}</div>${asOf}</div><div class="stage">${film(p.key, `${p.name} cracking open, closeup film`)}${packPic(p.key, `${b.name} ${low} packet`, ' class="pack"')}</div></div></section>
+    return `<section class="hero item crop ${p.key}"><div class="wrap split"><div class="words"><h1>${p.name}</h1><p class="from">${p.also}. ${from(p)}</p><p class="lead">${p.line}</p>${buy(p)}<div class="acts">${go('wholesale', 'Need more? Get a wholesale price', 'line')}</div>${asOf}</div><div class="stage">${p.films ? film('film-' + p.buy[0][2], p.films[p.buy[0][2]], true) : film(p.key, `${p.name} cracking open, closeup film`)}${packPic(p.key, `${b.name} ${low} packet`, ' class="pack"')}</div></div></section>
 ${p.warn ? warn(p) : ''}
 <section class="forms kinds"><div class="wrap"><div class="two head"><h2>What you can order</h2><p class="lead">Packets of ${packets(p)}, bulk packs of 5, 10 and 25 kg, and a ${p.sack} for trade. Tonnes by quote.</p></div><ul class="${p.types.length > 3 ? 'four' : 'three'}">${p.types.map(([n, t, k, h]) => `<li>${heap(h, `A heap of ${low}: ${soft(n)}`)}<h3>${n}</h3><p>${t}</p><p class="how-packed">${k}</p></li>`).join('')}</ul></div></section>
 <section class="forms specs"><div class="wrap two"><div><h2>${p.id === 'cashew' ? p.gradeTitle : 'Grades'}</h2>${p.id === 'cashew' || p.gradeTitle === 'Grades' ? '' : `<h3>${p.gradeTitle}</h3>`}${table('spec', p.gradeHead, p.grades)}<p class="fine">${p.gradeNote}</p></div><div><h2>Specification</h2><h3>${p.specTitle || (p.id === 'black-pepper' ? 'Black pepper' : p.name)}</h3>${limits(p.spec)}${p.spec2 ? `<h3>${p.spec2[0]}</h3>${limits(p.spec2[1])}` : ''}<p class="fine">These are the limits we pack to. FSSAI is the food safety authority of India${p.id === 'black-pepper' ? ', and IS 1798 is the Indian Standard for black pepper' : ''}. You get the lab result for your own lot before it leaves.</p></div></div></section>

@@ -99,6 +99,9 @@ html { -webkit-text-size-adjust: 100%; }
   /* Melt the edge of the film into the page, so no browser shows a faint square. */
   .film video { --e: transparent, #000 4%, #000 96%, transparent; mask: linear-gradient(90deg, var(--e)) intersect, linear-gradient(var(--e)); }
   .stage .pack { position: absolute; }
+  .film[data-kinds] { display: grid; }
+  .film[data-kinds] video { grid-area: 1 / 1; transition: opacity .4s; }
+  .crop .stage .film[data-kinds] video { scale: .95; translate: -3% -4%; } /* these films leave the corner free for the pack */
   .playpause { position: absolute; z-index: 2; display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; border-radius: 50%; background: rgb(15 11 9 / .6); color: #f5eee7; cursor: pointer; }
   .playpause:hover { background: #0f0b09; }
   .playpause .i-pause, .playpause[data-on="1"] .i-play { display: none; }

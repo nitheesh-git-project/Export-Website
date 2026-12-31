@@ -91,6 +91,13 @@ The product pictures, packs, films and close-ups are built from these photos. Sw
 | The pouches and the 10 kg bag | Pexels photos 12024976, 12039675 and 12024938 | Pexels licence |
 | The plants behind the crop | Köhler's Medizinal-Pflanzen (1887), http://www.biolib.de/koehler/index.html, and Wellcome Collection works zrx57cbu, acwt9ee4, hj7uq7xq and ttc8nwhe | Out of copyright |
 
+**In the cashew films** (`media/film-cashew*`, one per type on the cashew page)
+
+| Used for | Source | Terms |
+| --- | --- | --- |
+| The kernel in all five films | 3D scan "Cashew" by ScanSource 3D, https://sketchfab.com/3d-models/cashew-886580e057f442de8d662c57e8aab76d | CC BY 4.0. Cleaned, coloured, cut and animated. Keep the credit on the "Terms of sale" page |
+| Its colours | Matched to Pexels photos 36631827 and 4663476 | Pexels licence |
+
 **In the pictures of each type** (`media/heap-*.webp`, used on the product pages, the home page table, the farmers page and the product list)
 
 | Used for | Source | Terms |

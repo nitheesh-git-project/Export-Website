@@ -170,6 +170,7 @@ html[lang=hi] { --script: "Anek Devanagari"; } html[lang=ta] { --script: "Anek T
     .stage .pack, .flip .stage .pack { width: 26.5%; right: 5%; left: auto; bottom: 7%; }
     .crop .film video { translate: 0 -9%; }
     .crop.cashew .film video, .crop.cashew.flip .film video { scale: .76; translate: -9% -13%; }
+    .crop .stage .film[data-kinds] video { scale: .86; translate: -7% -9%; }
     .playpause { left: auto; right: 12px; top: 10px; bottom: auto; translate: none; }
     .open .split { gap: 8px; }
     .shot img { width: 63%; }

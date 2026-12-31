@@ -15,17 +15,30 @@
     const show = (o) => { if (b) { b.dataset.on = o ? '1' : ''; b.setAttribute('aria-label', t(o ? 'Pause film' : 'Play film')); } };
     show(on);
     // a phone may refuse to play on its own (low power mode): then the button offers it
-    if (on) { const p = v.play(); if (p) p.catch(() => { if (v.paused) show(false); }); } else v.pause();
+    if (on) { const p = v.play(); if (p) p.catch(() => { if (v.paused) { show(false); if (v.dataset.end) v.poster = v.dataset.end; } }); } else v.pause();
   };
   // Skip the fade-in the first time, so a film never opens on black.
-  const load = (v) => { if (!v.src) { v.addEventListener('loadedmetadata', () => { v.currentTime = .6; }, { once: true }); v.src = v.dataset.film + (small.matches ? '-s' : '') + '.mp4'; v.muted = true; } };
+  const load = (v) => { if (!v.src) { if (!v.parentElement.matches('[data-kinds]')) v.addEventListener('loadedmetadata', () => { v.currentTime = .6; }, { once: true }); v.src = v.dataset.film + (small.matches ? '-s' : '') + '.mp4'; v.muted = true; } };
   const near = new IntersectionObserver((es) => es.forEach((e) => {
     const v = e.target;
     if (e.isIntersecting) { load(v); if (!v.dataset.held && !still.matches) setFilm(v, true); } else if (v.src) v.pause();
   }), { rootMargin: '160px' });
   films.filter((v) => !v.closest('.views')).forEach((v) => near.observe(v));
+  // One film per type: the new film fades in over the old one, from its first picture, so the stage is never empty.
+  // A film that cannot play (low power mode, less motion) shows how it ends: the halves, or the pieces.
+  const looks = {}, look = (src) => looks[src] ||= Object.assign(new Image(), { src });
+  const swap = (box, name, end) => {
+    const old = $$('video', box).pop(); if (old.dataset.film === name) return;
+    const v = old.cloneNode(); v.removeAttribute('src'); delete v.dataset.held; v.dataset.film = name; v.dataset.end = end; const first = look(still.matches ? end : name + '-poster.webp'); v.poster = first.getAttribute('src'); v.style.opacity = 0; old.after(v);
+    first.decode().catch(() => {}).then(() => {
+      if (v !== $$('video', box).pop()) return; // another type was picked meanwhile
+      v.style.opacity = ''; near.unobserve(old); near.observe(v);
+      const clear = () => { const all = $$('video', box); all.slice(0, Math.max(0, all.indexOf(v))).forEach((x) => { near.unobserve(x); x.pause(); x.remove(); }); };
+      v.addEventListener('transitionend', clear, { once: true }); setTimeout(clear, 2000); // the old film stays until the new one is fully in
+    });
+  };
   $$('.playpause').forEach((b) => b.addEventListener('click', () => {
-    const v = b.parentElement.querySelector('video'), on = !b.dataset.on;
+    const v = $$('video', b.parentElement).pop(), on = !b.dataset.on;
     load(v); v.dataset.held = on ? '' : '1'; setFilm(v, on);
   }));
 
@@ -128,7 +141,7 @@
     const item = (size) => shop.items[[f.dataset.buy, f.elements.variant.value, size].join('-')];
     const id = () => [f.dataset.buy, f.elements.variant.value, f.elements.size.value].join('-');
     const weigh = (s) => grams[s.value.replace('-', ' ')];
-    const shot = $('.shot img, img.pack', f.closest('article, section'));
+    const shot = $('.shot img, img.pack', f.closest('article, section')), box = $('.film[data-kinds]', f.closest('article, section'));
     const show = () => {
       // some types do not come in every size: hide those, and move to the nearest one
       const all = $$('[name=size]', f), now = all.find((s) => s.checked);
@@ -138,9 +151,11 @@
       out.textContent = price ? rupees(price) : t('Price on request'); out.classList.toggle('noprice', !price);
       $('[type=submit]', f).hidden = !price; $('[data-ask]', f).hidden = !!price;
       $$('[data-for]', f).forEach((n) => { const p = item(n.dataset.for)?.price; n.textContent = p ? rupees(p) : ''; });
-      const { pack, leaf } = $('[name=variant]:checked', f).dataset; if (shot && shot.getAttribute('src') !== pack) shot.src = pack;
+      const { pack, leaf, reel, end, l } = $('[name=variant]:checked', f).dataset; if (shot && shot.getAttribute('src') !== pack) shot.src = pack;
+      if (box) { swap(box, reel, end); $$('video', box).pop().setAttribute('aria-label', l); }
       shot?.closest('.shot')?.style.setProperty('--leaf', leaf); };
     f.addEventListener('change', show); show();
+    if (box) { redo.push(show); addEventListener('load', () => setTimeout(() => $$('[data-reel]', f).forEach((r) => look(r.dataset.reel + '-poster.webp')), 1200)); }
     f.addEventListener('submit', (e) => {
       e.preventDefault(); const it = shop.items[id()]; if (!it.price) return;
       set(id(), (basket[id()] || 0) + 1); say(t('{what} added to your basket', { what: t(it.name) + ', ' + t(it.size) }));
