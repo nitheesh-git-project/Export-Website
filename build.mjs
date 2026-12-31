@@ -49,7 +49,7 @@ function site(b) {
   const asOf = `<p class="fine">Prices follow the market and can change from day to day. Last updated: <span translate="no">${pricesUpdated}</span></p>`;
   // the colour behind a packet, chosen to set off that packet's own colour
   const shade = (pack, kind = 'style') => (kind === 'style' ? ` style="--leaf: ${b.behind[pack]}"` : ` data-leaf="${b.behind[pack]}"`);
-  const reel = (p, pack) => { if (!p.films) return ''; const k = 'film-' + pack; ['.mp4', '-s.mp4', '-poster.webp'].forEach((x) => media(k + x)); return ` data-reel="media/${k}" data-end="${media(k + (['cashewprem', 'cashew240', 'cashewcut', 'cashewbit'].includes(pack) ? '-end.webp' : '-poster.webp'))}" data-l="${esc(p.films[pack])}"`; };
+  const reel = (p, pack) => { if (!p.films) return ''; const k = 'film-' + pack; ['.mp4', '-s.mp4', '-poster.webp'].forEach((x) => media(k + x)); return ` data-reel="media/${k}" data-end="${media(k + (pack === 'cashew' ? '-poster.webp' : '-end.webp'))}" data-l="${esc(p.films[pack])}"`; };
   const buy = (p) => `<form class="buy" data-buy="${p.id}">
 <fieldset><legend>Type</legend><div class="chips">${p.buy.map(([v, , pack], i) => `<label><input type="radio" name="variant" value="${slug(v)}" data-pack="${media(`${b.pack}-${pack}.webp`)}"${shade(pack, 'data-')}${reel(p, pack)}${i ? '' : ' checked'}><span>${v}</span></label>`).join('')}</div></fieldset>
 <fieldset><legend>Packet</legend><div class="chips">${sizesOf(p).map((s) => `<label${s in p.buy[0][1] ? '' : ' hidden'}><input type="radio" name="size" value="${slug(s)}"${s === usual(p) ? ' checked' : ''}><span>${s}</span></label>`).join('')}</div></fieldset>

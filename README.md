@@ -98,6 +98,14 @@ The product pictures, packs, films and close-ups are built from these photos. Sw
 | The kernel in all five films | 3D scan "Cashew" by ScanSource 3D, https://sketchfab.com/3d-models/cashew-886580e057f442de8d662c57e8aab76d | CC BY 4.0. Cleaned, coloured, cut and animated. Keep the credit on the "Terms of sale" page |
 | Its colours | Matched to Pexels photos 36631827 and 4663476 | Pexels licence |
 
+**In the arecanut films** (`media/film-areca*` and `media/film-redareca*`, one per type on the arecanut page)
+
+| Used for | Source | Terms |
+| --- | --- | --- |
+| Skins of the white nuts, the split halves and the chips | "Grade-Areca", as on the packs | CC BY 4.0. Wrapped on 3D shapes and animated. Keep the credit on the "Terms of sale" page |
+| Red nuts and open cups (red film, and two nuts in the white film) | "close up of areca nut" by Thamizhpparithi Maari, as below | CC BY-SA 3.0. Keep the credit. The white and red films stay under the same licence |
+| Cut faces | "Betel nuts" by Henryk Kotowski, and the USDA cut nut, as on the packs | CC BY 2.5, and no terms stated for the USDA photo. Credited on the "Terms of sale" page |
+
 **In the pictures of each type** (`media/heap-*.webp`, used on the product pages, the home page table, the farmers page and the product list)
 
 | Used for | Source | Terms |
