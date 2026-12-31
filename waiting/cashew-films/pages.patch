@@ -17,7 +17,7 @@ index 634a9a5..ac1d8ad 100644
  
  | Used for | Source | Terms |
 diff --git a/build.mjs b/build.mjs
-index 6843f97..33e87c9 100644
+index 6843f97..f6bc5fb 100644
 --- a/build.mjs
 +++ b/build.mjs
 @@ -34,9 +34,10 @@ function site(b) {
@@ -37,7 +37,7 @@ index 6843f97..33e87c9 100644
    const asOf = `<p class="fine">Prices follow the market and can change from day to day. Last updated: <span translate="no">${pricesUpdated}</span></p>`;
    // the colour behind a packet, chosen to set off that packet's own colour
    const shade = (pack, kind = 'style') => (kind === 'style' ? ` style="--leaf: ${b.behind[pack]}"` : ` data-leaf="${b.behind[pack]}"`);
-+  const reel = (p, pack) => { if (!p.films) return ''; const k = 'film-' + pack; ['.mp4', '-s.mp4', '-poster.webp'].forEach((x) => media(k + x)); return ` data-reel="media/${k}" data-end="${media(k + (['cashewcut', 'cashewbit'].includes(pack) ? '-end.webp' : '-poster.webp'))}" data-l="${esc(p.films[pack])}"`; };
++  const reel = (p, pack) => { if (!p.films) return ''; const k = 'film-' + pack; ['.mp4', '-s.mp4', '-poster.webp'].forEach((x) => media(k + x)); return ` data-reel="media/${k}" data-end="${media(k + (['cashewprem', 'cashew240', 'cashewcut', 'cashewbit'].includes(pack) ? '-end.webp' : '-poster.webp'))}" data-l="${esc(p.films[pack])}"`; };
    const buy = (p) => `<form class="buy" data-buy="${p.id}">
 -<fieldset><legend>Type</legend><div class="chips">${p.buy.map(([v, , pack], i) => `<label><input type="radio" name="variant" value="${slug(v)}" data-pack="${media(`${b.pack}-${pack}.webp`)}"${shade(pack, 'data-')}${i ? '' : ' checked'}><span>${v}</span></label>`).join('')}</div></fieldset>
 +<fieldset><legend>Type</legend><div class="chips">${p.buy.map(([v, , pack], i) => `<label><input type="radio" name="variant" value="${slug(v)}" data-pack="${media(`${b.pack}-${pack}.webp`)}"${shade(pack, 'data-')}${reel(p, pack)}${i ? '' : ' checked'}><span>${v}</span></label>`).join('')}</div></fieldset>
@@ -137,14 +137,14 @@ index 0b2f0da..dc2b98b 100644
    .playpause:hover { background: #0f0b09; }
    .playpause .i-pause, .playpause[data-on="1"] .i-play { display: none; }
 diff --git a/src/content.mjs b/src/content.mjs
-index 85f3f15..b0b3bb4 100644
+index 85f3f15..b095d7b 100644
 --- a/src/content.mjs
 +++ b/src/content.mjs
 @@ -65,6 +65,7 @@ export const products = [
        ['Whole, unbroken curve', 'Not chipped, and full from end to end.', 'whole'],
      ],
      buy: [['Cashew nuts', null, 'cashew'], ['Premium cashew nuts', null, 'cashewprem'], ['Jumbo cashew nuts', null, 'cashew240'], ['Splits', null, 'cashewcut'], ['Pieces', null, 'cashewbit']],
-+    films: { cashew: 'Whole cashew kernel turning slowly, closeup film', cashewprem: 'A group of whole cashew kernels turning slowly, closeup film', cashew240: 'A jumbo cashew kernel beside a regular one, closeup film', cashewcut: 'Cashew kernel opening into two halves, closeup film', cashewbit: 'Cashew kernel breaking into pieces, closeup film' },
++    films: { cashew: 'Whole cashew kernel turning slowly, closeup film', cashewprem: 'Whole cashew kernels dropping into a brass bowl, closeup film', cashew240: 'A jumbo cashew kernel landing among regular ones, closeup film', cashewcut: 'Cashew kernel opening into two halves, closeup film', cashewbit: 'Cashew kernel breaking into pieces, closeup film' },
      types: [
        ['Cashew nuts and premium nuts', 'Whole kernels, for snacking, sweets and gravies.', 'Packets, bulk packs, cartons', 'cashew'],
        ['Jumbo cashew nuts', 'The biggest whole kernels we sell, for gifts and snacking.', 'Packets, bulk packs, cartons', 'cashew240'],
@@ -170,7 +170,7 @@ index a93b35e..46ceb7b 100644
      .open .split { gap: 8px; }
      .shot img { width: 63%; }
 diff --git a/src/lang/hi.json b/src/lang/hi.json
-index 3bea13a..d19c50e 100644
+index 3bea13a..8cfdacb 100644
 --- a/src/lang/hi.json
 +++ b/src/lang/hi.json
 @@ -327,6 +327,11 @@
@@ -178,8 +178,8 @@ index 3bea13a..d19c50e 100644
   "A whole kernel has to survive shelling, drying and peeling in one piece. The best ones stay ivory throughout.": "साबुत काजू को छिलाई, सुखाई और झिल्ली उतारने के बाद भी एक टुकड़े में रहना होता है। सबसे अच्छे काजू पूरे हाथीदाँत जैसे सफ़ेद रहते हैं।",
   "Add cashew to basket": "काजू टोकरी में डालें",
 + "Whole cashew kernel turning slowly, closeup film": "साबुत काजू धीरे-धीरे घूमता हुआ, पास से लिया वीडियो",
-+ "A group of whole cashew kernels turning slowly, closeup film": "कई साबुत काजू धीरे-धीरे घूमते हुए, पास से लिया वीडियो",
-+ "A jumbo cashew kernel beside a regular one, closeup film": "सामान्य काजू के बगल में जंबो काजू, पास से लिया वीडियो",
++ "Whole cashew kernels dropping into a brass bowl, closeup film": "साबुत काजू पीतल के कटोरे में गिरते हुए, पास से लिया वीडियो",
++ "A jumbo cashew kernel landing among regular ones, closeup film": "सामान्य काजुओं के बीच गिरता जंबो काजू, पास से लिया वीडियो",
 + "Cashew kernel opening into two halves, closeup film": "काजू दो फाँकों में खुलता हुआ, पास से लिया वीडियो",
 + "Cashew kernel breaking into pieces, closeup film": "काजू टुकड़ों में टूटता हुआ, पास से लिया वीडियो",
   "Cashew cracking open, closeup film": "काजू टूटकर खुलता हुआ, पास से लिया वीडियो",
@@ -193,7 +193,7 @@ index 3bea13a..d19c50e 100644
 + "Cashew films: made from the 3D scan <0>Cashew</0> by ScanSource 3D (<1>CC BY 4.0</1>). We cleaned, coloured, cut and moved it. Arecanut pictures: <2>Grade-Areca</2> by Praveen Naik and Bhawana Rudra (<3>CC BY 4.0</3>), <4>Betel nuts</4> by Henryk Kotowski (<5>CC BY 2.5</5>), <6>dried arecanut</6> by Thamizhpparithi Maari and <7>cut arecanut</7> by Tom Incrocci and Claire Cohen, Missouri Botanical Garden (<8>CC BY-SA 3.0</8>), and a cut nut by K.E. Clancy, USDA. We cut out the nuts, changed the colours and arranged them again. The red, split, chip and mixed arecanut pictures can be reused under CC BY-SA 3.0. The other photos are free to use, and the plant drawings are from old botany books.": "काजू के वीडियो: ScanSource 3D के 3D स्कैन <0>Cashew</0> (<1>CC BY 4.0</1>) से बने हैं। हमने उसे साफ़ किया, रंग दिया, काटा और चलाया। सुपारी की तस्वीरें: <2>Grade-Areca</2>, Praveen Naik और Bhawana Rudra (<3>CC BY 4.0</3>), <4>Betel nuts</4>, Henryk Kotowski (<5>CC BY 2.5</5>), <6>सूखी सुपारी</6>, Thamizhpparithi Maari, <7>कटी सुपारी</7>, Tom Incrocci और Claire Cohen, Missouri Botanical Garden (<8>CC BY-SA 3.0</8>), और एक कटी सुपारी, K.E. Clancy, USDA। हमने सुपारियों को काटकर अलग किया, रंग बदले और फिर से सजाया। लाल, आधी कटी, टुकड़ों वाली और मिली-जुली सुपारी की तस्वीरें CC BY-SA 3.0 के तहत दोबारा इस्तेमाल की जा सकती हैं। बाकी तस्वीरें मुफ़्त इस्तेमाल के लिए हैं, और पौधों के चित्र पुरानी वनस्पति किताबों से हैं।"
  }
 diff --git a/src/lang/kn.json b/src/lang/kn.json
-index 7c53527..f17abe1 100644
+index 7c53527..34ef1cb 100644
 --- a/src/lang/kn.json
 +++ b/src/lang/kn.json
 @@ -327,6 +327,11 @@
@@ -201,8 +201,8 @@ index 7c53527..f17abe1 100644
   "A whole kernel has to survive shelling, drying and peeling in one piece. The best ones stay ivory throughout.": "ಇಡೀ ಗೋಡಂಬಿ ಒಡೆಯುವುದು, ಒಣಗಿಸುವುದು ಮತ್ತು ಸಿಪ್ಪೆ ತೆಗೆಯುವುದನ್ನು ದಾಟಿ ಒಂದೇ ತುಂಡಾಗಿ ಉಳಿಯಬೇಕು. ಅತ್ಯುತ್ತಮವಾದವು ಪೂರ್ತಿ ದಂತದ ಬಿಳುಪಾಗಿರುತ್ತವೆ.",
   "Add cashew to basket": "ಗೋಡಂಬಿಯನ್ನು ಬುಟ್ಟಿಗೆ ಹಾಕಿ",
 + "Whole cashew kernel turning slowly, closeup film": "ಇಡೀ ಗೋಡಂಬಿ ನಿಧಾನವಾಗಿ ತಿರುಗುವ ಹತ್ತಿರದ ವಿಡಿಯೋ",
-+ "A group of whole cashew kernels turning slowly, closeup film": "ಹಲವು ಇಡೀ ಗೋಡಂಬಿಗಳು ನಿಧಾನವಾಗಿ ತಿರುಗುವ ಹತ್ತಿರದ ವಿಡಿಯೋ",
-+ "A jumbo cashew kernel beside a regular one, closeup film": "ಸಾಮಾನ್ಯ ಗೋಡಂಬಿಯ ಪಕ್ಕದಲ್ಲಿ ಜಂಬೋ ಗೋಡಂಬಿ, ಹತ್ತಿರದ ವಿಡಿಯೋ",
++ "Whole cashew kernels dropping into a brass bowl, closeup film": "ಹಿತ್ತಾಳೆ ಬಟ್ಟಲಿಗೆ ಬೀಳುವ ಇಡೀ ಗೋಡಂಬಿಗಳು, ಹತ್ತಿರದ ವಿಡಿಯೋ",
++ "A jumbo cashew kernel landing among regular ones, closeup film": "ಸಾಮಾನ್ಯ ಗೋಡಂಬಿಗಳ ನಡುವೆ ಬಂದು ಬೀಳುವ ಜಂಬೋ ಗೋಡಂಬಿ, ಹತ್ತಿರದ ವಿಡಿಯೋ",
 + "Cashew kernel opening into two halves, closeup film": "ಗೋಡಂಬಿ ಎರಡು ಹೋಳಾಗಿ ತೆರೆದುಕೊಳ್ಳುವ ಹತ್ತಿರದ ವಿಡಿಯೋ",
 + "Cashew kernel breaking into pieces, closeup film": "ಗೋಡಂಬಿ ತುಂಡುಗಳಾಗಿ ಒಡೆಯುವ ಹತ್ತಿರದ ವಿಡಿಯೋ",
   "Cashew cracking open, closeup film": "ಗೋಡಂಬಿ ಒಡೆದು ತೆರೆದುಕೊಳ್ಳುವ ಹತ್ತಿರದ ವಿಡಿಯೋ",
@@ -216,7 +216,7 @@ index 7c53527..f17abe1 100644
 + "Cashew films: made from the 3D scan <0>Cashew</0> by ScanSource 3D (<1>CC BY 4.0</1>). We cleaned, coloured, cut and moved it. Arecanut pictures: <2>Grade-Areca</2> by Praveen Naik and Bhawana Rudra (<3>CC BY 4.0</3>), <4>Betel nuts</4> by Henryk Kotowski (<5>CC BY 2.5</5>), <6>dried arecanut</6> by Thamizhpparithi Maari and <7>cut arecanut</7> by Tom Incrocci and Claire Cohen, Missouri Botanical Garden (<8>CC BY-SA 3.0</8>), and a cut nut by K.E. Clancy, USDA. We cut out the nuts, changed the colours and arranged them again. The red, split, chip and mixed arecanut pictures can be reused under CC BY-SA 3.0. The other photos are free to use, and the plant drawings are from old botany books.": "ಗೋಡಂಬಿ ವಿಡಿಯೋಗಳು: ScanSource 3D ಅವರ <0>Cashew</0> 3D ಸ್ಕ್ಯಾನ್‌ನಿಂದ (<1>CC BY 4.0</1>) ಮಾಡಿದವು. ನಾವು ಅದನ್ನು ಸ್ವಚ್ಛಗೊಳಿಸಿ, ಬಣ್ಣ ಕೊಟ್ಟು, ಕತ್ತರಿಸಿ, ಚಲಿಸುವಂತೆ ಮಾಡಿದ್ದೇವೆ. ಅಡಿಕೆ ಚಿತ್ರಗಳು: <2>Grade-Areca</2>, Praveen Naik ಮತ್ತು Bhawana Rudra (<3>CC BY 4.0</3>), <4>Betel nuts</4>, Henryk Kotowski (<5>CC BY 2.5</5>), <6>ಒಣಗಿದ ಅಡಿಕೆ</6>, Thamizhpparithi Maari, <7>ಕತ್ತರಿಸಿದ ಅಡಿಕೆ</7>, Tom Incrocci ಮತ್ತು Claire Cohen, Missouri Botanical Garden (<8>CC BY-SA 3.0</8>), ಹಾಗೂ ಒಂದು ಕತ್ತರಿಸಿದ ಅಡಿಕೆ, K.E. Clancy, USDA. ಚಿತ್ರಗಳಿಂದ ಅಡಿಕೆಗಳನ್ನು ಕತ್ತರಿಸಿ, ಬಣ್ಣ ಬದಲಿಸಿ ಮತ್ತೆ ಜೋಡಿಸಿದ್ದೇವೆ. ಕೆಂಪು, ಹೋಳು, ಚೂರು ಮತ್ತು ಮಿಶ್ರ ಅಡಿಕೆಯ ಚಿತ್ರಗಳನ್ನು CC BY-SA 3.0 ಅಡಿಯಲ್ಲಿ ಮರುಬಳಸಬಹುದು. ಉಳಿದ ಚಿತ್ರಗಳು ಉಚಿತವಾಗಿ ಬಳಸಬಹುದಾದವು, ಗಿಡಗಳ ಚಿತ್ರಗಳು ಹಳೆಯ ಸಸ್ಯಶಾಸ್ತ್ರ ಪುಸ್ತಕಗಳಿಂದ ಬಂದಿವೆ."
  }
 diff --git a/src/lang/ml.json b/src/lang/ml.json
-index fe717ac..77ef0af 100644
+index fe717ac..616ce0d 100644
 --- a/src/lang/ml.json
 +++ b/src/lang/ml.json
 @@ -327,6 +327,11 @@
@@ -224,8 +224,8 @@ index fe717ac..77ef0af 100644
   "A whole kernel has to survive shelling, drying and peeling in one piece. The best ones stay ivory throughout.": "തോടുപൊട്ടിക്കലും ഉണക്കലും തൊലികളയലും കഴിഞ്ഞും പരിപ്പ് ഒറ്റക്കഷണമായി നിൽക്കണം. മികച്ചവ മുഴുവനും ആനക്കൊമ്പിന്റെ വെളുപ്പായിരിക്കും.",
   "Add cashew to basket": "കശുവണ്ടി കൊട്ടയിൽ ചേർക്കുക",
 + "Whole cashew kernel turning slowly, closeup film": "മുഴുവൻ കശുവണ്ടിപ്പരിപ്പ് പതുക്കെ കറങ്ങുന്നതിന്റെ ക്ലോസപ്പ് വീഡിയോ",
-+ "A group of whole cashew kernels turning slowly, closeup film": "ഒരു കൂട്ടം മുഴുവൻ കശുവണ്ടിപ്പരിപ്പ് പതുക്കെ കറങ്ങുന്നതിന്റെ ക്ലോസപ്പ് വീഡിയോ",
-+ "A jumbo cashew kernel beside a regular one, closeup film": "സാധാരണ കശുവണ്ടിയുടെ അടുത്ത് ജംബോ കശുവണ്ടി, ക്ലോസപ്പ് വീഡിയോ",
++ "Whole cashew kernels dropping into a brass bowl, closeup film": "പിച്ചള പാത്രത്തിലേക്ക് വീഴുന്ന മുഴുവൻ കശുവണ്ടിപ്പരിപ്പ്, ക്ലോസപ്പ് വീഡിയോ",
++ "A jumbo cashew kernel landing among regular ones, closeup film": "സാധാരണ കശുവണ്ടികൾക്കിടയിലേക്ക് വന്നു വീഴുന്ന ജംബോ കശുവണ്ടി, ക്ലോസപ്പ് വീഡിയോ",
 + "Cashew kernel opening into two halves, closeup film": "കശുവണ്ടിപ്പരിപ്പ് രണ്ടായി പിളർന്ന് തുറക്കുന്നതിന്റെ ക്ലോസപ്പ് വീഡിയോ",
 + "Cashew kernel breaking into pieces, closeup film": "കശുവണ്ടിപ്പരിപ്പ് കഷണങ്ങളായി പൊട്ടുന്നതിന്റെ ക്ലോസപ്പ് വീഡിയോ",
   "Cashew cracking open, closeup film": "കശുവണ്ടിപ്പരിപ്പ് പൊട്ടിത്തുറക്കുന്നതിന്റെ ക്ലോസപ്പ് വീഡിയോ",
@@ -239,7 +239,7 @@ index fe717ac..77ef0af 100644
 + "Cashew films: made from the 3D scan <0>Cashew</0> by ScanSource 3D (<1>CC BY 4.0</1>). We cleaned, coloured, cut and moved it. Arecanut pictures: <2>Grade-Areca</2> by Praveen Naik and Bhawana Rudra (<3>CC BY 4.0</3>), <4>Betel nuts</4> by Henryk Kotowski (<5>CC BY 2.5</5>), <6>dried arecanut</6> by Thamizhpparithi Maari and <7>cut arecanut</7> by Tom Incrocci and Claire Cohen, Missouri Botanical Garden (<8>CC BY-SA 3.0</8>), and a cut nut by K.E. Clancy, USDA. We cut out the nuts, changed the colours and arranged them again. The red, split, chip and mixed arecanut pictures can be reused under CC BY-SA 3.0. The other photos are free to use, and the plant drawings are from old botany books.": "കശുവണ്ടി വീഡിയോകൾ: ScanSource 3D-യുടെ <0>Cashew</0> എന്ന 3D സ്കാനിൽ (<1>CC BY 4.0</1>) നിന്ന് ഉണ്ടാക്കിയവ. ഞങ്ങൾ അത് വൃത്തിയാക്കി, നിറം നൽകി, മുറിച്ച്, ചലിപ്പിച്ചു. അടയ്ക്കയുടെ ചിത്രങ്ങൾ: <2>Grade-Areca</2>, Praveen Naik, Bhawana Rudra (<3>CC BY 4.0</3>), <4>Betel nuts</4>, Henryk Kotowski (<5>CC BY 2.5</5>), <6>ഉണങ്ങിയ അടയ്ക്ക</6>, Thamizhpparithi Maari, <7>മുറിച്ച അടയ്ക്ക</7>, Tom Incrocci, Claire Cohen, Missouri Botanical Garden (<8>CC BY-SA 3.0</8>), മുറിച്ച ഒരു അടയ്ക്ക, K.E. Clancy, USDA. ചിത്രങ്ങളിൽ നിന്ന് അടയ്ക്കകൾ മുറിച്ചെടുത്ത്, നിറം മാറ്റി വീണ്ടും അടുക്കിയതാണ്. ചുവന്ന, പിളർന്ന, നുറുക്കിയ, പലതരം കലർന്ന അടയ്ക്കകളുടെ ചിത്രങ്ങൾ CC BY-SA 3.0 പ്രകാരം വീണ്ടും ഉപയോഗിക്കാം. മറ്റ് ചിത്രങ്ങൾ സൗജന്യമായി ഉപയോഗിക്കാവുന്നവയാണ്, ചെടികളുടെ ചിത്രങ്ങൾ പഴയ സസ്യശാസ്ത്ര പുസ്തകങ്ങളിൽ നിന്നുള്ളതാണ്."
  }
 diff --git a/src/lang/ta.json b/src/lang/ta.json
-index d286875..773f5a4 100644
+index d286875..4760b88 100644
 --- a/src/lang/ta.json
 +++ b/src/lang/ta.json
 @@ -327,6 +327,11 @@
@@ -247,8 +247,8 @@ index d286875..773f5a4 100644
   "A whole kernel has to survive shelling, drying and peeling in one piece. The best ones stay ivory throughout.": "முழுப் பருப்பு உடைத்தல், உலர்த்தல், தோல் நீக்கல் அனைத்தையும் தாண்டி முழுதாக வர வேண்டும். சிறந்த பருப்பு முழுவதும் தந்த வெள்ளையாக இருக்கும்.",
   "Add cashew to basket": "முந்திரியைக் கூடையில் சேர்க்கவும்",
 + "Whole cashew kernel turning slowly, closeup film": "முழு முந்திரிப் பருப்பு மெதுவாகச் சுழலும் காட்சி, மிக அருகில்",
-+ "A group of whole cashew kernels turning slowly, closeup film": "பல முழு முந்திரிப் பருப்புகள் மெதுவாகச் சுழலும் காட்சி, மிக அருகில்",
-+ "A jumbo cashew kernel beside a regular one, closeup film": "சாதாரண முந்திரியின் அருகில் ஜம்போ முந்திரி, மிக அருகில் எடுத்த காட்சி",
++ "Whole cashew kernels dropping into a brass bowl, closeup film": "பித்தளைக் கிண்ணத்தில் விழும் முழு முந்திரிப் பருப்புகள், மிக அருகில் எடுத்த காட்சி",
++ "A jumbo cashew kernel landing among regular ones, closeup film": "சாதாரண முந்திரிகளின் நடுவே வந்து விழும் ஜம்போ முந்திரி, மிக அருகில் எடுத்த காட்சி",
 + "Cashew kernel opening into two halves, closeup film": "முந்திரி இரண்டு பாதிகளாகத் திறக்கும் காட்சி, மிக அருகில்",
 + "Cashew kernel breaking into pieces, closeup film": "முந்திரி துண்டுகளாக உடையும் காட்சி, மிக அருகில்",
   "Cashew cracking open, closeup film": "முந்திரி உடைந்து திறக்கும் காட்சி, மிக அருகில்",
@@ -262,7 +262,7 @@ index d286875..773f5a4 100644
 + "Cashew films: made from the 3D scan <0>Cashew</0> by ScanSource 3D (<1>CC BY 4.0</1>). We cleaned, coloured, cut and moved it. Arecanut pictures: <2>Grade-Areca</2> by Praveen Naik and Bhawana Rudra (<3>CC BY 4.0</3>), <4>Betel nuts</4> by Henryk Kotowski (<5>CC BY 2.5</5>), <6>dried arecanut</6> by Thamizhpparithi Maari and <7>cut arecanut</7> by Tom Incrocci and Claire Cohen, Missouri Botanical Garden (<8>CC BY-SA 3.0</8>), and a cut nut by K.E. Clancy, USDA. We cut out the nuts, changed the colours and arranged them again. The red, split, chip and mixed arecanut pictures can be reused under CC BY-SA 3.0. The other photos are free to use, and the plant drawings are from old botany books.": "முந்திரி வீடியோக்கள்: ScanSource 3D உருவாக்கிய <0>Cashew</0> 3D ஸ்கேனிலிருந்து (<1>CC BY 4.0</1>) செய்தவை. அதைச் சுத்தம் செய்து, நிறம் கொடுத்து, வெட்டி, அசைய வைத்தோம். பாக்குப் படங்கள்: <2>Grade-Areca</2>, Praveen Naik, Bhawana Rudra (<3>CC BY 4.0</3>), <4>Betel nuts</4>, Henryk Kotowski (<5>CC BY 2.5</5>), <6>உலர்ந்த பாக்கு</6>, Thamizhpparithi Maari, <7>வெட்டிய பாக்கு</7>, Tom Incrocci, Claire Cohen, Missouri Botanical Garden (<8>CC BY-SA 3.0</8>), மற்றும் ஒரு வெட்டிய பாக்கு, K.E. Clancy, USDA. படங்களிலிருந்து பாக்குகளை வெட்டி எடுத்து, நிறத்தை மாற்றி மீண்டும் அடுக்கினோம். சிவப்பு, பிளந்த, துண்டு மற்றும் கலந்த பாக்குப் படங்களை CC BY-SA 3.0 உரிமத்தின் கீழ் மீண்டும் பயன்படுத்தலாம். மற்ற படங்கள் இலவசமாகப் பயன்படுத்தக்கூடியவை, தாவர ஓவியங்கள் பழைய தாவரவியல் புத்தகங்களிலிருந்து எடுத்தவை."
  }
 diff --git a/src/lang/te.json b/src/lang/te.json
-index 74617be..e549813 100644
+index 74617be..9b3e3c0 100644
 --- a/src/lang/te.json
 +++ b/src/lang/te.json
 @@ -327,6 +327,11 @@
@@ -270,8 +270,8 @@ index 74617be..e549813 100644
   "A whole kernel has to survive shelling, drying and peeling in one piece. The best ones stay ivory throughout.": "గుండు పప్పు గింజ కొట్టడం, ఆరబెట్టడం, పొట్టు తీయడం దాటి ఒకే ముక్కగా నిలవాలి. మేలైనవి మొత్తం దంతపు తెలుపులో ఉంటాయి.",
   "Add cashew to basket": "జీడిపప్పును బుట్టలో వేయండి",
 + "Whole cashew kernel turning slowly, closeup film": "గుండు జీడిపప్పు నెమ్మదిగా తిరుగుతున్న క్లోజప్ వీడియో",
-+ "A group of whole cashew kernels turning slowly, closeup film": "కొన్ని గుండు జీడిపప్పులు నెమ్మదిగా తిరుగుతున్న క్లోజప్ వీడియో",
-+ "A jumbo cashew kernel beside a regular one, closeup film": "మామూలు జీడిపప్పు పక్కన జంబో జీడిపప్పు, క్లోజప్ వీడియో",
++ "Whole cashew kernels dropping into a brass bowl, closeup film": "ఇత్తడి గిన్నెలో పడుతున్న గుండు జీడిపప్పులు, క్లోజప్ వీడియో",
++ "A jumbo cashew kernel landing among regular ones, closeup film": "మామూలు జీడిపప్పుల మధ్య వచ్చి పడే జంబో జీడిపప్పు, క్లోజప్ వీడియో",
 + "Cashew kernel opening into two halves, closeup film": "జీడిపప్పు రెండు బద్దలుగా తెరుచుకునే క్లోజప్ వీడియో",
 + "Cashew kernel breaking into pieces, closeup film": "జీడిపప్పు ముక్కలుగా విరిగే క్లోజప్ వీడియో",
   "Cashew cracking open, closeup film": "జీడిపప్పు పగిలి తెరుచుకునే క్లోజప్ వీడియో",
