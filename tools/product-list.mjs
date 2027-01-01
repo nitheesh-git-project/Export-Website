@@ -58,7 +58,7 @@ for (const [lang, words] of Object.entries(langs)) for (const b of Object.values
     ${lang === 'en' ? `<div class="cols"><div>${grades(p)}</div><div>${tests(p)}</div></div>${warn(p)}${foot(p)}</section>`
     // the Indian languages run longer: a second page for the tests, so nothing gets too small to read
     : `${grades(p)}${foot(p)}</section><section class="page"><header class="crop"><div><h1>${t(p.name)}</h1></div><img src="/heap-${p.heap || first(p.types[0])}.webp"></header>${tests(p)}${warn(p)}${foot(p)}</section>`}`;
-  const reach = [['WhatsApp', contact.whatsapp && '+' + contact.whatsapp], ['Phone', contact.phone], ['Email', contact.email], ['Address', contact.address], ['Website', siteUrl]].map(([a, v]) => [`<strong>${t(a)}</strong>`, v || (draft ? t('To be added') : '')]).filter((r) => r[1]);
+  const reach = [['WhatsApp', contact.whatsapp.replace(/^91(\d{5})(\d{5})$/, '+91 $1 $2')], ['Phone', contact.phone], ['Email', contact.email], ['Address', contact.address], ['Website', siteUrl]].map(([a, v]) => [`<strong>${t(a)}</strong>`, v || (draft ? t('To be added') : '')]).filter((r) => r[1]);
   await page.setContent(`${base}
     @page { size: A4; margin: 0; } .page { position: relative; width: 210mm; height: 296.8mm; padding: 14mm 15mm 20mm; overflow: hidden; break-after: page; } .page:last-child { break-after: auto; }
     .cover { margin: -14mm -15mm 0; padding: 14mm 15mm 0; background: ${k.dark}; color: ${k.light}; } .cover svg { color: ${k.mark}; } .cover h1 { font-size: ${38 * z}pt; margin-top: ${k.size ? 10 : 17}mm; } .cover p { max-width: 118mm; margin-top: 5mm; font-size: 12pt; }

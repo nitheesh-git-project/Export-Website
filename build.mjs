@@ -1,6 +1,6 @@
 // node build.mjs            -> dist/<brand>/ with one HTML file per page
 // node build.mjs --preview  -> dist/<brand>-preview/ with every page in a single index.html
-// --new                     -> the new product pages (src/goods.mjs), in folders of their own: dist/<brand>-new/. With --preview, only those pages and the basket.
+// --old-pages               -> the product pages the sites had before 1 January 2027, in folders of their own: dist/<brand>-old/ (the pages used now are in src/goods.mjs)
 import { cpSync, mkdirSync, rmSync, writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import * as C from './src/content.mjs';
@@ -8,7 +8,7 @@ import { brands } from './src/brands.mjs';
 import { goods, goodsPage, goodsFonts } from './src/goods.mjs';
 
 const { products, packs, steps, contact, company, registrations, draft, onPack, ownLabel, terms, paths, proof, places, papers, farmSteps, faq, policies, siteUrl, analytics, pricesUpdated } = C;
-const root = import.meta.dirname, preview = process.argv.includes('--preview'), fresh = process.argv.includes('--new');
+const root = import.meta.dirname, preview = process.argv.includes('--preview'), fresh = !process.argv.includes('--old-pages');
 // Every language: its own name, and its name in English. The words are in src/lang/hi.json and so on: English on the left, the translation on the right.
 const langs = { en: ['English', 'English'], hi: ['हिन्दी', 'Hindi'], ta: ['தமிழ்', 'Tamil'], kn: ['ಕನ್ನಡ', 'Kannada'], ml: ['മലയാളം', 'Malayalam'], te: ['తెలుగు', 'Telugu'] };
 const wordsIn = (...f) => { const p = join(root, 'src', 'lang', ...f); return existsSync(p) ? JSON.parse(readFileSync(p, 'utf8')) : {}; };
@@ -172,7 +172,8 @@ ${warn(areca)}
 <section class="forms kinds"><div class="wrap"><h2>What we are looking for</h2><ul class="five">${products.map((p) => `<li>${heap(p.heap || p.key)}<h3>${p.name}</h3><p>${p.farm}</p></li>`).join('')}</ul></div></section>
 <section class="forms rules"><div class="wrap two"><h2>How we buy</h2><div><ol class="count">${farmSteps.map(([a, t]) => `<li><strong>${a}</strong><span>${t}</span></li>`).join('')}</ol>${confirm}</div></div></section>
 <section class="ask"><div class="wrap two"><div><h2>Tell us what you have</h2><p class="lead">Fill this in, then add two or three photos in WhatsApp. Take one with the crop in your hand and one of a nut, pod or bean cut open.</p><h3 class="how">A better price starts here</h3><ol><li><strong>Dry it well</strong><span>Damp crop loses weight and value on the way.</span></li><li><strong>Sort before you sell</strong><span>Good and damaged pieces fetch different prices. Keep them apart.</span></li><li><strong>Keep it off the floor</strong><span>Clean sacks, on a pallet or a plank, away from the wall.</span></li></ol></div>${farm}</div></section>`;
-  const contactRows = [['WhatsApp', contact.whatsapp && '+' + contact.whatsapp], ['Phone', contact.phone], ['Email', contact.email], ['Address', contact.address], ['Opening hours', contact.hours], ['Complaints', contact.grievance]].map(([a, v]) => [a, esc(v || tba)]).filter((r) => r[1]);
+  const number = contact.whatsapp.replace(/^91(\d{5})(\d{5})$/, '+91 $1 $2');
+  const contactRows = [['WhatsApp', number], ['Phone', contact.phone], ['Email', contact.email], ['Address', contact.address], ['Opening hours', contact.hours], ['Complaints', contact.grievance]].map(([a, v]) => [a, a === 'WhatsApp' && v ? `<a target="_blank" rel="noopener" translate="no" href="https://wa.me/${contact.whatsapp}">${v}</a>` : esc(v || tba)]).filter((r) => r[1]);
   const regRows = registrations.filter((r) => r[1] || draft);
   const about = `${head('Who we are', `${b.name} is a new company, started in ${company.started}. We sell five crops from Karnataka and Kerala, from a single packet to a full load.`)}
 <section class="forms rules"><div class="wrap two"><h2>What we promise</h2><div>${list(proof)}</div></div></section>
@@ -205,7 +206,7 @@ ${contactRows.length ? `<section class="forms rules"><div class="wrap two"><div>
     ['help', `Questions and answers | ${b.name}`, 'Ordering, quality, payment, delivery and export.', help],
     ...Object.entries(policies).map(([id, p]) => [id, `${p[0]} | ${b.name}`, p[1], policy(p)]),
     ['basket', `Basket | ${b.name}`, 'Your basket.', basket],
-  ].filter(([id]) => !(fresh && preview) || goods[id] || id === 'basket');
+  ];
 
   const nav = [['wholesale', 'Wholesale'], ['export', 'Export'], ['shop', 'Shop'], ['farmers', 'Farmers'], ['about', 'About']];
   const drop = [...products.map((p) => [p.id, p.name]), ['packs', 'Packaging']];
@@ -262,15 +263,15 @@ ${data}
 </html>
 `;
   const url = (id) => (preview ? '#' + id : id === 'home' ? 'index.html' : id + '.html');
-  const links = (h) => h.replace(/href="@([a-z-]+)"/g, (_, id) => { if (!pages.some((p) => p[0] === id)) { if (fresh && preview) return 'href="#" data-away'; throw Error('Broken link: ' + id); } return `href="${url(id)}"`; });
+  const links = (h) => h.replace(/href="@([a-z-]+)"/g, (_, id) => { if (!pages.some((p) => p[0] === id)) throw Error('Broken link: ' + id); return `href="${url(id)}"`; });
 
-  const out = join(root, 'dist', b.dir + (fresh ? '-new' : '') + (preview ? '-preview' : ''));
+  const out = join(root, 'dist', b.dir + (fresh ? '' : '-old') + (preview ? '-preview' : ''));
   // --keep writes over the last build instead of clearing it first
   if (!process.argv.includes('--keep')) rmSync(out, { recursive: true, force: true });
   mkdirSync(join(out, 'media'), { recursive: true });
   if (preview) {
     const all = pages.map(([id, t, , h], i) => `<main data-page="${id}" data-title="${esc(t)}"${i ? ' hidden' : ' id="main"'}>${h}</main>`).join('\n');
-    writeFileSync(join(out, 'index.html'), links(doc(b.name, `A complete website for ${b.name}, a new seller of ${crops5}. It has a home page that shows all five crops, grades and pack sizes, a page for each product with ${fresh ? 'pictures, films, prices and the order' : 'a full specification, films and a slider that cracks the product open'}, a packet shop with a basket, and pages for wholesale, export, own label, farmers and questions.`, top(fresh ? 'cashew' : 'home').replace(/<a class="skip".*?<\/a>/, '') + all + foot)));
+    writeFileSync(join(out, 'index.html'), links(doc(b.name, `A complete website for ${b.name}, a new seller of ${crops5}. It has a home page that shows all five crops, grades and pack sizes, a page for each product with ${fresh ? 'pictures, films, prices and the order' : 'a full specification, films and a slider that cracks the product open'}, a packet shop with a basket, and pages for wholesale, export, own label, farmers and questions.`, top('home').replace(/<a class="skip".*?<\/a>/, '') + all + foot)));
   } else {
     for (const [id, t, ds, h] of pages) writeFileSync(join(out, url(id)), links(doc(t, ds, top(id) + `<main id="main">${h}</main>` + foot, url(id))));
     writeFileSync(join(out, '404.html'), links(doc(`Page not found | ${b.name}`, 'This page does not exist.', top('') + `<main id="main">${head('This page is not here', 'The link may be old. These will get you back on track.', `<div class="acts">${go('home', 'Go to the home page')}${go('help', 'Questions', 'line')}</div>`)}${doors}</main>` + foot)));
@@ -281,8 +282,6 @@ ${data}
   mkdirSync(join(out, 'lang'), { recursive: true });
   for (const c of Object.keys(langs)) if (c !== 'en') writeFileSync(join(out, 'lang', c + '.js'), `Lang.load('${c}', ${JSON.stringify(words(c))});\n`);
   cpSync(join(root, 'brand', b.pack + '-icon.svg'), join(out, 'icon.svg'));
-  // the private preview of the new product pages carries only what its own pages show
-  if (fresh && preview) { const t = readFileSync(join(out, 'index.html'), 'utf8'); for (const f of [...used]) if (!t.includes('media/' + f) && !t.includes(`media/${f.replace(/(-poster\.webp|(-s)?\.(mp4|webm))$/, '')}"`)) used.delete(f); }
   const missing = [...used].filter((f) => !existsSync(join(root, 'media', f)));
   if (missing.length) { console.error('Missing media:', missing.join(', ')); if (!process.argv.includes('--draft')) process.exit(1); }
   for (const f of used) if (!missing.includes(f)) cpSync(join(root, 'media', f), join(out, 'media', f));

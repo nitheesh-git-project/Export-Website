@@ -63,9 +63,4 @@
     new IntersectionObserver((es) => { const e = es[es.length - 1]; bar.hidden = e.isIntersecting || !e.boundingClientRect.height; form.toggleAttribute('data-near', e.isIntersecting); fab?.classList.toggle('rest', !!$('form[data-near]')); }, { rootMargin: '0px 0px 1000000px 0px' }).observe($('.by', form));
     show();
   });
-
-  // the private preview has the product pages and the basket only: every other link says so
-  $$('[data-away]').forEach((a) => a.addEventListener('click', (e) => {
-    e.preventDefault(); const box = $('.toast'); $('p', box).textContent = 'Only the new product pages are in this preview. The rest of the site stays as it is.'; box.hidden = false; setTimeout(() => { box.hidden = true; }, 5000);
-  }));
 }

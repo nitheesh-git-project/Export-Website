@@ -12,7 +12,7 @@ export const siteUrl = ''; // e.g. https://www.example.com  (needed for the site
 export const analytics = ''; // Google Analytics ID, e.g. G-XXXXXXX. Leave empty for no tracking.
 
 export const contact = {
-  whatsapp: '', // country code and number, digits only, e.g. 9198xxxxxxxx
+  whatsapp: '919972570335', // country code and number, digits only
   phone: '',
   email: '',
   address: '',
