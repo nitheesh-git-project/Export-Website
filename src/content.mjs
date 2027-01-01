@@ -353,7 +353,7 @@ export const paths = [
 export const proof = [
   ['A video of your own lot', 'Filmed close up before you pay. Not a stock clip.'],
   ['A sample in your hand', 'Order up to 500 g of the same lot first.'],
-  ['A lab report for the lot', 'Moisture and defects, checked against the limits on each product page.'],
+  ['Every lot checked', 'Moisture and defects, checked against the limits on each product page.'],
   ['Everything in writing', 'Grade, weight, price and date, agreed before you pay.'],
 ];
 
@@ -367,7 +367,6 @@ export const papers = [
   ['Commercial invoice and packing list', 'For every shipment'],
   ['Certificate of origin', 'Shows which country the goods come from'],
   ['Phytosanitary certificate', 'Plant health check, issued by the Indian government'],
-  ['Lab test report', 'For your lot, against the limits you agree'],
   ['Fumigation certificate', 'If your country asks for it'],
   ['Spices Board or Coffee Board papers', 'For pepper, cardamom and coffee'],
 ];
@@ -389,7 +388,6 @@ export const faq = [
   ['I am a farmer. Do you buy from me?', 'Yes. Send photos, the quantity and your village from the farmers page. We check a sample and agree the price before anything is loaded.', 'Farmers'],
   ['How fast do you reply?', `We aim to reply ${terms.reply}.`, 'Ordering'],
   ['Can I get a sample?', terms.sample, 'Quality'],
-  ['Can I ask for a lab test?', 'Yes. Tell us which tests you need, such as moisture, aflatoxin or pesticide residue. We send the report for your lot before it leaves.', 'Quality'],
   ['How do I pay for packets?', 'For now you send the order on WhatsApp and we confirm how to pay. Online payment is coming.', 'Payment'],
   ['How do I pay for bulk orders?', terms.payIndia, 'Payment'],
   ['Do prices include GST?', 'Packet prices include GST. Bulk quotes show GST on its own line, so you can claim it if you are registered.', 'Payment'],

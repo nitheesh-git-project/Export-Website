@@ -50,7 +50,7 @@ for (const [lang, words] of Object.entries(langs)) for (const b of Object.values
   const first = ([, , , f]) => f;
   const cells = (rows) => rows.map((r) => r.map(t));
   const grades = (p) => `<h3>${t(p.gradeTitle)}</h3>${table(p.gradeHead.map(t), cells(p.grades))}<p class="fine">${t(p.gradeNote)}</p><h3>${t('Good to know')}</h3>${table(['', ''], p.facts.filter(([a]) => /Harvest|Best|HS|GST/.test(a)).map(([a, v]) => [`<strong>${t(a)}</strong>`, t(v)]))}`;
-  const tests = (p) => { const top = ['What is tested', 'Limit', 'Set by'].map(t); return `<h3>${t(p.specTitle || (p.spec2 ? p.name : 'Specification'))}</h3>${table(top, cells(p.spec))}${p.spec2 ? `<h3>${t(p.spec2[0])}</h3>${table(top, cells(p.spec2[1]))}` : ''}`; };
+  const tests = (p) => { const top = ['What we check', 'Limit', 'Set by'].map(t); return `<h3>${t(p.specTitle || (p.spec2 ? p.name : 'Specification'))}</h3>${table(top, cells(p.spec))}${p.spec2 ? `<h3>${t(p.spec2[0])}</h3>${table(top, cells(p.spec2[1]))}` : ''}`; };
   const warn = (p) => p.warn ? `<p class="warn">${t(p.warn)}</p>` : '';
   const foot = (p) => `<footer><span>${b.name}</span><span>${t(p.name)}</span></footer>`;
   const sheet = (p) => `<section class="page"><header class="crop"><div><h1>${t(p.name)}</h1><p>${t(p.origin ? `${p.also}. From ${p.origin}.` : `${p.also}. Origin written on each lot.`)}</p></div><img src="/heap-${p.heap || first(p.types[0])}.webp"></header>

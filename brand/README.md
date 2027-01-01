@@ -19,6 +19,6 @@ The packs on the site are these labels printed on photos of real pouches by comp
 
 These pictures are 1,500 pixels wide, enough for the site and for a printed proof. For a full print run, ask your printer if they need larger photos, best of all of your own goods.
 
-Fill in the blanks on the back label: company name and address, FSSAI licence number, barcode, nutrition values from a lab test, MRP, batch number and dates. Ask your printer for their cutting template, and have the final label checked against the current FSSAI and Legal Metrology rules.
+Fill in the blanks on the back label: company name and address, FSSAI licence number, barcode, nutrition values, MRP, batch number and dates. Ask your printer for their cutting template, and have the final label checked against the current FSSAI and Legal Metrology rules.
 
 The barcode and the QR box are samples only.
