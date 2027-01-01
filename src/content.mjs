@@ -163,6 +163,8 @@ export const products = [
       ['White pepper inside', 'A ripe berry with its skin taken off.', 'white'],
       ['Dark, even wrinkles', 'A sign the berry was dried slowly and fully.', 'many'],
     ],
+    // one film per type, by pack picture
+    films: { pepper: 'Black peppercorns pouring into a heap, closeup film', pepperbold: 'Bold black peppercorns rolling into a heap, closeup film', pepperxb: 'Extra bold black peppercorns dropping into a heap, closeup film', wpepper: 'White peppercorns pouring into a heap, closeup film' },
     buy: [['Whole black peppercorns', null, 'pepper'], ['Black pepper, bold', null, 'pepperbold'], ['Black pepper, extra bold', null, 'pepperxb'], ['Whole white pepper', null, 'wpepper']],
     types: [
       ['Black, whole', 'Green berries dried in the sun until the skin wrinkles.', 'Packets, bulk packs, 50 kg sacks', 'pepper'],
@@ -219,6 +221,8 @@ export const products = [
       ['Dark seeds, packed tight', 'Pale or shrunken seeds were picked too early.', 'crack'],
       ['Full to the tip', 'A heavy, rounded pod. Not flat and not hollow.', 'whole'],
     ],
+    // one film per type, by pack picture
+    films: { cardamom: 'Green cardamom pods, 8 mm, dropping into a heap, closeup film', card7: 'Green cardamom pods, 7 mm, dropping into a heap, closeup film', card6: 'Green cardamom pods, 6 mm, dropping into a heap, closeup film', cardseed: 'Cardamom seeds pouring out beside an open pod, closeup film' },
     buy: [['Green pods, 8 mm bold', null, 'cardamom'], ['Green pods, 7 mm', null, 'card7'], ['Green pods, 6 mm', null, 'card6'], ['Seeds', null, 'cardseed']],
     types: [
       ['Whole green pods', 'Picked just before they ripen, then dried slowly to keep the colour. Sorted into 8 mm, 7 mm and 6 mm.', 'Packets, bulk packs, 50 kg lined sacks', 'cardamom'],
@@ -273,6 +277,8 @@ export const products = [
       ['Snaps clean', 'Dry and brittle, so it grinds evenly.', 'crack'],
       ['Clean centre cut', 'A straight crease and a sound, whole bean.', 'macro1'],
     ],
+    // one film per type, by pack picture
+    films: { coffee: 'Roasted coffee beans pouring into a heap, closeup film', ground: 'Filter coffee powder falling into a soft mound, closeup film' },
     buy: [['Roasted beans', null, 'coffee'], ['Filter powder', null, 'ground']],
     types: [
       ['Green beans', 'Unroasted arabica and robusta, for roasters and importers.', 'Bulk packs, 60 kg sacks', 'greencoffee'],
@@ -415,7 +421,7 @@ export const policies = {
     ['Prices', 'Packet prices are in Indian rupees and include GST. Bulk prices are given in a written quote and hold until the date on it.'],
     ['When an order counts', 'Your order is accepted when we confirm it. Until then nobody owes anything.'],
     ['Pictures and films', 'The films are computer-made. The packs are our designs, shown with photos of the crops. Crops are natural and vary, so each bulk lot is filmed for you.'],
-    ['Photo credits', 'Cashew films: made from the 3D scan <a href="https://sketchfab.com/3d-models/cashew-886580e057f442de8d662c57e8aab76d" target="_blank" rel="noopener">Cashew</a> by ScanSource 3D (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>). We cleaned, coloured, cut and moved it. Arecanut pictures and films: <a href="https://data.mendeley.com/datasets/4643p2z67z/2" target="_blank" rel="noopener">Grade-Areca</a> by Praveen Naik and Bhawana Rudra (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Betel_nuts3.jpg" target="_blank" rel="noopener">Betel nuts</a> by Henryk Kotowski (<a href="https://creativecommons.org/licenses/by/2.5/" target="_blank" rel="noopener">CC BY 2.5</a>), <a href="https://commons.wikimedia.org/wiki/File:%22close_up_of_areca_nut%22.jpg" target="_blank" rel="noopener">dried arecanut</a> by Thamizhpparithi Maari and <a href="https://www.tropicos.org/ImageFullView.aspx?imageid=100527232" target="_blank" rel="noopener">cut arecanut</a> by Tom Incrocci and Claire Cohen, Missouri Botanical Garden (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>), and a cut nut by K.E. Clancy, USDA. We cut out the nuts, changed the colours and arranged them again, and wrapped them on 3D shapes for the films. The red, split, chip and mixed arecanut pictures, and the white and red nut films, can be reused under CC BY-SA 3.0. The other photos are free to use, and the plant drawings are from old botany books.'],
+    ['Photo credits', 'Cashew films: made from the 3D scan <a href="https://sketchfab.com/3d-models/cashew-886580e057f442de8d662c57e8aab76d" target="_blank" rel="noopener">Cashew</a> by ScanSource 3D (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>). We cleaned, coloured, cut and moved it. Arecanut pictures and films: <a href="https://data.mendeley.com/datasets/4643p2z67z/2" target="_blank" rel="noopener">Grade-Areca</a> by Praveen Naik and Bhawana Rudra (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Betel_nuts3.jpg" target="_blank" rel="noopener">Betel nuts</a> by Henryk Kotowski (<a href="https://creativecommons.org/licenses/by/2.5/" target="_blank" rel="noopener">CC BY 2.5</a>), <a href="https://commons.wikimedia.org/wiki/File:%22close_up_of_areca_nut%22.jpg" target="_blank" rel="noopener">dried arecanut</a> by Thamizhpparithi Maari and <a href="https://www.tropicos.org/ImageFullView.aspx?imageid=100527232" target="_blank" rel="noopener">cut arecanut</a> by Tom Incrocci and Claire Cohen, Missouri Botanical Garden (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>), and a cut nut by K.E. Clancy, USDA. We cut out the nuts, changed the colours and arranged them again, and wrapped them on 3D shapes for the films. The red, split, chip and mixed arecanut pictures, and the white and red nut films, can be reused under CC BY-SA 3.0. The pepper, cardamom and coffee films are 3D models that we made to match real photos. The other photos are free to use, and the plant drawings are from old botany books.'],
     ['Weight', 'The net weight is printed on every pack.'],
     ['Arecanut', 'Sold to adults only. Chewing it is harmful to health. The buyer must check that it is allowed in their country.'],
     ['Problems', 'Write to us first and we will try to put it right. Indian law applies to every sale.'],

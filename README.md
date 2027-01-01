@@ -106,6 +106,16 @@ The product pictures, packs, films and close-ups are built from these photos. Sw
 | Red nuts and open cups (red film, and two nuts in the white film) | "close up of areca nut" by Thamizhpparithi Maari, as below | CC BY-SA 3.0. Keep the credit. The white and red films stay under the same licence |
 | Cut faces | "Betel nuts" by Henryk Kotowski, and the USDA cut nut, as on the packs | CC BY 2.5, and no terms stated for the USDA photo. Credited on the "Terms of sale" page |
 
+**In the pepper, cardamom and coffee films** (`media/film-pepper*`, `film-wpepper*`, `film-card*`, `film-coffee*` and `film-ground*`, one per type on each page)
+
+| Used for | Source | Terms |
+| --- | --- | --- |
+| Every piece in the ten films | Own 3D models, moved by a physics program. No scans or bought models | None |
+| Skins of the green cardamom pods | Pexels photo 10487768, wrapped on the 3D pods | Pexels licence |
+| Look of the peppercorns | Matched to Pexels photos 8559086, 33948998 and 5442775 | Pexels licence |
+| Look of the cardamom seeds | Matched to PxHere photo 898496 | CC0 |
+| Look of the beans and the powder | Matched to WordPress Photo Directory 766958710a and Pexels photos 33788268, 4302269 and 5908468 | CC0 and Pexels licence |
+
 **In the pictures of each type** (`media/heap-*.webp`, used on the product pages, the home page table, the farmers page and the product list)
 
 | Used for | Source | Terms |

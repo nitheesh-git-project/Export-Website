@@ -15,7 +15,7 @@
     const show = (o) => { if (b) { b.dataset.on = o ? '1' : ''; b.setAttribute('aria-label', t(o ? 'Pause film' : 'Play film')); } };
     show(on);
     // a phone may refuse to play on its own (low power mode): then the button offers it
-    if (on) { const p = v.play(); if (p) p.catch(() => { if (v.paused) { show(false); if (v.dataset.end) v.poster = v.dataset.end; } }); } else v.pause();
+    if (on) { const p = v.play(); if (p) p.catch(() => { if (v.paused && v.isConnected) { show(false); if (v.dataset.end) v.poster = v.dataset.end; } }); } else v.pause();
   };
   // Skip the fade-in the first time, so a film never opens on black.
   const load = (v) => { if (!v.src) { if (!v.parentElement.matches('[data-kinds]')) v.addEventListener('loadedmetadata', () => { v.currentTime = .6; }, { once: true }); v.src = v.dataset.film + (small.matches ? '-s' : '') + '.mp4'; v.muted = true; } };
