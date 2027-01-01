@@ -282,7 +282,7 @@ ${data}
   for (const c of Object.keys(langs)) if (c !== 'en') writeFileSync(join(out, 'lang', c + '.js'), `Lang.load('${c}', ${JSON.stringify(words(c))});\n`);
   cpSync(join(root, 'brand', b.pack + '-icon.svg'), join(out, 'icon.svg'));
   // the private preview of the new product pages carries only what its own pages show
-  if (fresh && preview) { const t = readFileSync(join(out, 'index.html'), 'utf8'); for (const f of [...used]) if (!t.includes('media/' + f) && !t.includes(`media/${f.replace(/(-s)?\.(mp4|webm)$/, '')}"`)) used.delete(f); }
+  if (fresh && preview) { const t = readFileSync(join(out, 'index.html'), 'utf8'); for (const f of [...used]) if (!t.includes('media/' + f) && !t.includes(`media/${f.replace(/(-poster\.webp|(-s)?\.(mp4|webm))$/, '')}"`)) used.delete(f); }
   const missing = [...used].filter((f) => !existsSync(join(root, 'media', f)));
   if (missing.length) { console.error('Missing media:', missing.join(', ')); if (!process.argv.includes('--draft')) process.exit(1); }
   for (const f of used) if (!missing.includes(f)) cpSync(join(root, 'media', f), join(out, 'media', f));
