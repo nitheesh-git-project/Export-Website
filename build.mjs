@@ -278,6 +278,12 @@ ${data}
     writeFileSync(join(out, 'robots.txt'), draft ? 'User-agent: *\nDisallow: /\n' : `User-agent: *\nAllow: /\n${siteUrl ? `Sitemap: ${at('sitemap.xml')}\n` : ''}`);
     if (siteUrl) writeFileSync(join(out, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${pages.filter((p) => p[0] !== 'basket').map((p) => `<url><loc>${at(p[0] === 'home' ? '' : url(p[0]))}</loc></url>`).join('\n')}\n</urlset>\n`);
   }
+  // the single file version carries one size of each product picture; the site itself has a smaller one for small screens too
+  if (preview) {
+    const file = join(out, 'index.html'), h = readFileSync(file, 'utf8').replace(/ srcset="media\/(?:sun|goods)-[^"]*"(?: sizes="[^"]*")?/g, '');
+    writeFileSync(file, h);
+    for (const f of [...used]) if (/^(sun|goods)-.*-s\.webp$/.test(f) && !h.includes('media/' + f)) used.delete(f);
+  }
   for (const f of ['base.css', b.pack + '.css', 'lang.js', 'app.js', ...(fresh ? ['goods.css', 'goods.js'] : [])]) cpSync(join(root, 'src', f), join(out, f));
   mkdirSync(join(out, 'lang'), { recursive: true });
   for (const c of Object.keys(langs)) if (c !== 'en') writeFileSync(join(out, 'lang', c + '.js'), `Lang.load('${c}', ${JSON.stringify(words(c))});\n`);
