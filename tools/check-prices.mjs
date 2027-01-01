@@ -1,5 +1,5 @@
 // Checks every price, delivery charge and language on both built sites against src/prices.json.
-//   npm run build && node tools/check-prices.mjs
+//   npm run build && node tools/check-prices.mjs          (--new checks the new product pages too, after npm run build -- --new)
 import { createRequire } from 'node:module';
 import fs from 'node:fs';
 import { join } from 'node:path';
@@ -11,7 +11,7 @@ const { small, kg } = sheet.delivery, cost = (halves) => Math.ceil((small + (hal
 const rup = (n) => '₹' + n.toLocaleString('en-IN'), slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 // the price behind a basket line such as cashew-splits-250-g
 const priceOf = (k) => { for (const [c, kinds] of Object.entries(sheet.prices)) for (const [v, p] of Object.entries(kinds)) for (const [s, n] of Object.entries(p || {})) if (k === [c, slug(v), slug(s)].join('-')) return n; };
-const bad = [], shots = process.argv[2]; let checks = 0;
+const bad = [], fresh = process.argv.includes('--new'), shots = process.argv.slice(2).find((a) => !a.startsWith('--')); let checks = 0;
 const is = (ok, what) => { checks++; if (!ok) bad.push(what); };
 (async () => {
   const br = await chromium.launch();
@@ -20,16 +20,19 @@ const is = (ok, what) => { checks++; if (!ok) bad.push(what); };
     const p = await cx.newPage(); p.on('pageerror', (e) => bad.push(d + ' ' + e.message));
     for (const l of ['en', 'hi', 'ta', 'kn', 'ml', 'te']) {
       const at = `${d} ${w} ${l} `;
-      const open = async (f) => { await p.goto(`file://${root}${d}/${f}.html`, { waitUntil: 'load' }); await p.evaluate(async (c) => { await Lang.set?.(c); }, l); await p.waitForTimeout(150); };
-      await open('shop');
-      is(await p.evaluate(() => document.documentElement.lang) === l, at + 'language not set');
-      const got = await p.evaluate(() => { const out = [];
+      const open = async (f) => { await p.goto(`file://${root}${d}${fresh ? '-new' : ''}/${f}.html`, { waitUntil: 'load' }); await p.evaluate(async (c) => { await Lang.set?.(c); }, l); await p.waitForTimeout(150); };
+      const read = () => p.evaluate(() => { const out = [];
         for (const f of document.querySelectorAll('form[data-buy]')) for (const v of f.querySelectorAll('[name=variant]')) for (const s of f.querySelectorAll('[name=size]')) {
           v.checked = true; f.dispatchEvent(new Event('change', { bubbles: true })); if (s.closest('label').hidden) continue; // not sold in this size
           s.checked = true; f.dispatchEvent(new Event('change', { bubbles: true }));
           const vis = (n) => !n.hidden; out.push([f.dataset.buy, v.value, s.value, f.querySelector('[data-price]').textContent, vis(f.querySelector('[type=submit]')), vis(f.querySelector('[data-ask]'))]); }
         return out; });
-      is(got.length === forms, at + 'forms ' + got.length);
+      await open('shop');
+      is(await p.evaluate(() => document.documentElement.lang) === l, at + 'language not set');
+      const got = await read();
+      if (fresh) for (const c of Object.keys(sheet.prices)) { await open(c); got.push(...await read()); }
+      is(got.length === forms * (fresh ? 2 : 1), at + 'forms ' + got.length);
+      if (fresh) await open('shop');
       for (const [c, v, s, price, add, ask] of got) { const want = Object.entries(sheet.prices[c]).find(([k]) => slug(k) === v)[1], n = want && want[s.replace('-', ' ')];
         is(n ? price === rup(n) && add && !ask : !/₹/.test(price) && !add && ask, at + [c, v, s, price, add, ask]); }
       const text = await p.evaluate(() => document.body.innerText); is(text.includes(sheet.updated), at + 'no date'); is(!/₹60\b|999|Sample price/.test(text), at + 'old text');

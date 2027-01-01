@@ -270,7 +270,7 @@ ${data}
   mkdirSync(join(out, 'media'), { recursive: true });
   if (preview) {
     const all = pages.map(([id, t, , h], i) => `<main data-page="${id}" data-title="${esc(t)}"${i ? ' hidden' : ' id="main"'}>${h}</main>`).join('\n');
-    writeFileSync(join(out, 'index.html'), links(doc(b.name, `A complete website for ${b.name}, a new seller of ${crops5}. It has a home page that shows all five crops, grades and pack sizes, a page for each product with a full specification, films and a slider that cracks the product open, a packet shop with a basket, and pages for wholesale, export, own label, farmers and questions.`, top(fresh ? 'cashew' : 'home').replace(/<a class="skip".*?<\/a>/, '') + all + foot)));
+    writeFileSync(join(out, 'index.html'), links(doc(b.name, `A complete website for ${b.name}, a new seller of ${crops5}. It has a home page that shows all five crops, grades and pack sizes, a page for each product with ${fresh ? 'pictures, films, prices and the order' : 'a full specification, films and a slider that cracks the product open'}, a packet shop with a basket, and pages for wholesale, export, own label, farmers and questions.`, top(fresh ? 'cashew' : 'home').replace(/<a class="skip".*?<\/a>/, '') + all + foot)));
   } else {
     for (const [id, t, ds, h] of pages) writeFileSync(join(out, url(id)), links(doc(t, ds, top(id) + `<main id="main">${h}</main>` + foot, url(id))));
     writeFileSync(join(out, '404.html'), links(doc(`Page not found | ${b.name}`, 'This page does not exist.', top('') + `<main id="main">${head('This page is not here', 'The link may be old. These will get you back on track.', `<div class="acts">${go('home', 'Go to the home page')}${go('help', 'Questions', 'line')}</div>`)}${doors}</main>` + foot)));
@@ -281,6 +281,8 @@ ${data}
   mkdirSync(join(out, 'lang'), { recursive: true });
   for (const c of Object.keys(langs)) if (c !== 'en') writeFileSync(join(out, 'lang', c + '.js'), `Lang.load('${c}', ${JSON.stringify(words(c))});\n`);
   cpSync(join(root, 'brand', b.pack + '-icon.svg'), join(out, 'icon.svg'));
+  // the private preview of the new product pages carries only what its own pages show
+  if (fresh && preview) { const t = readFileSync(join(out, 'index.html'), 'utf8'); for (const f of [...used]) if (!t.includes('media/' + f) && !t.includes(`media/${f.replace(/(-s)?\.(mp4|webm)$/, '')}"`)) used.delete(f); }
   const missing = [...used].filter((f) => !existsSync(join(root, 'media', f)));
   if (missing.length) { console.error('Missing media:', missing.join(', ')); if (!process.argv.includes('--draft')) process.exit(1); }
   for (const f of used) if (!missing.includes(f)) cpSync(join(root, 'media', f), join(out, 'media', f));
