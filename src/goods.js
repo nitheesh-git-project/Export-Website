@@ -58,7 +58,9 @@
     }));
 
     // ---------- phones: the bar with the chosen pack shows once the big button has left the screen at the top
-    new IntersectionObserver((es) => { const e = es[es.length - 1]; bar.hidden = e.isIntersecting || !e.boundingClientRect.height; }, { rootMargin: '0px 0px 1000000px 0px' }).observe($('.by', form));
+    // the round WhatsApp button waits until then too, as the page's own WhatsApp button is on the screen
+    const fab = $('.fab');
+    new IntersectionObserver((es) => { const e = es[es.length - 1]; bar.hidden = e.isIntersecting || !e.boundingClientRect.height; form.toggleAttribute('data-near', e.isIntersecting); fab?.classList.toggle('rest', !!$('form[data-near]')); }, { rootMargin: '0px 0px 1000000px 0px' }).observe($('.by', form));
     show();
   });
 

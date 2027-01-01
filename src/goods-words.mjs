@@ -13,7 +13,7 @@ export const goods = {
     kinds: {
       cashew: { title: 'Whole cashews', line: 'Whole kernels, for snacking, sweets and guests.', pour: ['Whole cashews', 'creamy, every day'], pick: 'just one more', look: ['Look at the nut', 'whole, clean, creamy'], row: ['Whole', 'snacks and guests'] },
       cashewcut: { title: 'Cashew splits', pour: ['Cashew splits', 'ready for the pan'], pick: 'handy halves', look: ['Look at the nut', 'two clean halves'], row: ['Splits', 'sweets and ghee'] },
-      cashewbit: { title: 'Cashew pieces', pour: ['Cashew pieces', 'ready for sweets'], pick: 'by the spoon', look: ['Look at the nut', 'small and even'], row: ['Pieces', 'gravies, baking'] },
+      cashewbit: { title: 'Cashew pieces', pour: ['Cashew pieces', 'ready for sweets'], pick: 'ready to sprinkle', look: ['Look at the nut', 'small and even'], row: ['Pieces', 'gravies, baking'] },
     },
     rows: [26.2, 55.7, 85.2],
     eat: ['Make kaju katli', 'cashew, sugar, a little ghee'], story: ['One fruit, one nut', 'the nut grows under the fruit'], weights: 'from a snack to a festival',
@@ -104,7 +104,7 @@ export const goods = {
   coffee: {
     kinds: {
       coffee: { title: 'Roasted coffee beans', pour: ['Roasted beans', 'one even roast'], pick: 'smell this one', look: ['Look at the bean', 'even colour, clean crease'], row: ['Beans', 'grind them fresh'] },
-      ground: { title: 'Filter coffee powder', pour: ['Filter powder', 'ready for your filter'], pick: 'by the spoon', look: ['Look at the powder', 'ground for the filter'], row: ['Powder', 'for your filter'] },
+      ground: { title: 'Filter coffee powder', pour: ['Filter powder', 'ready for your filter'], pick: 'just a pinch', look: ['Look at the powder', 'ground for the filter'], row: ['Powder', 'for your filter'] },
     },
     rows: [28.8, 70.8],
     eat: ['Pour it over ice', 'strong coffee, cold milk'], story: ['It starts as a cherry', 'grown slowly, in the shade'], weights: 'for one cup or the whole house',
