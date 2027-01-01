@@ -23,7 +23,6 @@ export const company = { legalName: '', started: 2026 };
 
 export const registrations = [
   ['FSSAI licence', '', 'Needed before any food is sold'],
-  ['GSTIN', '', 'Needed to sell online and to send goods to other states'],
   ['Import Export Code', '', 'Needed before the first export'],
   ['Spices Board registration', '', 'Needed to export pepper and cardamom'],
   ['Spices Board cardamom dealer licence', '', 'Needed to buy and sell cardamom inside India'],
@@ -41,7 +40,7 @@ export const terms = {
   ports: 'New Mangalore and Kochi are the closest ports. We can quote for another one.',
 };
 
-// Prices, with GST included, come from src/prices.json. tools/site-prices.py fills it from the price sheet. Each type lists its own packet sizes there.
+// Prices come from src/prices.json. tools/site-prices.py fills it from the price sheet. Each type lists its own packet sizes there.
 // A type with no price there shows "Price on request", in these sizes.
 export const sizes = ['100 g', '250 g', '1 kg'];
 
@@ -94,7 +93,6 @@ export const products = [
       ['Allergy', 'Cashew is a tree nut. Do not eat it if you have a nut allergy'],
       ['Best before', '6 months from packing, 12 months in vacuum packs'],
       ['HS code', '0801 32 (shelled)'],
-      ['GST in India', '5%'],
       ['Country of origin', 'Written on every lot and pack'],
     ],
     check: 'Break one kernel along its natural line. It should snap, not bend, and the two faces should be the same ivory as the outside.',
@@ -142,7 +140,6 @@ export const products = [
       ['Used for', 'Supari and paan, and for trade buyers who process it further'],
       ['Best before', '12 months from packing, kept dry and sealed'],
       ['HS code', '0802 80 (whole 0802 80 10, split 0802 80 20)'],
-      ['GST in India', '5% on dried nuts'],
       ['Country of origin', 'India'],
     ],
     warn: 'Chewing arecanut (supari) is harmful to health and is linked to mouth cancer. It is not for children, or for anyone who is pregnant. Some countries, the United States among them, stop or restrict imports, so check the rules before you order.',
@@ -200,7 +197,6 @@ export const products = [
       ['Used for', 'Grinding, spice mixes, pickles, sauces and meat'],
       ['Best before', '24 months from packing for whole berries'],
       ['HS code', '0904 11 (not crushed or ground)'],
-      ['GST in India', '5%'],
       ['Country of origin', 'India'],
     ],
     check: 'Pour a handful into water. Heavy, well-filled berries sink and light ones float. Then crush one: the smell should reach you at once.',
@@ -256,7 +252,6 @@ export const products = [
       ['Used for', 'Tea and coffee, sweets, biryani, spice mixes and baking'],
       ['Best before', '12 months from packing for whole pods, 6 months for seeds'],
       ['HS code', '0908 31 (not crushed or ground). In India, 0908 31 20 for Alleppey green'],
-      ['GST in India', '5%'],
       ['Country of origin', 'India'],
     ],
     check: 'Open ten pods. Each one should hold dark, slightly sticky seeds packed close together. Rub one seed between your fingers: the smell should be strong and stay on your skin.',
@@ -310,7 +305,6 @@ export const products = [
       ['Used for', 'Filter coffee, espresso blends and roasting'],
       ['Best before', '6 months from packing for roasted beans, 4 months for powder'],
       ['HS code', '0901 11 green, 0901 21 roasted'],
-      ['GST in India', '5% on roasted coffee'],
       ['Country of origin', 'India'],
     ],
     check: 'Snap a roasted bean between two fingers. The inside should match the outside, with no pale centre. Green beans should look even, with no black or broken ones.',
@@ -389,7 +383,6 @@ export const faq = [
   ['Can I get a sample?', terms.sample, 'Quality'],
   ['How do I pay for packets?', 'For now you send the order on WhatsApp and we confirm how to pay. Online payment is coming.', 'Payment'],
   ['How do I pay for bulk orders?', terms.payIndia, 'Payment'],
-  ['Do prices include GST?', 'Packet prices include GST. Bulk quotes show GST on its own line, so you can claim it if you are registered.', 'Payment'],
   ['How long does delivery take?', `Packets take about ${terms.delivery.days} inside India. For bulk orders the date is written in your quote.`, 'Delivery'],
   ['What does delivery cost?', `It goes by weight: ₹${terms.delivery.small} up to 450 g and ₹${terms.delivery.kg} for 1 kg. Your basket shows the exact amount before you order. Bulk freight is quoted for each order.`, 'Delivery'],
   ['Which countries can you not send arecanut to?', 'The rules change often. The United States stops most arecanut imports, and other countries limit them too. Check with your customs office first. We can quote for the other four crops.', 'Export'],
@@ -415,7 +408,7 @@ export const policies = {
     ['Your choice', 'Ask us at any time to show, correct or delete what we hold about you.'],
   ]],
   terms: ['Terms of sale', 'The simple rules for buying from us.', [
-    ['Prices', 'Packet prices are in Indian rupees and include GST. Bulk prices are given in a written quote and hold until the date on it.'],
+    ['Prices', 'Packet prices are in Indian rupees. Bulk prices are given in a written quote and hold until the date on it.'],
     ['When an order counts', 'Your order is accepted when we confirm it. Until then nobody owes anything.'],
     ['Pictures and films', 'The films are computer-made. The packs are our designs, shown with photos of the crops. Crops are natural and vary, so each bulk lot is filmed for you.'],
     ['Photo credits', 'Cashew films: made from the 3D scan <a href="https://sketchfab.com/3d-models/cashew-886580e057f442de8d662c57e8aab76d" target="_blank" rel="noopener">Cashew</a> by ScanSource 3D (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>). We cleaned, coloured, cut and moved it. Arecanut pictures and films: <a href="https://data.mendeley.com/datasets/4643p2z67z/2" target="_blank" rel="noopener">Grade-Areca</a> by Praveen Naik and Bhawana Rudra (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>), <a href="https://commons.wikimedia.org/wiki/File:Betel_nuts3.jpg" target="_blank" rel="noopener">Betel nuts</a> by Henryk Kotowski (<a href="https://creativecommons.org/licenses/by/2.5/" target="_blank" rel="noopener">CC BY 2.5</a>), <a href="https://commons.wikimedia.org/wiki/File:%22close_up_of_areca_nut%22.jpg" target="_blank" rel="noopener">dried arecanut</a> by Thamizhpparithi Maari and <a href="https://www.tropicos.org/ImageFullView.aspx?imageid=100527232" target="_blank" rel="noopener">cut arecanut</a> by Tom Incrocci and Claire Cohen, Missouri Botanical Garden (<a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>), and a cut nut by K.E. Clancy, USDA. We cut out the nuts, changed the colours and arranged them again, and wrapped them on 3D shapes for the films. The red, split, chip and mixed arecanut pictures, and the white and red nut films, can be reused under CC BY-SA 3.0. The pepper, cardamom and coffee films are 3D models that we made to match real photos. The other photos are free to use, and the plant drawings are from old botany books.'],

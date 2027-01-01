@@ -36,7 +36,7 @@
     const show = () => {
       const it = item(); if (!it) return;
       [...$$('[data-kind]', page), ...$$('[data-kind]', bar)].forEach((n) => { n.hidden = n.dataset.kind !== kind(); });
-      $('[data-per]', form).textContent = it.price ? t(`${rupees(Math.round(it.price / grams(it.size) * 100))} for 100 g, GST included`) : '';
+      $('[data-per]', form).textContent = it.price ? t(`${rupees(Math.round(it.price / grams(it.size) * 100))} for 100 g`) : '';
       $('[data-chosen]', bar).textContent = t(it.size) + (it.price ? ', ' + rupees(it.price * count) : '');
       out.textContent = count; $('[data-less]', form).disabled = count < 2; $('[data-more]', form).disabled = count > 19;
       const wa = $('[data-order]', form); wa.hidden = !it.price; $('.ad', bar).hidden = !it.price; if (it.price) wa.href = 'https://wa.me/' + shop.whatsapp + '?text=' + encodeURIComponent(order());

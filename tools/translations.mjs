@@ -23,7 +23,7 @@ await browser.close();
 const app = readFileSync(join(root, 'src/app.js'), 'utf8') + readFileSync(join(root, 'src/goods.js'), 'utf8');
 for (const [m] of app.matchAll(/\bt\([^;\n]*/g)) for (const [, k] of m.matchAll(/'([A-Z{][^']*)'/g)) add(k, 'app.js');
 for (const k of ['For', 'Crop', 'Pack', 'Quantity', 'Deliver to', 'Name', 'Phone', 'Country', 'Condition', 'Ready from', 'Place']) add(k, 'message');
-add('₹# for 100 g, GST included', 'goods.js');
+add('₹# for 100 g', 'goods.js');
 used.delete('{B}');
 
 if (process.argv.includes('--list')) for (const [k, w] of used) console.log(k + '\t' + w);
