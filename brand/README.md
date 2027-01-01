@@ -3,7 +3,7 @@
 Both designs carry the name Pooja Traders. The file names keep the names of the two designs, Fourfold and Malnad & Coast.
 
 - `fourfold-symbol.svg` and `malnad-coast-symbol.svg`: the two symbols, ready to scale to any size.
-- `labels/`: the source of every label for both designs. `labels.cjs` makes the 19 packet labels, the back of the cashew packet and the 10 kg cashew bag. `art/` holds the crop and plant pictures they use. `sacks.cjs` makes the jute sack prints.
+- `labels/`: the source of every label for both designs. `labels.cjs` makes the 17 packet labels, the back of the cashew packet and the 10 kg cashew bag. `art/` holds the crop and plant pictures they use. `sacks.cjs` makes the jute sack prints.
 
 To make the label pictures again (needs Node and Playwright):
 

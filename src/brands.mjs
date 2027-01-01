@@ -23,7 +23,7 @@ const pour = (film, wide, tall) => ({ products, pic, media }) => {
 export const brands = {
   fourfold: {
     // the colour that stands behind each packet in the shop
-    behind: { cashew: '#8c2f16', cashewprem: '#eeb02b', cashew240: '#7a3512', cashewcut: '#f1c272', cashewbit: '#b9551b', areca: '#f6b48c', redareca: '#e9a183', arecacut: '#8a2a15', arecadice: '#e8ad8c', pepper: '#a9c0a4', pepperbold: '#9fb9b5', pepperxb: '#d3b06a', wpepper: '#2c4642', cardamom: '#c6d25c', card7: '#bccf6c', card6: '#3d6130', cardseed: '#b7c56a', coffee: '#ee9a55', ground: '#5a2119' },
+    behind: { cashew: '#8c2f16', cashewcut: '#f1c272', cashewbit: '#b9551b', areca: '#f6b48c', redareca: '#e9a183', arecacut: '#8a2a15', arecadice: '#e8ad8c', pepper: '#a9c0a4', pepperbold: '#9fb9b5', pepperxb: '#d3b06a', wpepper: '#2c4642', cardamom: '#c6d25c', card7: '#bccf6c', card6: '#3d6130', cardseed: '#b7c56a', coffee: '#ee9a55', ground: '#5a2119' },
     dir: 'fourfold', name: 'Pooja Traders', pack: 'fourfold', bar: '#0f0b09', counter: true, tag: 'Crops from South India',
     fonts: 'family=Archivo:wdth,wght@100..125,300..700',
     scripts: { hi: 'family=Anek+Devanagari:wdth,wght@100..125,300..700', ta: 'family=Anek+Tamil:wdth,wght@100..125,300..700', kn: 'family=Anek+Kannada:wdth,wght@100..125,300..700', ml: 'family=Anek+Malayalam:wdth,wght@100..125,300..700', te: 'family=Anek+Telugu:wdth,wght@100..125,300..700' },
@@ -45,7 +45,7 @@ export const brands = {
     place: ({ places, pic }) => `<section class="place"><div class="photo wide-photo">${pic('ph-palm.webp', 'Areca fruit growing on the palm', 1400, 931)}</div><div class="wrap"><h2>Where it grows</h2><div class="three">${places.map(([a, c, t]) => `<div><h3>${a}</h3><p><strong>${c}</strong></p><p>${t}</p></div>`).join('')}</div></div></section>`,
   },
   malnad: {
-    behind: { cashew: '#e3aa27', cashewprem: '#eba67c', cashew240: '#dfa45a', cashewcut: '#efc08f', cashewbit: '#d9b25e', areca: '#e3aa27', redareca: '#ecb98a', arecacut: '#5b2413', arecadice: '#d8c07a', pepper: '#efb98a', pepperbold: '#e0bd6e', pepperxb: '#e3aa27', wpepper: '#123c3a', cardamom: '#c9d873', card7: '#dcc96a', card6: '#d3dc8c', cardseed: '#bfd06a', coffee: '#a9c9bd', ground: '#efc08f' },
+    behind: { cashew: '#e3aa27', cashewcut: '#efc08f', cashewbit: '#d9b25e', areca: '#e3aa27', redareca: '#ecb98a', arecacut: '#5b2413', arecadice: '#d8c07a', pepper: '#efb98a', pepperbold: '#e0bd6e', pepperxb: '#e3aa27', wpepper: '#123c3a', cardamom: '#c9d873', card7: '#dcc96a', card6: '#d3dc8c', cardseed: '#bfd06a', coffee: '#a9c9bd', ground: '#efc08f' },
     dir: 'malnad-coast', name: 'Pooja Traders', pack: 'malnad', bar: '#123c3a', tag: 'From Karnataka and Kerala',
     fonts: 'family=Mukta:wght@400;500;600;700&family=Rozha+One',
     scripts: { ta: 'family=Mukta+Malar:wght@400;500;600;700&family=Noto+Serif+Tamil:wght@700', kn: 'family=Noto+Sans+Kannada:wght@400;500;600;700&family=Noto+Serif+Kannada:wght@700', ml: 'family=Noto+Sans+Malayalam:wght@400;500;600;700&family=Noto+Serif+Malayalam:wght@700', te: 'family=Noto+Sans+Telugu:wght@400;500;600;700&family=Noto+Serif+Telugu:wght@700' },
@@ -58,7 +58,7 @@ export const brands = {
     inside: ['Look inside each one', 'We crack every crop open, because the inside tells you the quality.'],
     proof: ['We are new, so check us first', 'We started in 2026 and have no long client list to show you. This is what you get before you pay.'],
     packing: ['From the plant to your shelf', 'Every pack shows the crop in front of the plant it grows on. The name, the type and the weight are easy to read.'],
-    colours: ['One family, nineteen labels', 'The cream top stays the same. The plant, the picture and the colour change, so every type stands out on the shelf.'],
+    colours: ['One family, seventeen labels', 'The cream top stays the same. The plant, the picture and the colour change, so every type stands out on the shelf.'],
     shop: ['From our shelf to yours', 'Small packets, sold online. Choose a size and we pack it fresh for you.'],
     steps: 'See your lot before you agree a price',
     quote: ['Ask for a price', 'Tell us the crop, the pack and the place. We reply with a price and a video of the actual lot.'],

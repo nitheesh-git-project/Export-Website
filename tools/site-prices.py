@@ -18,9 +18,7 @@ SIZES = ['100 g', '250 g', '1 kg']
 CARDAMOM = ['50 g', *SIZES]
 # name in the sheet -> crop, type on the site, packet sizes
 ON_SITE = {
-    'Cashew Nuts': ('cashew', 'Cashew nuts', ['100 g', '250 g', '500 g', '1 kg']),
-    'Premium Cashew Nuts': ('cashew', 'Premium cashew nuts', SIZES),
-    'Jumbo Cashew Nuts': ('cashew', 'Jumbo cashew nuts', ['100 g', '200 g', '500 g', '1 kg']),
+    'Whole Cashews': ('cashew', 'Whole cashews', ['100 g', '250 g', '500 g', '1 kg']),
     'Cashew Splits': ('cashew', 'Splits', SIZES),
     'Cashew Pieces': ('cashew', 'Pieces', ['100 g', '250 g', '500 g', '1 kg']),
     'Arecanut, whole, white chali': ('arecanut', 'Whole, white chali', SIZES),

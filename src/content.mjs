@@ -58,22 +58,21 @@ export const products = [
     id: 'cashew', key: 'cashew', name: 'Cashew', origin: '', // no single place: each lot carries its own origin
     also: 'Plain kernels, whole and split',
     line: 'A whole kernel has to survive shelling, drying and peeling in one piece. The best ones stay ivory throughout.',
-    summary: 'Whole nuts, splits and pieces', sizing: 'Regular, premium and jumbo', sack: '22.68 kg carton',
+    summary: 'Whole cashews, splits and pieces', sizing: 'Plain, peeled kernels', sack: '22.68 kg carton',
     points: [
       ['Ivory all the way through', 'No scorching and no dark spots.', 'macro2'],
       ['Splits with a crisp snap', 'A sign of a properly dried kernel.', 'crack'],
       ['Whole, unbroken curve', 'Not chipped, and full from end to end.', 'whole'],
     ],
-    buy: [['Cashew nuts', null, 'cashew'], ['Premium cashew nuts', null, 'cashewprem'], ['Jumbo cashew nuts', null, 'cashew240'], ['Splits', null, 'cashewcut'], ['Pieces', null, 'cashewbit']],
-    films: { cashew: 'Whole cashew kernel turning slowly, closeup film', cashewprem: 'Whole cashew kernels dropping into a brass bowl, closeup film', cashew240: 'A jumbo cashew kernel landing among regular ones, closeup film', cashewcut: 'Cashew kernel opening into two halves, closeup film', cashewbit: 'Cashew kernel breaking into pieces, closeup film' },
+    buy: [['Whole cashews', null, 'cashew'], ['Splits', null, 'cashewcut'], ['Pieces', null, 'cashewbit']],
+    films: { cashew: 'Whole cashew kernel turning slowly, closeup film', cashewcut: 'Cashew kernel opening into two halves, closeup film', cashewbit: 'Cashew kernel breaking into pieces, closeup film' },
     types: [
-      ['Cashew nuts and premium nuts', 'Whole kernels, for snacking, sweets and gravies.', 'Packets, bulk packs, cartons', 'cashew'],
-      ['Jumbo cashew nuts', 'The biggest whole kernels we sell, for gifts and snacking.', 'Packets, bulk packs, cartons', 'cashew240'],
+      ['Whole cashews', 'Whole kernels, for snacking, gifts, sweets and gravies.', 'Packets, bulk packs, cartons', 'cashew'],
       ['Splits', 'Kernels opened into two halves. The same taste, for cooking and sweets.', 'Packets, bulk packs, cartons', 'cashewcut'],
       ['Pieces', 'Broken kernels, ready for gravies, baking and sweets.', 'Packets, bulk packs, cartons', 'cashewbit'],
     ],
     gradeTitle: 'Which one to choose', gradeHead: ['Type', 'Good for'],
-    grades: [['Cashew nuts', 'Every day: a snack, a payasam, a pulao'], ['Premium cashew nuts', 'Serving to guests'], ['Jumbo cashew nuts', 'Gift boxes and dry fruit trays'], ['Splits', 'Sweets, and frying in ghee'], ['Pieces', 'Gravies, baking and grinding to a paste']],
+    grades: [['Whole cashews', 'Snacking, guests, gift boxes, a payasam or a pulao'], ['Splits', 'Sweets, and frying in ghee'], ['Pieces', 'Gravies, baking and grinding to a paste']],
     gradeNote: 'Not sure which one you need? Ask for a sample first.',
     spec: [
       ['Moisture', '5% or less', 'FSSAI'],
@@ -115,7 +114,7 @@ export const products = [
       ['Dehusked and sun-dried', 'A hard, dry nut that keeps in the sack.', 'macro1'],
     ],
     // one film per type, by pack picture
-    films: { areca: 'White arecanuts rolling in and settling, closeup film', redareca: 'Red arecanuts tumbling into a heap, closeup film', arecacut: 'Arecanut opening into two halves, closeup film', arecadice: 'Arecanut cut into thin chips, closeup film' },
+    films: { areca: 'White arecanuts rolling in and settling, closeup film', redareca: 'Red arecanuts tumbling into a heap, closeup film', arecacut: 'Arecanut opening into two halves, closeup film', arecadice: 'Arecanut cut into thin slices and small pieces, closeup film' },
     // sold online: name, prices (filled in below), pack picture
     buy: [['Whole, white chali', null, 'areca'], ['Red Rashi and Api', null, 'redareca'], ['Split nuts', null, 'arecacut'], ['Diamond cut chips', null, 'arecadice']],
     // everything we supply: name, what it is, how it is packed, picture
@@ -123,7 +122,7 @@ export const products = [
       ['White chali, whole', 'Ripe nuts, dried in the husk and then shelled.', 'Packets, bulk packs, 65 kg sacks', 'areca'],
       ['Red Rashi and Api', 'Tender nuts, husked, boiled and dried until deep red.', 'Packets, bulk packs, 65 kg sacks', 'redareca'],
       ['Split nuts', 'White chali cut in half, ready to use.', 'Packets, bulk packs', 'arecacut'],
-      ['Diamond cut chips', 'Dried nuts cut into small, even chips.', 'Packets, bulk packs', 'arecadice'],
+      ['Diamond cut chips', 'Dried nuts cut into thin slices and small pieces.', 'Packets, bulk packs', 'arecadice'],
     ],
     gradeTitle: 'Size grades', gradeHead: ['Grade', 'Width of the nut'],
     grades: [['Moti', '25 mm and over'], ['Shrivardhan', '23 mm to under 25 mm'], ['Jamnagar', '20 mm to under 23 mm'], ['Jeeni', 'Under 20 mm']],

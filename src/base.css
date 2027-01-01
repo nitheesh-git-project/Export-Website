@@ -282,7 +282,7 @@ html { -webkit-text-size-adjust: 100%; }
 
   /* packaging page */
   .family, .turn, .own { padding-block: var(--pad); }
-  .family ul { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(28px, 4cqi, 52px) clamp(14px, 1.8cqi, 28px); margin-top: clamp(28px, 4cqi, 56px); list-style: none; }
+  .family ul { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: clamp(28px, 4cqi, 52px) clamp(14px, 1.8cqi, 28px); margin-top: clamp(28px, 4cqi, 56px); list-style: none; }
   .family li { display: grid; align-content: start; }
   .family li strong { margin-top: 14px; font: var(--sub); }
   .family li span { margin-top: 2px; }
@@ -394,7 +394,7 @@ html { -webkit-text-size-adjust: 100%; }
     .acts .btn, .quote .btn { padding-inline: 20px; }
     .ask .wrap.two, .basket .two, .specs .two { grid-template-columns: minmax(0, 1fr); }
     .four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-    .five { grid-template-columns: repeat(6, minmax(0, 1fr)); } .five li { grid-column: span 2; } .five li:nth-child(-n+2) { grid-column: span 3; } .family ul { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .five { grid-template-columns: repeat(6, minmax(0, 1fr)); } .five li { grid-column: span 2; } .five li:nth-child(-n+2) { grid-column: span 3; } .family ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
     footer .four { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     /* the table of crops becomes one card for each crop */
     .stock, .stock tbody, .stack, .stack tbody { display: grid; }

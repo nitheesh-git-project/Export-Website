@@ -6,22 +6,11 @@
   },
   "prices": {
     "cashew": {
-      "Cashew nuts": {
+      "Whole cashews": {
         "100 g": 143,
         "250 g": 344,
         "500 g": 671,
         "1 kg": 1326
-      },
-      "Premium cashew nuts": {
-        "100 g": 159,
-        "250 g": 385,
-        "1 kg": 1503
-      },
-      "Jumbo cashew nuts": {
-        "100 g": 188,
-        "200 g": 366,
-        "500 g": 877,
-        "1 kg": 1740
       },
       "Splits": {
         "100 g": 145,

@@ -84,8 +84,7 @@ The product pictures, packs, films and close-ups are built from these photos. Sw
 | Arecanut: cut halves | "Betel nuts" by Henryk Kotowski, https://commons.wikimedia.org/wiki/File:Betel_nuts3.jpg | CC BY 2.5. Cut out and arranged again. Keep the credit on the "Terms of sale" page |
 | Arecanut: cut faces | K.E. Clancy, USDA APHIS PPQ, from idtools.org | No terms stated on the page. Credited on the "Terms of sale" page. Confirm before printing or replace |
 | Arecanut: more cut halves | Pixabay photo 5396845 | Pixabay licence |
-| Cashew: whole and jumbo nuts | Pexels photo 36631827 | Pexels licence |
-| Cashew: premium nuts in a bowl | Pexels photo 4499222 | Pexels licence |
+| Cashew: whole cashews | Pexels photo 36631827 | Pexels licence |
 | Cardamom pods | WordPress Photo Directory 8669274741 | CC0 |
 | Other cashew, pepper, cardamom and coffee pictures | Pexels photos 8093533, 13612369, 5442775, 4663476, 6179310, 4301516, 8559086, 10487732, 19986442, 4589124 and 10992757 | Pexels licence |
 | The pouches and the 10 kg bag | Pexels photos 12024976, 12039675 and 12024938 | Pexels licence |
@@ -95,7 +94,7 @@ The product pictures, packs, films and close-ups are built from these photos. Sw
 
 | Used for | Source | Terms |
 | --- | --- | --- |
-| The kernel in all five films | 3D scan "Cashew" by ScanSource 3D, https://sketchfab.com/3d-models/cashew-886580e057f442de8d662c57e8aab76d | CC BY 4.0. Cleaned, coloured, cut and animated. Keep the credit on the "Terms of sale" page |
+| The kernel in all three films | 3D scan "Cashew" by ScanSource 3D, https://sketchfab.com/3d-models/cashew-886580e057f442de8d662c57e8aab76d | CC BY 4.0. Cleaned, coloured, cut and animated. Keep the credit on the "Terms of sale" page |
 | Its colours | Matched to Pexels photos 36631827 and 4663476 | Pexels licence |
 
 **In the arecanut films** (`media/film-areca*` and `media/film-redareca*`, one per type on the arecanut page)
@@ -120,7 +119,7 @@ The product pictures, packs, films and close-ups are built from these photos. Sw
 
 | Used for | Source | Terms |
 | --- | --- | --- |
-| Cashew nuts, premium and jumbo | Pexels photo 36631827 | Pexels licence |
+| Whole cashews | Pexels photo 36631827 | Pexels licence |
 | Cashew splits | Pexels photo 4663476 | Pexels licence |
 | Cashew pieces | The broken nuts from Pexels photo 4663476 | Pexels licence |
 | White chali, whole | "Grade-Areca", as on the packs | CC BY 4.0. Keep the credit on the "Terms of sale" page |
